@@ -11,9 +11,9 @@
 ## 已上線互動選車與補助試算專頁
 - [總展間首頁 × 30秒車型配對](https://paulione-ver.github.io/)：北台灣中華三菱全車系導覽、精選攝影實拍與在地賞車／舊車拖吊服務介紹。
 - [Mitsubishi XFORCE 2026.12 選車指南](https://paulione-ver.github.io/xforce/)：四價位（樂享特仕 76.9萬 / 樂享 79.9萬 / 酷享 82.9萬 / 狂享 84.2萬）、純小客車 2026 雙重減徵最高省 10 萬、防後悔升級邊界、34 項原廠配件金試算與 12 月伊萊克斯掃拖機交車禮。
-- [Mitsubishi Outlander 第 4 代日本原裝進口專頁](https://paulione-ver.github.io/outlander/)：公開售價區間 116.9–138.9 萬，金屬灰實車精選攝影、極上版棕色菱格紋真皮與大面積全景天窗座艙、7 SRS 氣囊與 S-AWC 超能全時四輪控制系統，提供透明汰舊換新試算與新莊所 1 對 1 預約鑑賞。
-- [J SPACE Cossi 平日載貨・週末載全家](https://paulione-ver.github.io/jspace-cossi/)：5人客貨 67.8萬 / 5人客車 72.8萬（享小客車新購減徵 5 萬後淨價同客貨）/ 8人客車 74.8萬；含 6 張專業精修實車與華山戶外露營實拍、3 種車色方案（單色／原廠雙色+1萬／28種客製雙色）與 6 大實話避坑（車高 1,955mm 地下室限高、原廠無盲點與中控螢幕可選配等）。
-- [J SPACE 貨車／廂型 頭家商用專區](https://paulione-ver.github.io/jspace-pro/)：貨車 51.7–60.8萬（8AT、木床載重 985kg、CQ35W 全速域 ACC、唯一四驅 4WD CQ43W）與廂型 55.3–64.3萬，誠實說明貨車／客貨車適用汰舊換新 5 萬，支援北台灣企業多台車隊採購與舊貨車拖吊報廢。
+- [Mitsubishi Outlander 第 4 代日本原裝進口專頁](https://paulione-ver.github.io/outlander/)：官方三編成公開售價——雅緻版 116.9 萬（5人座 FWD）、臻選版 128.9 萬（5人座 FWD、全景天窗＋360° 環景＋HUD）、S-AWC 極上版 138.9 萬（7人座 5+2、S-AWC 四驅、匠心棕菱格紋真皮、雙前座通風加熱按摩）；全車系標配 1.5L 渦輪 48V 輕油電（176 ps / 28.5 kgm）、Dynamic Sound Yamaha Premium 8 支揚聲器、12.3 吋雙螢幕、Level 2 與 7 SRS 氣囊。
+- [J SPACE Cossi 平日載貨・週末載全家](https://paulione-ver.github.io/jspace-cossi/)：5人客貨 67.8萬 / 5人客車 72.8萬（享小客車新購減徵 5 萬後淨價同客貨）/ 8人客車 74.8萬；升級 Push Start、15 吋雙色鋁圈、前座中央扶手、摩卡棕三色高包覆座椅與進階 NVH 隔音，含 3 種車色方案（單色／原廠雙色+1萬／客製雙色）與 6 大實話避坑。
+- [J SPACE 貨卡／廂型 頭家商用專區](https://paulione-ver.github.io/jspace-pro/)：木床貨卡 51.7–60.8萬（8AT、木床載重 985kg、CQ35W 全速域 ACC、唯一四驅 4WD CQ43W）與廂型 55.3–64.3萬，誠實說明貨車／客貨車適用汰舊換新 5 萬，支援北台灣企業多台車隊採購與舊貨車拖吊報廢。
 
 ## 其他可預約賞車與報價之中華三菱車系
 - ZINGER（5人／7人 1.5T 172ps 8AT）：72.9 – 92.5 萬

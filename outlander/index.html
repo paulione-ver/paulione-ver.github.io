@@ -153,7 +153,7 @@
     .calc-layout { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: start; }
     .panel { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px; }
     .panel-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 12px; color: var(--ink-dark); }
-    .tier-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tier-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .tier-opt { text-align: left; padding: 14px; border-radius: 10px; background: #f7f6f3; border: 1.5px solid transparent; transition: all 0.16s; }
     .tier-opt.active { background: #fff; border-color: var(--ink-dark); box-shadow: 0 4px 14px rgba(20,22,26,0.06); }
     .tier-opt strong { display: block; font-size: 0.94rem; }
@@ -196,7 +196,8 @@
       .nav-inner { flex-wrap: wrap; gap: 6px; padding: 8px 0; }
       .brand { flex: 1 1 auto; }
       .nav-links { order: 3; width: 100%; padding-top: 5px; border-top: 1px solid var(--border-dark); }
-      .tier-opts { grid-template-columns: 1fr; }
+      .tier-opts { grid-template-columns: 1fr !important; }
+      .stage-thumbs { grid-template-columns: repeat(3, 1fr) !important; }
       .mobile-sticky-bar { display: grid; }
     }
   </style>
@@ -234,34 +235,35 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">FOURTH GENERATION · IMPORTED FROM JAPAN</span>
-          <h1>Mitsubishi Outlander<br />日本原裝進口旗艦 SUV</h1>
+          <h1>ALL NEW OUTLANDER<br />日本原裝進口 1.5T 48V 旗艦 SUV</h1>
           <p class="hero-lead">
-            匯豐汽車新莊營業所實車精選攝影。集結 <strong>S-AWC 超能全時四輪控制</strong>、<strong>7 具 SRS 氣囊</strong>、大面積全景天窗與極上版<strong>棕色菱格紋真皮座艙</strong>，以沈穩厚實的日系進口工藝，承載全家每一趟長途旅程。
+            對照中華三菱官網正式規格。全車系搭載 <strong>1.5L 渦輪增壓＋48V 輕油電（176 ps / 28.5 kgm）</strong>、<strong>Dynamic Sound Yamaha Premium 8 支揚聲器</strong>、12.3 吋雙螢幕、Level 2 ADAS 與 <strong>7 具 SRS 氣囊</strong>；極上版升級 <strong>S-AWC 四驅、7 人座與匠心棕菱格紋真皮座艙</strong>。
           </p>
           <div class="hero-actions">
-            <a href="#calc" class="btn btn-primary">透明售價與汰舊試算</a>
+            <a href="#calc" class="btn btn-primary">三編成公開售價與試算</a>
             <a href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer" class="btn btn-line" id="heroLineBtn">LINE 預約新莊所鑑賞</a>
             <a href="tel:0983014626" class="btn btn-ghost">0983-014-626</a>
           </div>
           <div class="hero-specs">
-            <div><strong>116.9–138.9 萬</strong><span>公開建議售價帶</span></div>
-            <div><strong>S-AWC</strong><span>超能全時四輪控制</span></div>
-            <div><strong>7 SRS</strong><span>高剛性安全防護</span></div>
+            <div><strong>116.9–138.9 萬</strong><span>雅緻／臻選／極上</span></div>
+            <div><strong>176 ps</strong><span>1.5T 48V 輕油電</span></div>
+            <div><strong>Yamaha 8 支</strong><span>全車系標配音響</span></div>
           </div>
         </div>
 
         <div class="stage-wrap">
-          <img class="stage-main" id="stageMain" src="../assets/outlander/outlander-hero.jpg" alt="第 4 代 Mitsubishi Outlander 金屬灰新莊展間實車" />
+          <img class="stage-main" id="stageMain" src="../assets/outlander/outlander-hero.jpg" alt="ALL NEW OUTLANDER 日本原裝進口官方外觀" />
           <div class="stage-meta">
-            <span id="stageCap">01 / Dynamic Shield 旗艦車頭與 20 吋雙色切削鋁圈</span>
-            <span style="color:var(--ink-muted-dark);">點選縮圖檢視實車細節</span>
+            <span id="stageCap">01 / ALL NEW OUTLANDER 日本原裝旗艦外觀與 Dynamic Shield 語彙</span>
+            <span style="color:var(--ink-muted-dark);">官方實車規格攝影</span>
           </div>
-          <div class="stage-thumbs">
-            <div class="s-thumb active" data-src="../assets/outlander/outlander-hero.jpg" data-cap="01 / Dynamic Shield 旗艦車頭與 20 吋雙色切削鋁圈"><img src="../assets/outlander/outlander-hero.jpg" alt="車頭實拍" /></div>
-            <div class="s-thumb" data-src="../assets/outlander/outlander-cockpit.jpg" data-cap="02 / 全景天窗與極上版棕色真皮對稱駕駛座艙"><img src="../assets/outlander/outlander-cockpit.jpg" alt="座艙全景" /></div>
-            <div class="s-thumb" data-src="../assets/outlander/outlander-leather.jpg" data-cap="03 / 極上版棕色菱格紋真皮座椅與雙縫線儀錶台"><img src="../assets/outlander/outlander-leather.jpg" alt="菱格紋真皮" /></div>
-            <div class="s-thumb" data-src="../assets/outlander/outlander-cabin.jpg" data-cap="04 / 寬敞多變後座空間與全景採光車室"><img src="../assets/outlander/outlander-cabin.jpg" alt="後座空間" /></div>
-            <div class="s-thumb" data-src="../assets/outlander/outlander-rear.jpg" data-cap="05 / 厚實立體車尾輪廓與專屬銘牌質感"><img src="../assets/outlander/outlander-rear.jpg" alt="車尾實拍" /></div>
+          <div class="stage-thumbs" style="grid-template-columns: repeat(6, 1fr);">
+            <div class="s-thumb active" data-src="../assets/outlander/outlander-hero.jpg" data-cap="01 / ALL NEW OUTLANDER 日本原裝旗艦外觀與 Dynamic Shield 語彙"><img src="../assets/outlander/outlander-hero.jpg" alt="官方外觀" /></div>
+            <div class="s-thumb" data-src="../assets/outlander/outlander-leather.jpg" data-cap="02 / 極上版匠心棕菱格紋真皮座椅與雙前座通風加熱按摩"><img src="../assets/outlander/outlander-leather.jpg" alt="匠心棕真皮" /></div>
+            <div class="s-thumb" data-src="../assets/outlander/outlander-cockpit.jpg" data-cap="03 / 大面積全景玻璃天窗與開闊車室採光（臻選版以上）"><img src="../assets/outlander/outlander-cockpit.jpg" alt="全景天窗" /></div>
+            <div class="s-thumb" data-src="../assets/outlander/outlander-screen.jpg" data-cap="04 / 12.3 吋中控觸控螢幕（無線 CarPlay）與 Yamaha 8 支揚聲器"><img src="../assets/outlander/outlander-screen.jpg" alt="12.3吋中控" /></div>
+            <div class="s-thumb" data-src="../assets/outlander/outlander-cabin.jpg" data-cap="05 / S-AWC 極上版專屬 5＋2 彈性 7 人座佈局"><img src="../assets/outlander/outlander-cabin.jpg" alt="7人座空間" /></div>
+            <div class="s-thumb" data-src="../assets/outlander/outlander-rear.jpg" data-cap="06 / 燻黑 T 型立體 LED 尾燈與厚實車尾輪廓"><img src="../assets/outlander/outlander-rear.jpg" alt="燻黑T型尾燈" /></div>
           </div>
         </div>
       </div>
@@ -270,22 +272,22 @@
     <section class="section section-white">
       <div class="container">
         <span class="sec-eyebrow">KEY HIGHLIGHTS</span>
-        <h2 class="sec-title">為什麼重視質感的換車家庭選擇第 4 代 Outlander？</h2>
+        <h2 class="sec-title">ALL NEW OUTLANDER 三大核心旗艦實力</h2>
         <div class="editorial-grid">
           <article class="ed-card">
-            <span class="ed-num">01 / CRAFTSMANSHIP</span>
-            <h3>日本原裝進口 × 菱格紋真皮座艙</h3>
-            <p>極上版採用高質感棕色菱格紋真皮包覆、水平延展座艙線條與大面積全景玻璃天窗，坐進車室立即感受與國產級距不同的沈靜與厚實。</p>
+            <span class="ed-num">01 / 1.5T 48V + YAMAHA AUDIO</span>
+            <h3>1.5L 渦輪 48V 輕油電 × 全車系 Yamaha 音響</h3>
+            <p>1,499 c.c. 缸內直噴渦輪結合 48V BSG 輕油電輸出 176 ps / 28.5 kgm，搭配 18 項 NVH 靜音工程與全車系標配 Dynamic Sound Yamaha Premium 8 支揚聲器。</p>
           </article>
           <article class="ed-card">
-            <span class="ed-num">02 / ALL-WEATHER CONTROL</span>
-            <h3>S-AWC 超能全時四輪控制系統</h3>
-            <p>承襲三菱多年拉力賽四驅調校底蘊，面對北台灣冬季濕滑高架、陽明山濃霧雨路或高速變換車道，提供從容且線性的抓地安定感。</p>
+            <span class="ed-num">02 / S-AWC ALL-WEATHER CONTROL</span>
+            <h3>S-AWC 超能全時四輪控制系統（極上版）</h3>
+            <p>整合四輪驅動與 6 種駕駛模式，面對北台灣冬季濕滑高架、陽明山濃霧雨路或長途滿載出遊，提供從容穩定的循跡表現。</p>
           </article>
           <article class="ed-card">
-            <span class="ed-num">03 / FLEXIBLE 7-SEAT</span>
-            <h3>5＋2 彈性空間與 7 SRS 氣囊守護</h3>
-            <p>平日收折第三排擁有寬裕家庭載物空間，假日三代同堂出遊可靈活展開 7 人座配置；全車系標配 7 具 SRS 氣囊守護每一排乘員。</p>
+            <span class="ed-num">03 / CRAFTSMANSHIP &amp; SAFETY</span>
+            <h3>匠心棕菱格紋真皮 × 5＋2 彈性 7 座</h3>
+            <p>全車系標配 7 具 SRS 氣囊、Level 2 ADAS、三區恆溫與足踢電尾門；極上版再升級 7 人座、16 顆 LED ALH 智慧頭燈與雙前座通風／加熱／按摩。</p>
           </article>
         </div>
       </div>
@@ -294,25 +296,30 @@
     <section class="section section-stone" id="calc">
       <div class="container">
         <span class="sec-eyebrow">TRANSPARENT ESTIMATE</span>
-        <h2 class="sec-title">公開價位與舊車汰舊換新試算</h2>
+        <h2 class="sec-title">官方三編成公開售價與補助試算</h2>
         <div class="calc-layout">
           <div>
             <div class="panel">
-              <div class="panel-title">01 / 選擇關注版本級距</div>
-              <div class="tier-opts" id="outTrimOpts">
+              <div class="panel-title">01 / 選擇官方車型編成（2026 年 12 月公開建議售價）</div>
+              <div class="tier-opts" id="outTrimOpts" style="grid-template-columns: repeat(3, 1fr);">
                 <button type="button" class="tier-opt" data-trim="elegance">
-                  <strong>雅緻入門級距</strong>
+                  <strong>雅緻版（5 人座 FWD）</strong>
                   <span class="p">116.9 萬</span>
-                  <small>日本原裝進口・7 SRS 氣囊・高質感起手式</small>
+                  <small>18 吋鋁圈・12.3 吋雙螢幕・Yamaha 音響・7 SRS・足踢電尾門</small>
+                </button>
+                <button type="button" class="tier-opt" data-trim="select">
+                  <strong>臻選版（5 人座 FWD）</strong>
+                  <span class="p">128.9 萬</span>
+                  <small>升級 20 吋鋁圈・全景天窗・360° 環景・HUD・前座通風</small>
                 </button>
                 <button type="button" class="tier-opt active" data-trim="top">
-                  <strong>極上版（S-AWC／7 人座）</strong>
+                  <strong>S-AWC 極上版（7 人座）</strong>
                   <span class="p">138.9 萬</span>
-                  <small>棕色菱格紋真皮・全景天窗・S-AWC 四驅頂規</small>
+                  <small>S-AWC 四驅・5+2 7 座・匠心棕真皮・雙前座按摩・ALH 頭燈</small>
                 </button>
               </div>
               <p style="font-size:0.78rem; color:var(--ink-muted); margin-top:10px;">
-                註：Outlander 各編成詳細配備表與排氣量對應減徵資格，依中華三菱最新官方公告與營業所書面試算單為準；此處先採保守之舊車汰舊換新 5 萬元進行估算。
+                12 月官網公開禮遇：全車系領牌贈伊萊克斯掃拖機器人（市價 $21,900）；雅緻版／臻選版加碼贈指定里程 3 次免費保養＋Mio MiVue 848T 雙鏡頭行車紀錄器。本試算採保守之舊車汰舊換新 5 萬元估算，實際補助與領牌條件以營業所書面為準。
               </p>
             </div>
 
@@ -346,14 +353,14 @@
             <h3 style="font-size:1rem; font-weight:900; padding-bottom:10px; border-bottom:1px solid var(--border-dark); margin-bottom:12px;">Outlander 專屬試算單</h3>
             <div id="sumTitle" style="font-weight:700; font-size:0.92rem; margin-bottom:10px;"></div>
             <div class="sum-line"><span>公開建議售價</span><span class="num" id="sPrice">—</span></div>
-            <div class="sum-line" id="sOldRow"><span>舊車汰舊換新預估</span><span class="num" style="color:#4ade80;">- NT$ 50,000</span></div>
+            <div class="sum-line" id="sOldRow"><span>舊車汰舊換新預估</span><span class="num" style="color:#f3f4f6;">- NT$ 50,000</span></div>
             <div class="sum-line total"><span>保守預估參考價</span><strong id="sNet">—</strong></div>
 
             <div class="lock-note">
               <strong style="display:block; margin-bottom:4px; color:#fff;">尚未計入項目（加 LINE 領取完整書面落地表）</strong>
-              <div style="display:flex; justify-content:space-between;"><span>• 領牌規費與乙／丙式車體險精算</span><span class="blur-num">NT$ XX,XXX</span></div>
-              <div style="display:flex; justify-content:space-between;"><span>• 舊車環保殘值／中古收購估價</span><span class="blur-num">- NT$ XX,XXX</span></div>
-              <div style="display:flex; justify-content:space-between;"><span>• 當月進口專案與到港車色配額</span><span class="blur-num">即時查詢</span></div>
+              <div style="display:flex; justify-content:space-between;"><span>・領牌規費與乙／丙式車體險精算</span><span class="blur-num">NT$ XX,XXX</span></div>
+              <div style="display:flex; justify-content:space-between;"><span>・舊車環保殘值／中古收購估價</span><span class="blur-num">- NT$ XX,XXX</span></div>
+              <div style="display:flex; justify-content:space-between;"><span>・12 月進口到港車色配額與交期</span><span class="blur-num">即時查詢</span></div>
             </div>
 
             <div style="display:grid; gap:9px;">
@@ -388,8 +395,9 @@
       });
 
       const trims = {
-        elegance: { name: 'Outlander 第 4 代 雅緻入門級距', price: 1169000 },
-        top: { name: 'Outlander 第 4 代 極上版（S-AWC／7 人座）', price: 1389000 }
+        elegance: { name: 'ALL NEW OUTLANDER 雅緻版（5 人座 FWD）', short: '雅緻版', price: 1169000 },
+        select: { name: 'ALL NEW OUTLANDER 臻選版（5 人座 FWD）', short: '臻選版', price: 1289000 },
+        top: { name: 'ALL NEW OUTLANDER S-AWC 極上版（7 人座）', short: '極上版', price: 1389000 }
       };
       let cur = 'top', hasOld = true, needTow = false, wantLoan = true;
 
@@ -402,7 +410,7 @@
         document.getElementById('sNet').textContent = fmt(net);
 
         const msg = [
-          '宸翔您好！我在 Outlander 第 4 代專頁完成了初步試算，想請您提供書面落地表與最新進口車色配額：',
+          '宸翔您好！我在 ALL NEW OUTLANDER 專頁完成了初步試算，想請您提供書面落地表與最新進口車色配額：',
           `【關注版本】${t.name}（公開價 ${fmt(t.price)}）`,
           `【汰舊換新】${hasOld ? '有 10 年以上舊車（想進一步核對補助與估殘值）' : '暫無舊車'}`,
           `【舊車拖吊代辦】${needTow ? '需要協助安排舊車拖吊與報廢' : '暫無需求'}`,
@@ -411,7 +419,7 @@
         ].join('\n');
         const url = buildLine(msg);
         ['heroLineBtn', 'sendLineBtn', 'stickyLineBtn'].forEach((id) => { document.getElementById(id).href = url; });
-        document.getElementById('stickySub').textContent = `${cur === 'top' ? '極上版' : '雅緻版'} · 約 ${fmtW(net)} 萬`;
+        document.getElementById('stickySub').textContent = `${t.short} · 約 ${fmtW(net)} 萬`;
       }
 
       document.querySelectorAll('#outTrimOpts .tier-opt').forEach((b) => b.addEventListener('click', () => {
