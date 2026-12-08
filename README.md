@@ -23,3 +23,11 @@
 1. 在網域商 DNS 新增 `CNAME` 指向 `paulione-ver.github.io`（或 4 組 GitHub Pages A 紀錄）。
 2. 於本 Repository 的 **Settings → Pages → Custom domain** 填入新網域並勾選 **Enforce HTTPS**。
 3. 舊的 `paulione-ver.github.io` 網址會由 GitHub Pages 自動 301 永久跳轉至新網域，SEO 權重完全保留、主機費依然為 NT$ 0。
+
+## 四、每月 1 號 10 秒換檔（促銷滾動與跨月防過期機制）
+
+全站 5 個頁面皆共用單一設定檔 `assets/promo-config.js`：
+1. **平時跨月更新（只需改 1 個檔案）**：開啟 `assets/promo-config.js`，更新 `campaignMonthLabel`、`validUntil`、`isYearEndPush` 與 `xforce.creditBase` / `giftLabel` 後推送，全站 5 頁頂部動態聲明條與 XFORCE 試算器估算基準同步生效。
+2. **跨年／跨月防呆保險**：只要系統時間超過 `validUntil`（台灣時間 23:59:59），即使尚未手動更新，網站會自動切換為「跨月最新專案更新中・加 LINE 核對最新條件」並歸零過期月份加碼，避免顧客看到舊月份贈品或過期配件金承諾。
+3. **配件價格保密**：XFORCE 試算器前台不揭露單一原廠配件定價，僅以分級標籤＋模糊化顯示，總計呈現合理估算區間，將精準組合報價轉化為 LINE 締結鉤子。
+

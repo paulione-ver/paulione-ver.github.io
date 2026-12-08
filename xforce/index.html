@@ -135,7 +135,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
+  <script src="../assets/promo-config.js"></script>
   <style>
+    .price-blur { filter: blur(4px); user-select: none; -webkit-user-select: none; opacity: 0.72; font-family: var(--font-num); font-size: 0.8rem; }
+    .acc-tier-pill { font-size: 0.7rem; font-weight: 700; color: var(--ink-dark); background: #eeede8; padding: 2px 7px; border-radius: 5px; }
     :root {
       --bg-dark: #0b0d11;
       --bg-dark-2: #14171f;
@@ -975,7 +978,7 @@
     <section class="hero" id="hero" data-track-section="hero" data-track-label="首頁主視覺">
       <div class="container hero-grid">
         <div>
-          <span class="hero-eyebrow">2026.12 BUYER GUIDE · LICENSED BY DEC 31</span>
+          <span class="hero-eyebrow" id="heroPromoEyebrow">2026.12 BUYER GUIDE · LICENSED BY DEC 31</span>
           <h1>Mitsubishi XFORCE<br />四價位、10 萬補助與配件互動試算</h1>
           <p class="hero-lead">
             免爬冗長文。直接挑選 <strong>76.9／79.9／82.9／84.2 萬</strong>四個公開價位，搭配 2026 政府雙重減徵最高省 <strong>10 萬</strong>與舊車拖吊代辦，選好後<strong>一鍵傳 LINE</strong> 找匯豐汽車新莊營業所 <strong>董宸翔（DonDon）</strong>免費精算落地價。
@@ -988,7 +991,7 @@
           <div class="hero-kpis">
             <div>
               <div class="hero-kpi-val">66.9<span>萬起*</span></div>
-              <div class="hero-kpi-label">12月特仕含雙重減徵</div>
+              <div class="hero-kpi-label">特仕含雙重減徵試算</div>
             </div>
             <div>
               <div class="hero-kpi-val">17.0<span>km/L</span></div>
@@ -1010,7 +1013,7 @@
           <div class="hero-visual-bar">
             <div>
               <div class="hero-bar-title">純小客車認證・全車系享雙重減徵最高省 10 萬</div>
-              <div class="hero-bar-sub">全速域 Level 2｜雙區恆溫 Nanoe™ X｜8 段後座椅背｜12 月送掃拖機器人</div>
+              <div class="hero-bar-sub" id="heroPromoSub">全速域 Level 2｜雙區恆溫 Nanoe™ X｜8 段後座椅背｜當月領牌禮依原廠公告</div>
             </div>
             <div class="hero-bar-price">
               <strong>76.9–84.2 萬</strong>
@@ -1059,13 +1062,13 @@
 
         <div class="trim-grid" id="tierCardsGrid"></div>
 
-        <!-- Hook 2: 12月現車車色配額與特仕車限量即時查詢 -->
+        <!-- Hook 2: 當月現車車色配額與特仕車限量即時查詢 -->
         <div class="hook-stock-bar">
-          <div class="hook-stock-text">
-            <strong>12/31 前領牌現車配額每日變動：</strong>特仕車限量 200 台與熱門色（冰魄藍／雪霧白雙色黑頂）配額無法寫死在網頁，避免趕不上年底交車禮，建議先查即時車況。
+          <div class="hook-stock-text" id="hookStockText">
+            <strong>當月領牌現車配額每日變動：</strong>限量特仕車與熱門雙色黑頂（冰魄藍／雪霧白）配額無法寫死在網頁，避免錯過當月交車禮與專案力道，建議先查即時車況。
           </div>
           <a href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="padding:9px 14px; font-size:0.84rem;" id="hookStockBtn" data-track-cta="hook_stock_check">
-            LINE 查 12 月即時可交車色
+            LINE 查本月即時可交車色
           </a>
         </div>
       </div>
@@ -1124,12 +1127,12 @@
           </div>
         </div>
 
-        <!-- Collapsed: Subsidy rules + 12月交車禮 + 月付6888透明貸款 -->
+        <!-- Collapsed: Subsidy rules + 當月交車禮 + 月付6888透明貸款 -->
         <details class="drawer" data-track-drawer="subsidy_and_promo_details">
           <summary>
             <div class="drawer-sum-left">
-              <span>展開：補助資格細節、12 月掃拖機交車禮＆月付 $6,888 貸款透明條件</span>
-              <span class="drawer-sum-sub">伊萊克斯掃拖機（市價 $21,900 或折現 $8,000）／120 期貸款完整揭露</span>
+              <span id="promoDrawerTitle">展開：補助資格細節、當月領牌禮＆月付 $6,888 貸款透明條件</span>
+              <span class="drawer-sum-sub" id="promoDrawerSub">政府新購＋汰舊換新規定／當月原廠交車禮與好禮專案／120 期貸款完整揭露</span>
             </div>
             <span class="drawer-chevron"><span class="chev-open">展開 ▾</span><span class="chev-close">收合 ▴</span></span>
           </summary>
@@ -1156,12 +1159,12 @@
             </div>
 
             <div class="promo-grid">
-              <article class="promo-card">
-                <img class="promo-img" src="../assets/xforce/delivery-gift.jpg" alt="12月全車系交車禮 伊萊克斯安心管家 800 Slim 掃拖機器人" />
+              <article class="promo-card" id="promoGiftCard">
+                <img class="promo-img" src="../assets/xforce/delivery-gift.jpg" alt="當月領牌交車禮專案示意" />
                 <div>
-                  <span class="tag tag-red">2026/12/31 前領牌公開優惠</span>
-                  <h4>全車系送伊萊克斯掃拖機器人（市價 $21,900）</h4>
-                  <p>贈 Electrolux 安心管家 800 Slim（或改折現 <strong>$8,000</strong>）。非特仕車另享<strong>好禮三選一</strong>：$15,000 原廠配件金 / 30 萬 30 期 0 利率 / 價值 $17,000 個性空力套件。</p>
+                  <span class="tag tag-red" id="promoGiftTag">2026 年 12 月年底加碼（依領牌當月公告）</span>
+                  <h4 id="promoGiftTitle">全車系當月領牌贈伊萊克斯掃拖機器人（市價 $21,900）</h4>
+                  <p id="promoGiftDesc">12/31 前領牌贈 Electrolux 安心管家 800 Slim（或依方案評估折抵）。非特仕車另享當月原廠好禮專案（配件金／零利率／個性空力套件等，實際力道依領牌當月原廠公告滾動調整）。</p>
                 </div>
               </article>
 
@@ -1188,7 +1191,7 @@
         <div class="sec-header">
           <span class="sec-eyebrow">03 / INTERACTIVE BUDGET &amp; ACCESSORY CALCULATOR</span>
           <h2 class="sec-title">1 分鐘互動試算：選版本、勾補助、套套餐 ➔ 一鍵傳 LINE</h2>
-          <p class="sec-desc">所有配件皆為官方客戶末端價（含稅），系統自動排除該版本已標配／附贈項目，避免重複花錢。</p>
+          <p class="sec-desc">系統會自動排除該版本已標配／附贈項目，避免重複選購。因各月份原廠配件金與專案力道滾動調整，單品明細採模糊保密顯示，右側僅提供<strong>預估總價區間</strong>，實際組合精算請一鍵傳 LINE 領取當月書面單。</p>
         </div>
 
         <div class="planner-layout">
@@ -1211,7 +1214,7 @@
 
             <!-- STEP 2 -->
             <div class="step-card">
-              <div class="step-title"><span class="step-badge">STEP 2</span><span>勾選 2026 政府補助、舊車拖吊與交車禮</span></div>
+              <div class="step-title"><span class="step-badge">STEP 2</span><span>勾選政府補助、舊車拖吊與當月交車禮偏好</span></div>
               <div class="subsidy-toggles-grid">
                 <div class="option-row">
                   <div>
@@ -1245,10 +1248,10 @@
                 </div>
                 <div class="option-row">
                   <div>
-                    <div class="option-title">交車禮改折現 (-$8,000)</div>
-                    <div class="option-sub" id="giftSubText">預設送伊萊克斯掃拖機</div>
+                    <div class="option-title">當月交車禮改評估折抵</div>
+                    <div class="option-sub" id="giftSubText">依當月領牌專案公告為準</div>
                   </div>
-                  <label class="switch" aria-label="交車禮折現 8,000 元">
+                  <label class="switch" aria-label="當月交車禮改評估折抵">
                     <input type="checkbox" id="giftCashToggle" />
                     <span class="switch-slider"></span>
                   </label>
@@ -1258,42 +1261,29 @@
 
             <!-- STEP 3: 1-Click Bundles + Credit Toggle -->
             <div class="step-card">
-              <div class="step-title"><span class="step-badge">STEP 3</span><span>一鍵套用原廠配件套餐（自動抵 $15,000 配件金）</span></div>
+              <div class="step-title"><span class="step-badge">STEP 3</span><span>挑選原廠配件需求組合（細部單價依當月專案核計）</span></div>
               <div class="option-row" style="margin-top:0; margin-bottom:10px;">
                 <div>
-                  <div class="option-title">套用 12 月「$15,000 原廠配件金」折抵</div>
-                  <div class="option-sub" id="creditToggleDesc">好禮三選一折抵原廠配件（未滿不退差額；特仕車不適用）</div>
+                  <div class="option-title">套用當月「原廠配件金」專案折抵</div>
+                  <div class="option-sub" id="creditToggleDesc">配件金額度隨月份原廠公告滾動調整；特仕車不適用</div>
                 </div>
-                <label class="switch" aria-label="套用 15,000 元原廠配件金">
+                <label class="switch" aria-label="套用當月原廠配件金">
                   <input type="checkbox" id="useCreditToggle" checked />
                   <span class="switch-slider"></span>
                 </label>
               </div>
               <div class="bundle-grid" id="bundleGrid"></div>
 
-              <!-- Collapsed 34-Item Custom Catalog + Budget Slider -->
+              <!-- Collapsed 34-Item Custom Catalog (Blurred Unit Prices) -->
               <details class="drawer" id="customAccDrawer" data-track-drawer="custom_accessories_catalog">
                 <summary>
                   <div class="drawer-sum-left">
-                    <span>想自己挑？展開 34 項原廠配件完整清單＆自訂預算</span>
-                    <span class="drawer-sum-sub">隔熱紙單選／電子後視鏡／AVM 環景／HUD／防水墊／車頂架</span>
+                    <span>想自訂項目？展開 34 項原廠配件清單自由勾選</span>
+                    <span class="drawer-sum-sub">單品價格採模糊保密，勾選完一鍵傳 LINE 領取當月專屬組合報價</span>
                   </div>
-                  <span class="drawer-chevron"><span class="chev-open">展開挑配 ▾</span><span class="chev-close">收合清單 ▴</span></span>
+                  <span class="drawer-chevron"><span class="chev-open">展開勾選 ▾</span><span class="chev-close">收合清單 ▴</span></span>
                 </summary>
                 <div class="drawer-body">
-                  <div class="preset-chips" id="budgetPresets">
-                    <button type="button" class="preset-chip active" data-budget="15000">$15,000 零自付</button>
-                    <button type="button" class="preset-chip" data-budget="25000">$25,000</button>
-                    <button type="button" class="preset-chip" data-budget="35000">$35,000 環景預算</button>
-                    <button type="button" class="preset-chip" data-budget="45000">$45,000 露營全配</button>
-                  </div>
-                  <div class="slider-row">
-                    <input type="range" id="budgetSlider" min="5000" max="60000" step="1000" value="15000" aria-label="配件預算滑桿" />
-                    <div class="budget-input-box">
-                      <span style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">NT$</span>
-                      <input type="number" id="budgetInput" min="0" max="100000" step="500" value="15000" aria-label="輸入配件預算" />
-                    </div>
-                  </div>
                   <div class="cat-tabs" id="accCatTabs" role="tablist">
                     <button type="button" class="cat-tab active" data-acc-cat="all">全部 (34)</button>
                     <button type="button" class="cat-tab" data-acc-cat="tint">隔熱紙(單選)</button>
@@ -1310,11 +1300,11 @@
             <div class="hook-loan-card">
               <div class="hook-loan-head">
                 <h4>客製分期月付對照表（依個人頭期與期數精算）</h4>
-                <span class="tag tag-light">30 萬 0 利率 vs 低月付對照</span>
+                <span class="tag tag-light">0 利率 vs 低月付對照</span>
               </div>
               <div class="hook-loan-grid">
                 <div class="hook-loan-col">
-                  <span>方案 A｜30 萬 30 期 0 利率</span>
+                  <span>方案 A｜當月零利率專案</span>
                   <div class="hook-loan-blur" aria-hidden="true">$10,000 / 月</div>
                   <small>加 LINE 解鎖精算</small>
                 </div>
@@ -1338,45 +1328,43 @@
           <!-- Sticky Summary Panel -->
           <aside class="summary-panel" aria-label="即時試算結算單">
             <div class="summary-head">
-              <h3>我的 XFORCE 試算單</h3>
+              <h3>我的 XFORCE 需求試算單</h3>
               <button type="button" class="clear-btn" id="clearAccBtn">清空配件</button>
             </div>
             <div class="chosen-banner" id="chosenBanner"></div>
 
             <div class="meter-box">
               <div class="meter-labels">
-                <span>原廠配件預算使用進度</span>
-                <span class="num" id="meterPct">0%</span>
+                <span>原廠配件搭配豐富度</span>
+                <span class="num" id="meterPct">基礎剛需</span>
               </div>
-              <div class="meter-track"><div class="meter-fill" id="meterFill" style="width:0%;"></div></div>
+              <div class="meter-track"><div class="meter-fill" id="meterFill" style="width:35%;"></div></div>
               <div class="meter-hint" id="meterHint"></div>
             </div>
 
             <div class="selected-list" id="selectedList"></div>
 
             <div class="sum-lines">
-              <div class="sum-line"><span>車型建議售價</span><span class="num" id="sumCarPrice">NT$ 0</span></div>
+              <div class="sum-line"><span>車型公開建議售價</span><span class="num" id="sumCarPrice">NT$ 0</span></div>
               <div class="sum-line" id="twoToneLine" style="display:none;"><span>雙色黑車頂選配</span><span class="num">+ NT$ 15,000</span></div>
-              <div class="sum-line"><span>已選原廠配件（含稅）</span><span class="num" id="sumGross">NT$ 0</span></div>
-              <div class="sum-line green" id="creditLine"><span>12 月原廠配件金折抵</span><span class="num" id="sumCredit">- NT$ 0</span></div>
-              <div class="sum-line amber" id="unusedLine" style="display:none;"><span>尚有未用完配件金</span><span class="num" id="sumUnused">NT$ 0</span></div>
-              <div class="sum-line"><span>配件預估自付差額</span><strong class="num" id="sumNet" style="color:inherit;">NT$ 0</strong></div>
-              <div class="sum-line green" id="subsidyLine" style="display:none;"><span id="subsidyLineLabel">2026 政府補助減徵</span><span class="num" id="sumSubsidy">- NT$ 0</span></div>
-              <div class="sum-line green" id="giftCashLine" style="display:none;"><span>12 月交車禮改選折現</span><span class="num">- NT$ 8,000</span></div>
-              <div class="sum-line grand"><span>預估試算合計</span><strong id="grandTotal">NT$ 0</strong></div>
+              <div class="sum-line"><span id="accCountLabel">已勾選原廠配件</span><span id="sumGross" style="color:#cfd5e0;">依當月專案核計</span></div>
+              <div class="sum-line green" id="creditLine"><span>當月原廠配件金折抵</span><span id="sumCredit">依當月公告核抵</span></div>
+              <div class="sum-line green" id="subsidyLine" style="display:none;"><span id="subsidyLineLabel">政府貨物稅補助減徵</span><span class="num" id="sumSubsidy">- NT$ 0</span></div>
+              <div class="sum-line green" id="giftCashLine" style="display:none;"><span>當月交車禮改折抵</span><span id="sumGiftCash">已計入估算區間</span></div>
+              <div class="sum-line grand"><span>預估試算總價區間</span><strong id="grandTotal">—</strong></div>
             </div>
 
             <!-- Hook 1: 半遮罩鎖定「個人化完整落地表」 -->
             <div class="hook-lock-box">
-              <div class="hook-lock-title">尚缺 3 項才算「實際開回家落地價」</div>
-              <div class="hook-lock-blur-line"><span>・12 月領牌規費＆乙／丙式保險精算</span><span class="hook-lock-blur-val">NT$ XX,XXX</span></div>
-              <div class="hook-lock-blur-line"><span>・舊車回收殘值＋專屬交車方案</span><span class="hook-lock-blur-val">- NT$ XX,XXX</span></div>
-              <div style="margin-top:5px; opacity:0.88;">點下方按鈕帶入清單，免費領取《個人化完整落地總表》</div>
+              <div class="hook-lock-title">以上為動態估算區間，加 LINE 解鎖精準書面明細</div>
+              <div class="hook-lock-blur-line"><span>・所選配件當月專屬組合價（含原廠保固）</span><span class="hook-lock-blur-val">NT$ XX,XXX</span></div>
+              <div class="hook-lock-blur-line"><span>・領牌規費、乙／丙式保險＆舊車回收殘值</span><span class="hook-lock-blur-val">NT$ XX,XXX</span></div>
+              <div style="margin-top:5px; opacity:0.88;">點下方按鈕自動帶入您勾選的品名清單，免費領取《本月完整落地總表》</div>
             </div>
 
             <div class="summary-ctas">
               <a class="btn btn-line" id="sendLinePlanBtn" data-track-cta="hook_landing_sheet" href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer">
-                一鍵帶入清單傳 LINE 解鎖完整落地表
+                一鍵帶入清單傳 LINE 解鎖本月精準報價
               </a>
               <div class="summary-sub-row">
                 <a class="btn btn-primary" href="tel:0983014626" data-track-cta="planner_phone">致電預約試乘</a>
@@ -1386,7 +1374,7 @@
             <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
 
             <div class="warranty-note">
-              原廠配件隨新車安裝享 <strong>4 年／12 萬公里保固</strong>（隔熱紙 5–6 年保固）；黏貼與施工類配件安裝後不可拆退，切勿外廠拆裝原車音響。
+              原廠配件隨新車安裝享 <strong>4 年／12 萬公里保固</strong>（隔熱紙 5–6 年保固）；各月份配件專案與交車禮依領牌當月公告滾動調整，切勿外廠拆裝原車音響。
             </div>
           </aside>
         </div>
@@ -1409,7 +1397,7 @@
               <div class="bs-pill b-green">
                 <span class="tag tag-light">可用配件金彈性加裝</span>
                 <h3>隔熱紙、環景、行車記錄等</h3>
-                <p>合規隔熱紙、EM08/EM02 電子後視鏡、原廠 AVM 360° 環景 ($21,300)、HUD、前雷達、防水墊、行李架等（樂享可另補裝後雷達 $3,000 與氣氛燈 $4,380）。</p>
+                <p>合規隔熱紙、EM08/EM02 電子後視鏡、原廠 AVM 360° 環景、HUD、前雷達、防水墊、行李架等（樂享版可另補裝後倒車雷達與車艙氣氛燈，實價依當月專案核計）。</p>
               </div>
               <div class="bs-pill b-blue">
                 <span class="tag tag-dark">選對版本＝最划算直上</span>
@@ -1443,11 +1431,11 @@
                   <tr><td>10.25 吋全數位儀錶 ＋ 無線充電 ＋ 扶手保冷箱</td><td class="m-no">－</td><td class="m-no">－</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-red">定版鎖定</span> 酷享起專屬</td></tr>
                   <tr><td>Dynamic Sound Yamaha Premium 8 支揚聲器（含門板隔音）</td><td class="m-no">－</td><td class="m-no">－</td><td class="m-no">－</td><td class="m-yes">●</td><td><span class="lock-pill lock-red">定版鎖定</span> 不可抵配件金</td></tr>
                   <tr><td>雙色黑車頂（限冰魄藍／雪霧白）</td><td class="m-no">－</td><td class="m-no">－</td><td class="m-opt">+$15,000</td><td class="m-opt">+$15,000</td><td><span class="lock-pill lock-red">訂車決定</span> 不可抵配件金</td></tr>
-                  <tr><td>後倒車角雷達（2 眼）</td><td class="m-opt">◐ $3,000</td><td class="m-opt">◐ $3,000</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-green">可補裝</span> 酷享起標配</td></tr>
-                  <tr><td>車艙氣氛燈</td><td class="m-opt">◐ $4,380</td><td class="m-opt">◐ $4,380</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-green">可補裝</span> 酷享起標配</td></tr>
-                  <tr><td>遮物網 ＋ 後廂防水墊 ＋ 引擎室飾板</td><td class="m-yes">● 特仕贈</td><td class="m-opt">◐ $4,700</td><td class="m-opt">◐ $4,700</td><td class="m-opt">◐ $4,700</td><td><span class="lock-pill lock-green">可加裝</span> 特仕已內含</td></tr>
-                  <tr><td>合規隔熱紙／電子後視鏡／原廠 AVM 360° 環景</td><td class="m-opt">◐ 自費</td><td class="m-opt">◐ 抵配件金</td><td class="m-opt">◐ 抵配件金</td><td class="m-opt">◐ 抵配件金</td><td><span class="lock-pill lock-green">原廠保固</span> 4 年／12 萬</td></tr>
-                  <tr><td>12 月好禮三選一（1.5 萬配件金／30 萬 0 利率／空力套件）</td><td class="m-no">不適用</td><td class="m-yes">●</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-blue">依版本綁定</span> 皆送掃拖機</td></tr>
+                  <tr><td>後倒車角雷達（2 眼）</td><td class="m-opt">◐ 原廠選配</td><td class="m-opt">◐ 原廠選配</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-green">可補裝</span> 酷享起標配</td></tr>
+                  <tr><td>車艙氣氛燈</td><td class="m-opt">◐ 原廠選配</td><td class="m-opt">◐ 原廠選配</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-green">可補裝</span> 酷享起標配</td></tr>
+                  <tr><td>遮物網 ＋ 後廂防水墊 ＋ 引擎室飾板</td><td class="m-yes">● 特仕贈</td><td class="m-opt">◐ 原廠選配</td><td class="m-opt">◐ 原廠選配</td><td class="m-opt">◐ 原廠選配</td><td><span class="lock-pill lock-green">可加裝</span> 特仕已內含</td></tr>
+                  <tr><td>合規隔熱紙／電子後視鏡／原廠 AVM 360° 環景</td><td class="m-opt">◐ 自費選配</td><td class="m-opt">◐ 可抵配件金</td><td class="m-opt">◐ 可抵配件金</td><td class="m-opt">◐ 可抵配件金</td><td><span class="lock-pill lock-green">原廠保固</span> 4 年／12 萬</td></tr>
+                  <tr><td>當月好禮專案（配件金／零利率／空力套件，依月份調整）</td><td class="m-no">不適用</td><td class="m-yes">●</td><td class="m-yes">●</td><td class="m-yes">●</td><td><span class="lock-pill lock-blue">依領牌當月</span> 滾動公告</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1588,7 +1576,7 @@
         </div>
 
         <footer class="disclaimer">
-          ※ 公開資訊聲明：本頁 Mitsubishi XFORCE 四價位售價、雙色黑頂加價 $15,000、12 月好禮三選一、交車禮、分期方案與原廠配件官方客戶末端價（含稅），皆依 2026/12/31 前領牌公開方案彙整；2026 政府新購小客車減徵 5 萬＋汰舊換新 5 萬（最高 10 萬）須符合法令資格，實際以營業所合約與原廠最新公告為準。
+          ※ 公開資訊聲明：本頁 Mitsubishi XFORCE 四價位建議售價與雙色黑頂加價 $15,000 為台灣原廠公開牌價；各月份配件組合價、原廠配件金、好禮專案與領牌交車禮皆隨月份與原廠公告滾動調整，頁面僅呈現預估參考區間，實際組合報價與 2026 政府新購＋汰舊換新（最高 10 萬）資格以領牌當月原廠公告與營業所書面合約為準。
           <span class="stats-trigger" id="openStatsBtn" title="查看各區塊停留時間追蹤報告（或網址加 ?stats=1）">顧問停留數據</span>
         </footer>
       </div>
@@ -1655,21 +1643,32 @@
       };
 
       // ============================================================
-      // 1. Official LINE OA Config & Helpers
+      // 1. Official LINE OA Config, Promo Config & Helpers
       // ============================================================
+      const PROMO = window.SITE_PROMO || {
+        effectiveMonthLabel: '當月',
+        isExpired: false,
+        xforce: { creditBase: 15000, hasYearEndGift: true, giftLabel: '當月原廠領牌交車禮', giftCashBase: 8000 }
+      };
       const LINE_OA_ID = '@777mkmoa';
       const buildLineUrl = (message) =>
         `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodeURIComponent(message)}`;
       const fmt = (n) => 'NT$ ' + Math.round(Number(n) || 0).toLocaleString('zh-TW');
       const fmtWan = (n) => (Number(n) / 10000).toFixed(1);
+      const getTierLabel = (est) => (est <= 3600 ? '基礎選配' : est <= 9990 ? '熱門升級' : '旗艦專案');
+      const formatRangeWan = (lowN, highN) => {
+        const lo = Math.max(0, Math.floor((lowN / 10000) * 2) / 2);
+        const hi = Math.max(lo + 0.5, Math.ceil((highN / 10000) * 2) / 2);
+        return `約 ${lo.toFixed(1)} – ${hi.toFixed(1)} 萬`;
+      };
 
       // ============================================================
-      // 2. XFORCE Four Public Price Tiers (2026.12)
+      // 2. XFORCE Four Public Price Tiers
       // ============================================================
       const trims = [
         {
           id: 'special',
-          badge: '① 限量 200 台',
+          badge: '① 限量特仕',
           cardClass: 'is-special',
           name: '樂享版特仕車',
           delta: '比樂享直省 $30,000',
@@ -1679,11 +1678,11 @@
           includedIds: ['acc-cargo-net', 'acc-cargo-mat', 'acc-engine-cover'],
           includedNote: '特仕已附贈',
           shortNote: '省 3 萬＋附三件組｜無配件金',
-          oneLiner: '精省首購、預算卡 70 萬內現金買家。',
+          oneLiner: '精省首購、預算卡 70 萬內現金買家（限量供應，依當月配額為準）。',
           highlights: [
             { text: '全速域 Level 2＋6 氣囊＋雙區恆溫＋12.3 吋主機' },
-            { text: '附贈遮物網／後廂防水墊／引擎室飾板＋掃拖機交車禮' },
-            { text: '不適用 1.5 萬配件金／0 利率／空力套件', warn: true }
+            { text: '附贈遮物網／後廂防水墊／引擎室飾板＋當月領牌禮' },
+            { text: '不適用當月配件金／零利率／空力套件', warn: true }
           ]
         },
         {
@@ -1691,18 +1690,18 @@
           badge: '② 標準入門',
           cardClass: '',
           name: '樂享版',
-          delta: '享好禮三選一',
+          delta: '享當月好禮專案',
           price: 799000,
           hasCredit: true,
           canTwoTone: false,
           includedIds: [],
           includedNote: '',
-          shortNote: '享 1.5 萬配件金／30 萬 0 利率',
+          shortNote: '享當月配件金或零利率方案',
           oneLiner: '想分期零利率或自由搭原廠配件的務實族。',
           highlights: [
             { text: '全套安全＋AYC＋18 吋鋁圈＋Nanoe™ X' },
-            { text: '12 月好禮三選一（1.5 萬配件金／0 利率／空力套件）＋交車禮' },
-            { text: '可另補裝後雷達（$3,000）與氣氛燈（$4,380）' }
+            { text: '適用當月原廠好禮專案（配件金／零利率等依月份公告）' },
+            { text: '可透過原廠選配另補裝後倒車雷達與車艙氣氛燈' }
           ]
         },
         {
@@ -1717,11 +1716,11 @@
           includedIds: ['acc-rear-radar', 'acc-ambient-light'],
           includedNote: '酷享已標配',
           shortNote: '+3 萬直上電尾門／盲點／4 模式',
-          oneLiner: '家庭主力、常載小孩採買與雨天出行首推！',
+          oneLiner: '家庭主力、常載小孩採買與雨天出行首推。',
           highlights: [
             { text: '10.25 吋全數位儀錶＋4 種全地形模式（濕地/砂石/泥地）' },
             { text: '足踢電尾門＋BSW 盲點＋RCTA＋後倒車雷達' },
-            { text: '無線充電＋氣氛燈＋扶手保冷箱＋好禮三選一（雙色黑頂 +1.5 萬）' }
+            { text: '無線充電＋氣氛燈＋扶手保冷箱＋當月好禮（雙色黑頂 +1.5 萬）' }
           ]
         },
         {
@@ -1740,60 +1739,60 @@
           highlights: [
             { text: '完整擁有酷享版全數高階科技與安全配備' },
             { text: '專屬 Dynamic Sound Yamaha Premium 8 支揚聲器' },
-            { text: '原廠內外門板抑振密封隔音＋好禮三選一（雙色黑頂 +1.5 萬）' }
+            { text: '原廠內外門板抑振密封隔音＋當月好禮（雙色黑頂 +1.5 萬）' }
           ]
         }
       ];
 
       // ============================================================
-      // 3. Official Accessories Catalog (34 items, 官方客戶末端價含稅)
+      // 3. Official Accessories Catalog (34 items; est used internally for range only, never exposed)
       // ============================================================
       const accessories = [
-        { id: 'tint-deno-cm', name: 'DENO 合規隔熱紙（CM70/CM50/CM15）', cat: 'tint', radioGroup: 'tint', price: 6200, warranty: '6 年保固', desc: '合規入門首選，搭 EM08 剛好湊滿 $15,000 零自付。' },
-        { id: 'tint-ushield-ug', name: 'USHIELD 合規隔熱紙（UG75/UG50/UG15）', cat: 'tint', radioGroup: 'tint', price: 6200, warranty: '6 年保固', desc: '高透光前擋夜間清晰，入門 6 年保固熱門款。' },
-        { id: 'tint-deno-crt', name: 'DENO 中高階隔熱紙（CRT80/50/15）', cat: 'tint', radioGroup: 'tint', price: 13700, warranty: '6 年保固', desc: '進階隔熱抗酷暑，不擋 eTag 與 GPS。' },
-        { id: 'tint-ushield-um', name: 'USHIELD 中高階隔熱紙（UM70/50/20）', cat: 'tint', radioGroup: 'tint', price: 13700, warranty: '6 年保固', desc: '高隔熱奈米系列，兼具清晰透視與隱私。' },
-        { id: 'tint-vkool', name: 'V-KOOL 旗艦隔熱紙（MV70/40/20）', cat: 'tint', radioGroup: 'tint', price: 18800, warranty: '5 年保固', desc: '旗艦等級頂尖隔熱效能，一次攻頂。' },
+        { id: 'tint-deno-cm', name: 'DENO 合規隔熱紙（CM70/CM50/CM15）', cat: 'tint', radioGroup: 'tint', est: 6200, warranty: '6 年保固', desc: '合規入門首選，適合搭配當月原廠配件金規劃。' },
+        { id: 'tint-ushield-ug', name: 'USHIELD 合規隔熱紙（UG75/UG50/UG15）', cat: 'tint', radioGroup: 'tint', est: 6200, warranty: '6 年保固', desc: '高透光前擋夜間清晰，入門 6 年保固熱門款。' },
+        { id: 'tint-deno-crt', name: 'DENO 中高階隔熱紙（CRT80/50/15）', cat: 'tint', radioGroup: 'tint', est: 13700, warranty: '6 年保固', desc: '進階隔熱抗酷暑，不擋 eTag 與 GPS。' },
+        { id: 'tint-ushield-um', name: 'USHIELD 中高階隔熱紙（UM70/50/20）', cat: 'tint', radioGroup: 'tint', est: 13700, warranty: '6 年保固', desc: '高隔熱奈米系列，兼具清晰透視與隱私。' },
+        { id: 'tint-vkool', name: 'V-KOOL 旗艦隔熱紙（MV70/40/20）', cat: 'tint', radioGroup: 'tint', est: 18800, warranty: '5 年保固', desc: '旗艦等級頂尖隔熱效能，一次攻頂。' },
 
-        { id: 'acc-em08', name: '電子後視鏡＋前後雙錄（EM08）', cat: 'safety', price: 8600, warranty: '4年/12萬', desc: '滿載不擋視野、前後雙錄一次到位，配件金最熱門必選。' },
-        { id: 'acc-em02', name: '電子後視鏡＋行車資訊（EM02 進階版）', cat: 'safety', price: 12500, warranty: '4年/12萬', desc: '同步記錄車體行車資訊，舉證完整度再升級。' },
-        { id: 'acc-mio-dual', name: 'Mio 1080P 雙鏡頭 GPS 行車紀錄器', cat: 'safety', price: 9990, warranty: '4年/12萬', desc: '經典雙鏡＋GPS 測速預警，偏好傳統後視鏡首選。' },
-        { id: 'acc-mio-front', name: 'Mio 1080P 前錄 GPS 行車紀錄器', cat: 'safety', price: 3990, warranty: '4年/12萬', desc: '輕預算基本守護，內建 GPS 測速照相提醒。' },
-        { id: 'acc-avm', name: '原廠 AVM 360° 環景影像系統', cat: 'safety', price: 21300, warranty: '4年/12萬', desc: '窄巷停車神隊友！原廠整合安裝享完整原廠保固。' },
-        { id: 'acc-hud-pro', name: '多功能安全系統＋HUD 抬頭顯示器', cat: 'safety', price: 7500, warranty: '4年/12萬', desc: '整合行車警示與車速投影，視線不離前方。' },
-        { id: 'acc-hud-tft', name: '3.9 吋 TFT 全彩 HUD 抬頭顯示器', cat: 'safety', price: 7000, warranty: '4年/12萬', desc: '全彩清晰大字顯示即時車速與行車資訊。' },
-        { id: 'acc-hud-std', name: '泛用型 HUD 抬頭顯示器', cat: 'safety', price: 3500, warranty: '4年/12萬', desc: '簡潔直覺、小預算實用車速投影。' },
-        { id: 'acc-front-radar', name: '前駐車角雷達（2 眼）', cat: 'safety', price: 3500, warranty: '4年/12萬', desc: '補齊車頭左右死角提示，機械車位超好用。' },
-        { id: 'acc-rear-radar', name: '後倒車角雷達（2 眼・樂享可補裝）', cat: 'safety', price: 3000, warranty: '4年/12萬', desc: '樂享／特仕可補裝（酷享／狂享已標配）。' },
-        { id: 'acc-door-warn', name: '免接線式開門警示燈（前二門）', cat: 'safety', price: 990, warranty: '1年/2萬', desc: '夜間開門閃爍警示來車，湊滿配件金好物。' },
+        { id: 'acc-em08', name: '電子後視鏡＋前後雙錄（EM08）', cat: 'safety', est: 8600, warranty: '4年/12萬', desc: '滿載不擋視野、前後雙錄一次到位，配件金最熱門必選。' },
+        { id: 'acc-em02', name: '電子後視鏡＋行車資訊（EM02 進階版）', cat: 'safety', est: 12500, warranty: '4年/12萬', desc: '同步記錄車體行車資訊，舉證完整度再升級。' },
+        { id: 'acc-mio-dual', name: 'Mio 1080P 雙鏡頭 GPS 行車紀錄器', cat: 'safety', est: 9990, warranty: '4年/12萬', desc: '經典雙鏡＋GPS 測速預警，偏好傳統後視鏡首選。' },
+        { id: 'acc-mio-front', name: 'Mio 1080P 前錄 GPS 行車紀錄器', cat: 'safety', est: 3990, warranty: '4年/12萬', desc: '輕預算基本守護，內建 GPS 測速照相提醒。' },
+        { id: 'acc-avm', name: '原廠 AVM 360° 環景影像系統', cat: 'safety', est: 21300, warranty: '4年/12萬', desc: '窄巷停車神隊友，原廠整合安裝享完整保固。' },
+        { id: 'acc-hud-pro', name: '多功能安全系統＋HUD 抬頭顯示器', cat: 'safety', est: 7500, warranty: '4年/12萬', desc: '整合行車警示與車速投影，視線不離前方。' },
+        { id: 'acc-hud-tft', name: '3.9 吋 TFT 全彩 HUD 抬頭顯示器', cat: 'safety', est: 7000, warranty: '4年/12萬', desc: '全彩清晰大字顯示即時車速與行車資訊。' },
+        { id: 'acc-hud-std', name: '泛用型 HUD 抬頭顯示器', cat: 'safety', est: 3500, warranty: '4年/12萬', desc: '簡潔直覺、輕量實用車速投影。' },
+        { id: 'acc-front-radar', name: '前駐車角雷達（2 眼）', cat: 'safety', est: 3500, warranty: '4年/12萬', desc: '補齊車頭左右死角提示，機械車位好幫手。' },
+        { id: 'acc-rear-radar', name: '後倒車角雷達（2 眼・樂享可補裝）', cat: 'safety', est: 3000, warranty: '4年/12萬', desc: '樂享／特仕可補裝（酷享／狂享已標配）。' },
+        { id: 'acc-door-warn', name: '免接線式開門警示燈（前二門）', cat: 'safety', est: 990, warranty: '1年/2萬', desc: '夜間開門閃爍警示來車，實用安全小配件。' },
 
-        { id: 'acc-visor', name: '原廠晴雨窗（四門）', cat: 'utility', price: 1200, warranty: '4年/12萬', desc: '雨天微開窗透氣不進水，密合度佳。' },
-        { id: 'acc-cargo-mat', name: '行李廂防水墊', cat: 'utility', price: 1200, warranty: '4年/12萬', desc: '專車開模防滑易洗（特仕版已附贈）。' },
-        { id: 'acc-cargo-net', name: '行李廂遮物網', cat: 'utility', price: 1500, warranty: '4年/12萬', desc: '固定購物袋與小物不滾動（特仕版已附贈）。' },
-        { id: 'acc-floor-mat', name: '車室防水墊（4 件組）', cat: 'utility', price: 3800, warranty: '4年/12萬', desc: '立體防水阻擋泥沙飲料，家庭露營愛用。' },
-        { id: 'acc-tailgate-plate', name: '尾門檻金屬飾板', cat: 'utility', price: 1800, warranty: '4年/12萬', desc: '上下行李箱防刮保護並提升質感。' },
-        { id: 'acc-scuff-alu', name: '鋁合金門檻踏板（四門）', cat: 'utility', price: 2500, warranty: '4年/12萬', desc: '防止上下車刮傷門檻烤漆。' },
-        { id: 'acc-under-guard', name: '引擎室下護板', cat: 'utility', price: 3800, warranty: '4年/12萬', desc: '強化底盤防護，碎石或露營路段更安心。' },
-        { id: 'acc-engine-cover', name: '引擎室飾板', cat: 'utility', price: 2000, warranty: '4年/12萬', desc: '打開引擎蓋整齊美觀（特仕版已附贈）。' },
-        { id: 'acc-tail-light', name: '尾門照明警示燈', cat: 'utility', price: 3680, warranty: '4年/12萬', desc: '夜間開尾門兼具照明與紅光警示。' },
+        { id: 'acc-visor', name: '原廠晴雨窗（四門）', cat: 'utility', est: 1200, warranty: '4年/12萬', desc: '雨天微開窗透氣不進水，密合度佳。' },
+        { id: 'acc-cargo-mat', name: '行李廂防水墊', cat: 'utility', est: 1200, warranty: '4年/12萬', desc: '專車開模防滑易洗（特仕版已附贈）。' },
+        { id: 'acc-cargo-net', name: '行李廂遮物網', cat: 'utility', est: 1500, warranty: '4年/12萬', desc: '固定購物袋與小物不滾動（特仕版已附贈）。' },
+        { id: 'acc-floor-mat', name: '車室防水墊（4 件組）', cat: 'utility', est: 3800, warranty: '4年/12萬', desc: '立體防水阻擋泥沙飲料，家庭露營愛用。' },
+        { id: 'acc-tailgate-plate', name: '尾門檻金屬飾板', cat: 'utility', est: 1800, warranty: '4年/12萬', desc: '上下行李箱防刮保護並提升質感。' },
+        { id: 'acc-scuff-alu', name: '鋁合金門檻踏板（四門）', cat: 'utility', est: 2500, warranty: '4年/12萬', desc: '防止上下車刮傷門檻烤漆。' },
+        { id: 'acc-under-guard', name: '引擎室下護板', cat: 'utility', est: 3800, warranty: '4年/12萬', desc: '強化底盤防護，碎石或露營路段更安心。' },
+        { id: 'acc-engine-cover', name: '引擎室飾板', cat: 'utility', est: 2000, warranty: '4年/12萬', desc: '打開引擎蓋整齊美觀（特仕版已附贈）。' },
+        { id: 'acc-tail-light', name: '尾門照明警示燈', cat: 'utility', est: 3680, warranty: '4年/12萬', desc: '夜間開尾門兼具照明與紅光警示。' },
 
-        { id: 'acc-scuff-led', name: 'LED 內門檻踏板', cat: 'style', price: 3200, warranty: '4年/12萬', desc: '前門 LED 迎賓光條＋後門鋁合金。' },
-        { id: 'acc-welcome-light', name: '開門迎賓燈（前二門）', cat: 'style', price: 2580, warranty: '4年/12萬', desc: '開門投影地面光影，兼顧夜間照亮積水。' },
-        { id: 'acc-ambient-light', name: '車艙氣氛燈（樂享可選配）', cat: 'style', price: 4380, warranty: '4年/12萬', desc: '酷享／狂享已標配，樂享版可原廠加裝。' },
-        { id: 'acc-metal-pedal', name: '金屬踏板組', cat: 'style', price: 1500, warranty: '4年/12萬', desc: '運動化止滑金屬腳感小升級。' },
-        { id: 'acc-strut-bar', name: '引擎室拉桿', cat: 'style', price: 3580, warranty: '4年/12萬', desc: '提升過彎車頭剛性與指向性。' },
-        { id: 'acc-spoiler', name: '立體造型尾翼', cat: 'style', price: 5800, warranty: '4年/12萬', desc: '強化車尾動感跑格線條。' },
-        { id: 'acc-hood-emblem', name: 'XFORCE 引擎蓋立體銘板', cat: 'style', price: 2000, warranty: '4年/12萬', desc: '亮銀／暗黑立體字標點綴車頭。' },
-        { id: 'acc-fog-lamp', name: '前霧燈總成', cat: 'style', price: 6200, warranty: '4年/12萬', desc: '山區起霧與豪雨夜間補強近距照明。' },
-        { id: 'acc-roof-rail', name: '車頂直式行李架（銀）', cat: 'style', price: 6800, warranty: '4年/12萬', desc: '休旅探險姿態，可擴充橫桿與車頂箱。' },
-        { id: 'acc-roof-cross', name: '車頂門框橫式行李架', cat: 'style', price: 6200, warranty: '4年/12萬', desc: '免購直桿即可直接擴充車頂載物機能。' }
+        { id: 'acc-scuff-led', name: 'LED 內門檻踏板', cat: 'style', est: 3200, warranty: '4年/12萬', desc: '前門 LED 迎賓光條＋後門鋁合金。' },
+        { id: 'acc-welcome-light', name: '開門迎賓燈（前二門）', cat: 'style', est: 2580, warranty: '4年/12萬', desc: '開門投影地面光影，兼顧夜間照亮積水。' },
+        { id: 'acc-ambient-light', name: '車艙氣氛燈（樂享可選配）', cat: 'style', est: 4380, warranty: '4年/12萬', desc: '酷享／狂享已標配，樂享版可原廠加裝。' },
+        { id: 'acc-metal-pedal', name: '金屬踏板組', cat: 'style', est: 1500, warranty: '4年/12萬', desc: '運動化止滑金屬腳感小升級。' },
+        { id: 'acc-strut-bar', name: '引擎室拉桿', cat: 'style', est: 3580, warranty: '4年/12萬', desc: '提升過彎車頭剛性與指向性。' },
+        { id: 'acc-spoiler', name: '立體造型尾翼', cat: 'style', est: 5800, warranty: '4年/12萬', desc: '強化車尾動感跑格線條。' },
+        { id: 'acc-hood-emblem', name: 'XFORCE 引擎蓋立體銘板', cat: 'style', est: 2000, warranty: '4年/12萬', desc: '亮銀／暗黑立體字標點綴車頭。' },
+        { id: 'acc-fog-lamp', name: '前霧燈總成', cat: 'style', est: 6200, warranty: '4年/12萬', desc: '山區起霧與豪雨夜間補強近距照明。' },
+        { id: 'acc-roof-rail', name: '車頂直式行李架（銀）', cat: 'style', est: 6800, warranty: '4年/12萬', desc: '休旅探險姿態，可擴充橫桿與車頂箱。' },
+        { id: 'acc-roof-cross', name: '車頂門框橫式行李架', cat: 'style', est: 6200, warranty: '4年/12萬', desc: '免購直桿即可直接擴充車頂載物機能。' }
       ];
 
       const bundles = [
-        { id: 'zero-pay', badge: '零自付首推', badgeClass: 'tag-green', title: '$15,000 零自付剛需組', desc: 'DENO CM 隔熱紙 ($6,200) ＋ EM08 電子後視鏡 ($8,600)，配件金全抵免掏錢！', budget: 15000, items: ['tint-deno-cm', 'acc-em08'] },
-        { id: 'high-tint', badge: '高階隔熱派', badgeClass: 'tag-blue', title: '高階隔熱＋防護組', desc: 'DENO CRT 中高階隔熱紙 ＋ EM08 電子後視鏡 ＋ 後廂防水墊，抗暑超有感。', budget: 25000, items: ['tint-deno-crt', 'acc-em08', 'acc-cargo-mat'] },
-        { id: 'avm-360', badge: '停車神組', badgeClass: 'tag-red', title: '原廠 AVM 360° 環景組', desc: '原廠 AVM 360° 環景 ($21,300) ＋ DENO CM ＋ 前雷達 ＋ 鋁合金門檻。', budget: 35000, items: ['acc-avm', 'tint-deno-cm', 'acc-front-radar', 'acc-scuff-alu'] },
-        { id: 'outdoor-camp', badge: '露營玩家派', badgeClass: 'tag-amber', title: '戶外露營組', desc: '車頂直桿 ＋ 車室＆後廂防水墊 ＋ 引擎室下護板 ＋ 尾門照明燈 ＋ 遮物網。', budget: 25000, items: ['acc-roof-rail', 'acc-floor-mat', 'acc-under-guard', 'acc-tail-light', 'acc-cargo-mat', 'acc-cargo-net'] }
+        { id: 'zero-pay', badge: '剛需首推', badgeClass: 'tag-light', title: '基礎剛需組（隔熱＋雙錄）', desc: 'DENO CM 合規隔熱紙 ＋ EM08 電子後視鏡前後雙錄，最適合搭配當月配件金折抵。', items: ['tint-deno-cm', 'acc-em08'] },
+        { id: 'high-tint', badge: '高階隔熱派', badgeClass: 'tag-light', title: '高階隔熱＋實用防護組', desc: 'DENO CRT 中高階隔熱紙 ＋ EM08 電子後視鏡 ＋ 後廂防水墊，抗暑隔熱更有感。', items: ['tint-deno-crt', 'acc-em08', 'acc-cargo-mat'] },
+        { id: 'avm-360', badge: '停車安心組', badgeClass: 'tag-dark', title: '原廠 AVM 360° 環景組', desc: '原廠 AVM 360° 環景 ＋ 合規隔熱紙 ＋ 前駐車雷達 ＋ 鋁合金門檻，窄巷停車零死角。', items: ['acc-avm', 'tint-deno-cm', 'acc-front-radar', 'acc-scuff-alu'] },
+        { id: 'outdoor-camp', badge: '露營玩家派', badgeClass: 'tag-light', title: '戶外露營機能組', desc: '車頂直桿 ＋ 車室與後廂防水墊 ＋ 引擎室下護板 ＋ 尾門照明燈 ＋ 遮物網。', items: ['acc-roof-rail', 'acc-floor-mat', 'acc-under-guard', 'acc-tail-light', 'acc-cargo-mat', 'acc-cargo-net'] }
       ];
 
       // ============================================================
@@ -1806,7 +1805,6 @@
       let subOldCar = true;
       let needTowing = false;
       let giftCash = false;
-      let targetBudget = 15000;
       let useCredit = true;
       let accCatFilter = 'all';
       let activeBundleId = 'zero-pay';
@@ -1814,7 +1812,7 @@
       const getTrim = () => trims.find((t) => t.id === currentTrimId);
 
       // ============================================================
-      // 5. Render Four Tier Cards (Compact + Per-Card Expandable)
+      // 5. Render Four Tier Cards
       // ============================================================
       function renderTierCards() {
         const discount = tierPriceMode === 'both' ? 100000 : tierPriceMode === 'newcar' ? 50000 : 0;
@@ -1866,21 +1864,26 @@
       });
 
       // ============================================================
-      // 6. Plan Computation & LINE Link Sync
+      // 6. Plan Computation (Range-Based) & LINE Link Sync
       // ============================================================
       function computePlan() {
         const trim = getTrim();
         const chosen = accessories.filter((a) => selectedAccIds.has(a.id) && !trim.includedIds.includes(a.id));
-        const gross = chosen.reduce((s, a) => s + a.price, 0);
-        const creditLimit = trim.hasCredit && useCredit ? 15000 : 0;
-        const creditUsed = Math.min(creditLimit, gross);
-        const unusedCredit = Math.max(0, creditLimit - gross);
-        const netAcc = Math.max(0, gross - creditUsed);
+        const grossEst = chosen.reduce((s, a) => s + a.est, 0);
+        const creditBase = trim.hasCredit && useCredit ? (PROMO.xforce.creditBase || 0) : 0;
+        const creditUsed = Math.min(creditBase, grossEst);
+        const netAccEst = Math.max(0, grossEst - creditUsed);
         const twoToneFee = trim.canTwoTone && addTwoTone ? 15000 : 0;
         const subsidyTotal = (subNewCar ? 50000 : 0) + (subOldCar ? 50000 : 0);
-        const giftCashFee = giftCash ? 8000 : 0;
-        const grandTotal = trim.price + twoToneFee + netAcc - subsidyTotal - giftCashFee;
-        return { trim, chosen, gross, creditLimit, creditUsed, unusedCredit, netAcc, twoToneFee, subsidyTotal, giftCashFee, grandTotal };
+        const giftCashEst = giftCash && PROMO.xforce.hasYearEndGift ? (PROMO.xforce.giftCashBase || 0) : 0;
+        const baseCenter = trim.price + twoToneFee + netAccEst - subsidyTotal - giftCashEst;
+
+        // 依勾選配件數量與跨月優惠浮動產生合理估算區間（不鎖死單價）
+        const buffer = chosen.length === 0 ? 4000 : Math.max(5000, Math.round(grossEst * 0.14));
+        const rangeLow = baseCenter - buffer;
+        const rangeHigh = baseCenter + buffer;
+        const rangeText = formatRangeWan(rangeLow, rangeHigh);
+        return { trim, chosen, grossEst, creditBase, creditUsed, netAccEst, twoToneFee, subsidyTotal, giftCashEst, rangeLow, rangeHigh, rangeText };
       }
 
       function buildPlanMessage() {
@@ -1890,24 +1893,21 @@
         if (subOldCar) subsidyParts.push('10 年舊車汰舊換新 -5 萬');
 
         return [
-          '宸翔您好！我在 XFORCE 選車指南完成了試算，想請您幫我精算實際落地價：',
+          `宸翔您好！我在 XFORCE 選車指南完成了需求勾選，想領取【${PROMO.effectiveMonthLabel}】最新書面報價單與實際落地價：`,
           '',
-          `【選定車型】Mitsubishi XFORCE ${p.trim.name}（建議售價 ${fmt(p.trim.price)}）`,
+          `【選定車型】Mitsubishi XFORCE ${p.trim.name}（公開建議售價 ${fmt(p.trim.price)}）`,
           `【車頂塗裝】${p.twoToneFee > 0 ? '加選雙色黑車頂（+$15,000）' : '標準單色塗裝'}`,
-          `【2026 政府補助】${subsidyParts.length ? subsidyParts.join(' ＋ ') + `（合計 -${fmt(p.subsidyTotal)}）` : '暫不套用補助'}`,
-          `【舊車拖吊／報廢代辦】${needTowing ? '✅ 需要宸翔協助安排舊車拖吊與報廢！' : (subOldCar ? '有舊車（可再與您確認報廢細節）' : '暫無需求')}`,
-          `【12 月交車禮】${giftCash ? '改選折現 -$8,000' : '伊萊克斯安心管家 800 Slim 掃拖機器人'}`,
-          `【12 月好禮配件金】${p.trim.hasCredit ? (useCredit ? '套用 $15,000 原廠配件金' : '未套用配件金（想評估 30 萬 0 利率或空力套件）') : '特仕車不適用配件金（已附遮物網／後廂墊／飾板）'}`,
+          `【政府補助條件】${subsidyParts.length ? subsidyParts.join(' ＋ ') + `（合計 -${fmt(p.subsidyTotal)}）` : '暫不套用補助'}`,
+          `【舊車拖吊／報廢代辦】${needTowing ? '需要宸翔協助安排舊車拖吊與報廢' : (subOldCar ? '有舊車（可再與您確認報廢細節）' : '暫無需求')}`,
+          `【當月交車禮偏好】${giftCash ? '想評估改選折抵方案' : '保留當月原廠交車禮方案'}`,
+          `【當月好禮配件金】${p.trim.hasCredit ? (useCredit ? '欲搭配當月原廠配件金折抵' : '想評估零利率或其他好禮專案') : '特仕車不適用配件金（已附三件組）'}`,
           '',
-          '--- 已選原廠配件（官方客戶末端價含稅）---',
-          ...(p.chosen.length ? p.chosen.map((a, idx) => `${idx + 1}. ${a.name}：${fmt(a.price)}`) : ['（尚未勾選額外原廠配件）']),
+          '--- 我勾選的原廠配件需求（請提供當月組合報價）---',
+          ...(p.chosen.length ? p.chosen.map((a, idx) => `${idx + 1}. ${a.name}`) : ['（尚未勾選額外原廠配件）']),
           '----------------------------------',
-          `原廠配件小計：${fmt(p.gross)}`,
-          ...(p.creditLimit > 0 ? [`原廠配件金折抵：- ${fmt(p.creditUsed)}`] : []),
-          `配件預估自付差額：${fmt(p.netAcc)}`,
-          `預估試算總價：${fmt(p.grandTotal)}`,
+          `頁面參考估算區間：${p.rangeText}（實際依領牌當月專案、配件組合價與規費保險精算）`,
           '',
-          '想了解 12/31 前領牌交車排程、分期方案與預約賞車時間，謝謝！'
+          '想詢問本月最新優惠力道、可交車色排程與預約賞車時間，謝謝！'
         ].join('\n');
       }
 
@@ -1919,47 +1919,43 @@
           if (el) el.href = planUrl;
         });
         const stickySub = document.getElementById('stickyLineSub');
-        if (stickySub) stickySub.textContent = `帶入 ${plan.trim.name}・${fmtWan(plan.grandTotal)} 萬方案`;
+        if (stickySub) stickySub.textContent = `${plan.trim.name}・${plan.rangeText}`;
 
-        // Hook 2: Live 12/31 stock & color quota check
         const stockBtn = document.getElementById('hookStockBtn');
         if (stockBtn) {
           stockBtn.href = buildLineUrl([
-            '宸翔您好！我想查詢 Mitsubishi XFORCE 12 月最新現車配額：',
+            `宸翔您好！我想查詢 Mitsubishi XFORCE【${PROMO.effectiveMonthLabel}】最新現車與車色配額：`,
             `關注車型：${plan.trim.name}${plan.twoToneFee > 0 ? '（想搭雙色黑車頂）' : ''}`,
-            '想確認目前哪些車色能在 12/31 前順利領牌（享交車禮），再請幫我查一下，謝謝！'
+            '想確認目前可領牌車色與本月專案條件，再請幫我查一下，謝謝！'
           ].join('\n'));
         }
 
-        // Hook 3: Old car residual scrap value + license check + towing
         const towingBtn = document.getElementById('towingLineBtn');
         if (towingBtn) {
           towingBtn.href = buildLineUrl([
-            '宸翔您好！我家裡有 10 年以上舊車想申請 2026 雙重減徵（最高省 10 萬），',
-            '想拍行照請您免費協助：① 核對二親等退稅資格 ② 評估老車車體回收殘值 ③ 協助安排到府拖吊與報廢！',
+            '宸翔您好！我家裡有 10 年以上舊車想申請政府雙重減徵（最高省 10 萬），',
+            '想拍行照請您免費協助：① 核對二親等退稅資格 ② 評估老車車體回收殘值 ③ 協助安排到府拖吊與報廢。',
             `目前關注車型：Mitsubishi XFORCE ${plan.trim.name}`,
             '再請您與我聯繫，謝謝！'
           ].join('\n'));
         }
 
-        // Hook 4: Custom 3-tier installment comparison table
         const loanBtn = document.getElementById('hookLoanBtn');
         if (loanBtn) {
           loanBtn.href = buildLineUrl([
-            '宸翔您好！我想領取「3 種專屬分期月付對照表」：',
-            `關注車型：Mitsubishi XFORCE ${plan.trim.name}（目前試算合計約 ${fmt(plan.grandTotal)}）`,
-            '想比較「30 萬 30 期 0 利率」與「一般低月付方案」的月繳與總息差異，',
+            `宸翔您好！我想領取【${PROMO.effectiveMonthLabel}】專屬 3 種分期月付對照表：`,
+            `關注車型：Mitsubishi XFORCE ${plan.trim.name}（參考區間 ${plan.rangeText}）`,
+            '想比較當月零利率專案與一般低月付方案的月繳與總息差異，',
             '我預計準備的頭期款大約是：＿＿萬（請幫我算算看，謝謝！）'
           ].join('\n'));
         }
 
-        // Hook 5: VIP 1-on-1 showroom test drive experience
         const tdBtn = document.getElementById('hookTestDriveBtn');
         if (tdBtn) {
           tdBtn.href = buildLineUrl([
             '宸翔您好！我想預約「匯豐汽車新莊營業所 1 對 1 賞車試駕體驗」：',
             `想看車型：Mitsubishi XFORCE ${plan.trim.name}`,
-            '想實際體驗後座空間與 Yamaha 音響，並領取完整書面落地試算表！',
+            '想實際體驗後座空間與 Yamaha 音響，並領取本月最新完整書面落地試算表！',
             '我方便預約的日期與時段大約是：＿＿＿，再請幫我安排，謝謝！'
           ].join('\n'));
         }
@@ -1989,12 +1985,14 @@
           useCredit = false;
           crToggle.checked = false;
           crToggle.disabled = true;
-          document.getElementById('creditToggleDesc').textContent = '「樂享版特仕車」已省 3 萬並附三件組，故不適用 1.5 萬配件金。';
+          document.getElementById('creditToggleDesc').textContent = '「樂享版特仕車」已省 3 萬並附三件組，故不適用當月配件金。';
         } else {
           crToggle.disabled = false;
           useCredit = true;
           crToggle.checked = true;
-          document.getElementById('creditToggleDesc').textContent = '好禮三選一自動折抵 $15,000（未滿不退差額）。';
+          document.getElementById('creditToggleDesc').textContent = PROMO.isExpired
+            ? '依本月最新原廠公告之配件金額度核抵（加 LINE 確認最新金額）。'
+            : `依 ${PROMO.effectiveMonthLabel} 原廠好禮專案核抵原廠配件（未滿不退差額）。`;
         }
 
         renderTrimPicker();
@@ -2021,34 +2019,27 @@
         });
       }
 
-      function setBudget(val) {
-        targetBudget = Math.max(0, Number(val) || 0);
-        document.getElementById('budgetSlider').value = Math.min(60000, Math.max(5000, targetBudget));
-        document.getElementById('budgetInput').value = targetBudget;
-        document.querySelectorAll('#budgetPresets .preset-chip').forEach((c) => {
-          c.classList.toggle('active', Number(c.dataset.budget) === targetBudget);
-        });
-        renderSummary();
-      }
-
       function renderBundles() {
         const trim = getTrim();
-        const creditAvail = trim.hasCredit && useCredit ? 15000 : 0;
+        const creditAvail = trim.hasCredit && useCredit ? (PROMO.xforce.creditBase || 0) : 0;
         const el = document.getElementById('bundleGrid');
         el.innerHTML = bundles
           .map((b) => {
             const validIds = b.items.filter((id) => !trim.includedIds.includes(id));
-            const total = validIds.reduce((s, id) => s + (accessories.find((a) => a.id === id)?.price || 0), 0);
-            const net = Math.max(0, total - Math.min(creditAvail, total));
+            const estTotal = validIds.reduce((s, id) => s + (accessories.find((a) => a.id === id)?.est || 0), 0);
+            const netEst = Math.max(0, estTotal - Math.min(creditAvail, estTotal));
+            const netHint = creditAvail > 0
+              ? (netEst <= 1500 ? '搭當月配件金預估自付極低' : `搭配件金預估區間：${formatRangeWan(Math.max(0, netEst - 3000), netEst + 4000)}`)
+              : `配件預估區間：${formatRangeWan(Math.max(0, estTotal - 3000), estTotal + 4000)}`;
             return `
               <button type="button" class="bundle-card ${activeBundleId === b.id ? 'active' : ''}" data-bundle="${b.id}">
                 <div class="bundle-top">
                   <span class="tag ${b.badgeClass}">${b.badge}</span>
-                  <span class="num" style="font-size:0.74rem; color:var(--ink-muted); font-weight:700;">${fmt(total)}</span>
+                  <span style="font-size:0.72rem; color:var(--ink-muted); font-weight:700;">共 ${validIds.length} 項</span>
                 </div>
                 <h4>${b.title}</h4>
                 <p>${b.desc}</p>
-                <div class="bundle-net">${creditAvail > 0 ? (net === 0 ? '折抵後自付 NT$ 0 🎉' : `扣 1.5 萬後自付 ${fmt(net)}`) : `配件合計 ${fmt(total)}`}</div>
+                <div class="bundle-net">${netHint}</div>
               </button>
             `;
           })
@@ -2062,7 +2053,6 @@
             activeBundleId = b.id;
             selectedAccIds.clear();
             b.items.filter((id) => !tNow.includedIds.includes(id)).forEach((id) => selectedAccIds.add(id));
-            setBudget(b.budget);
             renderBundles();
             renderAccessories();
             renderSummary();
@@ -2078,6 +2068,7 @@
           .map((a) => {
             const isIncluded = trim.includedIds.includes(a.id);
             const isSel = !isIncluded && selectedAccIds.has(a.id);
+            const tier = getTierLabel(a.est);
             return `
               <div class="acc-item ${isSel ? 'selected' : ''} ${isIncluded ? 'included' : ''} ${a.radioGroup ? 'is-radio' : ''}"
                    data-acc="${a.id}" role="button" tabindex="${isIncluded ? '-1' : '0'}" aria-pressed="${isSel}">
@@ -2089,7 +2080,11 @@
                   <p class="acc-desc">${a.desc}</p>
                 </div>
                 <div class="acc-bottom">
-                  <span class="acc-price">${isIncluded ? '此版本已內含' : fmt(a.price)}</span>
+                  <span style="display:inline-flex; align-items:center; gap:6px;">
+                    ${isIncluded
+                      ? '<span class="acc-price">此版本已內含</span>'
+                      : `<span class="acc-tier-pill">${tier}</span><span class="price-blur" aria-hidden="true">NT$ X,XXX</span>`}
+                  </span>
                   <span class="acc-meta">${isIncluded ? trim.includedNote : a.warranty}</span>
                 </div>
               </div>
@@ -2119,11 +2114,11 @@
       function renderSummary() {
         const p = computePlan();
         const tags = [
-          p.twoToneFee > 0 ? '<span class="chosen-tag">🎨 雙色黑頂 +1.5萬</span>' : '<span class="chosen-tag">單色塗裝</span>',
-          subNewCar ? '<span class="chosen-tag">🏛️ 新購 -5萬</span>' : '',
-          subOldCar ? '<span class="chosen-tag">♻️ 舊換新 -5萬</span>' : '',
-          needTowing ? '<span class="chosen-tag towing">🚛 需安排舊車拖吊</span>' : '',
-          giftCash ? '<span class="chosen-tag">💵 折現 -8千</span>' : '<span class="chosen-tag">🎁 送掃拖機</span>'
+          p.twoToneFee > 0 ? '<span class="chosen-tag">雙色黑頂 +1.5萬</span>' : '<span class="chosen-tag">單色塗裝</span>',
+          subNewCar ? '<span class="chosen-tag">新購 -5萬</span>' : '',
+          subOldCar ? '<span class="chosen-tag">舊換新 -5萬</span>' : '',
+          needTowing ? '<span class="chosen-tag towing">需安排舊車拖吊</span>' : '',
+          giftCash ? '<span class="chosen-tag">交車禮改評估折抵</span>' : '<span class="chosen-tag">當月領牌交車禮</span>'
         ].filter(Boolean);
 
         document.getElementById('chosenBanner').innerHTML = `
@@ -2131,25 +2126,25 @@
           <div class="chosen-tags">${tags.join('')}</div>
         `;
 
-        const denom = Math.max(targetBudget, 1);
-        const rawPct = Math.round((p.gross / denom) * 100);
+        // 配件搭配豐富度進度條（不暴露單品精確金額）
         const fill = document.getElementById('meterFill');
-        fill.style.width = Math.min(100, rawPct) + '%';
-        fill.className = 'meter-fill' + (p.gross > targetBudget ? ' over' : p.creditLimit > 0 && p.gross < 13500 ? ' warn' : '');
-        document.getElementById('meterPct').textContent = `${rawPct}%（目標 ${fmt(targetBudget)}）`;
+        const levelPct = p.chosen.length === 0 ? 0 : Math.min(100, Math.round((p.grossEst / 42000) * 100));
+        const levelLabel = p.chosen.length === 0 ? '未選配件' : p.grossEst <= 16000 ? '剛需實用級' : p.grossEst <= 30000 ? '進階防護級' : '旗艦全配級';
+        fill.style.width = levelPct + '%';
+        fill.className = 'meter-fill' + (p.grossEst > 32000 ? ' over' : '');
+        document.getElementById('meterPct').textContent = `${levelLabel}（${p.chosen.length} 項）`;
 
         const hint = document.getElementById('meterHint');
-        if (p.gross === 0) hint.textContent = '尚未選擇原廠配件，可套用左側套餐或展開清單挑配。';
-        else if (p.creditLimit > 0 && p.gross < 15000) hint.innerHTML = `💡 還有 <strong style="color:#fbbf24;">${fmt(p.unusedCredit)}</strong> 配件金未用完（未滿不退差額），可補選晴雨窗或警示燈！`;
-        else if (p.gross <= targetBudget) hint.innerHTML = `✅ 落在 ${fmt(targetBudget)} 目標內！${p.netAcc === 0 ? '配件自付 NT$ 0。' : `尚餘 ${fmt(targetBudget - p.gross)}。`}`;
-        else hint.innerHTML = `⚠️ 超出設定配件預算 ${fmt(p.gross - targetBudget)}。`;
+        if (p.chosen.length === 0) hint.textContent = '尚未選擇原廠配件，可套用左側組合或展開 34 項清單勾選。';
+        else if (p.creditBase > 0 && p.netAccEst <= 1500) hint.textContent = `所選組合可大幅運用 ${PROMO.effectiveMonthLabel} 原廠配件金折抵，精準金額由 LINE 書面確認。`;
+        else hint.textContent = `已將 ${p.chosen.length} 項原廠選配納入右側總價估算區間，單品組合價請加 LINE 領取當月明細。`;
 
         const listEl = document.getElementById('selectedList');
         if (p.chosen.length === 0) {
           listEl.innerHTML = '<div class="empty-sel">尚未勾選原廠配件</div>';
         } else {
           listEl.innerHTML = p.chosen
-            .map((a) => `<div class="sel-row"><span class="sel-row-name">${a.name}</span><span class="sel-row-price">${fmt(a.price)}</span><button type="button" class="sel-rm" data-rm="${a.id}" aria-label="移除">×</button></div>`)
+            .map((a) => `<div class="sel-row"><span class="sel-row-name">${a.name}</span><span class="sel-row-price" style="font-size:0.7rem; opacity:0.75;">${getTierLabel(a.est)}</span><button type="button" class="sel-rm" data-rm="${a.id}" aria-label="移除">×</button></div>`)
             .join('');
           listEl.querySelectorAll('[data-rm]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -2164,30 +2159,26 @@
 
         document.getElementById('sumCarPrice').textContent = fmt(p.trim.price);
         document.getElementById('twoToneLine').style.display = p.twoToneFee > 0 ? 'flex' : 'none';
-        document.getElementById('sumGross').textContent = fmt(p.gross);
-        document.getElementById('creditLine').style.display = p.creditLimit > 0 ? 'flex' : 'none';
-        document.getElementById('sumCredit').textContent = `- ${fmt(p.creditUsed)}`;
-        document.getElementById('unusedLine').style.display = p.creditLimit > 0 && p.unusedCredit > 0 && p.gross > 0 ? 'flex' : 'none';
-        document.getElementById('sumUnused').textContent = fmt(p.unusedCredit);
-        document.getElementById('sumNet').textContent = fmt(p.netAcc);
+        document.getElementById('accCountLabel').textContent = `已勾選原廠配件（${p.chosen.length} 項）`;
+        document.getElementById('sumGross').textContent = p.chosen.length === 0 ? '未勾選' : '單價保密・已計入區間';
+        document.getElementById('creditLine').style.display = p.trim.hasCredit && useCredit ? 'flex' : 'none';
+        document.getElementById('sumCredit').textContent = PROMO.isExpired ? '依最新月份核抵' : `${PROMO.effectiveMonthLabel}專案折抵`;
 
         const subLine = document.getElementById('subsidyLine');
         if (p.subsidyTotal > 0) {
           subLine.style.display = 'flex';
-          document.getElementById('subsidyLineLabel').textContent = subNewCar && subOldCar ? '2026 新購＋舊換新減徵' : subNewCar ? '2026 新購減徵' : '舊車換新減徵';
+          document.getElementById('subsidyLineLabel').textContent = subNewCar && subOldCar ? '政府新購＋舊換新減徵' : subNewCar ? '政府新購小客車減徵' : '政府舊車換新減徵';
           document.getElementById('sumSubsidy').textContent = `- ${fmt(p.subsidyTotal)}`;
         } else {
           subLine.style.display = 'none';
         }
-        document.getElementById('giftCashLine').style.display = p.giftCashFee > 0 ? 'flex' : 'none';
-        document.getElementById('grandTotal').textContent = fmt(p.grandTotal);
+        document.getElementById('giftCashLine').style.display = giftCash ? 'flex' : 'none';
+        document.getElementById('sumGiftCash').textContent = PROMO.isExpired ? '加 LINE 核對折抵' : '已計入估算區間';
+        document.getElementById('grandTotal').textContent = p.rangeText;
 
         syncAllLineLinks();
       }
 
-      document.querySelectorAll('#budgetPresets .preset-chip').forEach((btn) => btn.addEventListener('click', () => setBudget(btn.dataset.budget)));
-      document.getElementById('budgetSlider').addEventListener('input', (e) => setBudget(e.target.value));
-      document.getElementById('budgetInput').addEventListener('input', (e) => setBudget(e.target.value));
       document.getElementById('twoToneToggle').addEventListener('change', (e) => { addTwoTone = e.target.checked; renderSummary(); });
       document.getElementById('subNewCarToggle').addEventListener('change', (e) => { subNewCar = e.target.checked; renderSummary(); });
       document.getElementById('subOldCarToggle').addEventListener('change', (e) => { subOldCar = e.target.checked; renderSummary(); });
@@ -2198,7 +2189,7 @@
       });
       document.getElementById('giftCashToggle').addEventListener('change', (e) => {
         giftCash = e.target.checked;
-        document.getElementById('giftSubText').textContent = giftCash ? '已選折現 -NT$ 8,000' : '預設送伊萊克斯掃拖機';
+        document.getElementById('giftSubText').textContent = giftCash ? '已切換為評估折抵方案（依當月公告）' : PROMO.xforce.giftLabel;
         renderSummary();
       });
       document.getElementById('useCreditToggle').addEventListener('change', (e) => { useCredit = e.target.checked; renderBundles(); renderSummary(); });
@@ -2583,8 +2574,31 @@
       }
 
       // ============================================================
-      // 10. Init
+      // 10. Promo Rollover Sync & Init
       // ============================================================
+      function syncPromoUI() {
+        const giftSub = document.getElementById('giftSubText');
+        if (giftSub) giftSub.textContent = PROMO.xforce.giftLabel;
+
+        const eyebrow = document.getElementById('heroPromoEyebrow');
+        const brandSub = document.querySelector('.brand-sub');
+        const giftTag = document.getElementById('promoGiftTag');
+        const giftTitle = document.getElementById('promoGiftTitle');
+        const giftDesc = document.getElementById('promoGiftDesc');
+
+        if (PROMO.isExpired) {
+          if (eyebrow) eyebrow.textContent = 'MONTHLY ROLLING GUIDE · LATEST OFFER VIA LINE';
+          if (brandSub) brandSub.textContent = '最新選車指南｜匯豐汽車 董宸翔';
+          if (giftTag) giftTag.textContent = '最新月份領牌方案更新中';
+          if (giftTitle) giftTitle.textContent = '當月原廠領牌交車禮與好禮專案（滾動更新）';
+          if (giftDesc) giftDesc.textContent = '跨月後原廠交車禮、配件金與零利率方案將隨最新月份公告調整，請直接點選下方 LINE 按鈕領取本月最新書面專案條件。';
+        } else {
+          if (eyebrow) eyebrow.textContent = `${PROMO.campaignMonthLabel} BUYER GUIDE · VALID UNTIL ${PROMO.validUntil}`;
+          if (brandSub) brandSub.textContent = `${PROMO.campaignMonthLabel} 選車指南｜匯豐汽車 董宸翔`;
+        }
+      }
+
+      syncPromoUI();
       renderTierCards();
       selectTrim('cool', false);
     })();
