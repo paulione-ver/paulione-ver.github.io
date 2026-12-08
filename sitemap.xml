@@ -19,6 +19,18 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://paulione-ver.github.io/zinger/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://paulione-ver.github.io/delica/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://paulione-ver.github.io/jspace-cossi/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
