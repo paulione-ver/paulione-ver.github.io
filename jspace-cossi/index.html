@@ -29,7 +29,7 @@
         "name": "匯豐汽車股份有限公司 新莊營業所｜董宸翔 DonDon 選車顧問",
         "url": "https://paulione-ver.github.io/jspace-cossi/",
         "telephone": "+886-983-014-626",
-        "sameAs": ["https://line.me/R/ti/p/@777mkmoa"],
+        "sameAs": ["https://lin.ee/pwIkmUc"],
         "priceRange": "NT$678,000 - NT$748,000",
         "address": { "@type": "PostalAddress", "streetAddress": "思源路 56 號", "addressLocality": "新莊區", "addressRegion": "新北市", "postalCode": "242", "addressCountry": "TW" },
         "areaServed": ["新北市", "台北市", "桃園市", "基隆市", "新竹縣", "新竹市"]
@@ -256,7 +256,7 @@
           </p>
           <div class="hero-actions">
             <a href="#calc" class="btn btn-primary">試算客貨 vs 客車淨價</a>
-            <a href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer" class="btn btn-line" id="heroLineBtn">LINE 查雙色現車交期</a>
+            <a href="https://lin.ee/pwIkmUc" target="_blank" rel="noopener noreferrer" class="btn btn-line" id="heroLineBtn">LINE 查雙色現車交期</a>
             <a href="tel:0983014626" class="btn btn-ghost">0983-014-626</a>
           </div>
           <div class="hero-kpis">
@@ -323,7 +323,7 @@
               </div>
               <div class="hook-strip">
                 <span><strong>雙色與客製車色交期每日變動</strong>，建議先於 LINE 查詢最新可領牌配額。</span>
-                <a href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:7px 13px; font-size:0.8rem;" id="hookColorBtn">LINE 查雙色交期</a>
+                <a href="https://lin.ee/pwIkmUc" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:7px 13px; font-size:0.8rem;" id="hookColorBtn">LINE 查雙色交期</a>
               </div>
             </div>
 
@@ -367,7 +367,7 @@
             </div>
 
             <div style="display:grid; gap:8px;">
-              <a class="btn btn-line" style="width:100%;" id="sendLineBtn" href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer">傳 LINE 領取書面落地表與選配報價</a>
+              <a class="btn btn-line" style="width:100%;" id="sendLineBtn" href="https://lin.ee/pwIkmUc" target="_blank" rel="noopener noreferrer">傳 LINE 領取書面落地表與選配報價</a>
               <a class="btn btn-ghost" style="width:100%;" href="tel:0983014626">預約新莊所實坐 5 人 vs 8 人</a>
             </div>
           </aside>
@@ -400,7 +400,7 @@
             <h3 style="font-size:1.12rem; font-weight:900; margin-bottom:6px;">舊廂型車開滿 10 年？拍行照傳 LINE，免費核對資格、估殘值並安排到府拖吊</h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">服務覆蓋雙北、桃園、基隆與新竹。除了政府補助外，老車報廢另有一筆車體環保回收殘值可協助估算。</p>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a class="btn btn-line" id="towingLineBtn" href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer">LINE 免費核對老車資格與拖吊</a>
+              <a class="btn btn-line" id="towingLineBtn" href="https://lin.ee/pwIkmUc" target="_blank" rel="noopener noreferrer">LINE 免費核對老車資格與拖吊</a>
               <a class="btn btn-outline" href="../xforce/">對照休旅款 Mitsubishi XFORCE →</a>
             </div>
           </div>
@@ -416,13 +416,18 @@
 
   <div class="mobile-sticky-bar">
     <a class="sticky-call" href="tel:0983014626"><span style="font-size:0.88rem;">一鍵撥號</span><span style="font-size:0.68rem;" class="num">0983-014-626</span></a>
-    <a class="sticky-line" id="stickyLineBtn" href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer"><span style="font-size:0.88rem;">LINE 領取落地表</span><span style="font-size:0.68rem;" id="stickySub">J SPACE Cossi</span></a>
+    <a class="sticky-line" id="stickyLineBtn" href="https://lin.ee/pwIkmUc" target="_blank" rel="noopener noreferrer"><span style="font-size:0.88rem;">LINE 領取落地表</span><span style="font-size:0.68rem;" id="stickySub">J SPACE Cossi</span></a>
   </div>
 
   <script>
     (function () {
       'use strict';
-      const buildLine = (msg) => 'https://line.me/R/oaMessage/@777mkmoa/?' + encodeURIComponent(msg);
+      const setLine = (id, msg) => {
+        const el = typeof id === 'string' ? document.getElementById(id) : id;
+        if (!el) return;
+        if (window.setLineLink) window.setLineLink(el, msg);
+        else { el.href = 'https://lin.ee/pwIkmUc'; el.dataset.lineMsg = msg; }
+      };
       const fmt = (n) => 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
       const fmtW = (n) => (n / 10000).toFixed(1);
 
@@ -467,11 +472,10 @@
           `【補助後預估淨車價】約 ${fmtW(net)} 萬`,
           '想了解新莊所 5 人／8 人實車試乘與最新雙色交期，謝謝！'
         ].join('\n');
-        const url = buildLine(msg);
-        ['heroLineBtn', 'sendLineBtn', 'stickyLineBtn'].forEach((id) => { document.getElementById(id).href = url; });
+        ['heroLineBtn', 'sendLineBtn', 'stickyLineBtn'].forEach((id) => setLine(id, msg));
         document.getElementById('stickySub').textContent = `${t.name.replace('J SPACE Cossi ', '')} · 約 ${fmtW(net)} 萬`;
-        document.getElementById('hookColorBtn').href = buildLine(`宸翔您好！我想查詢 ${t.name} 的「${c.name}」最新可交車與領牌時程，謝謝！`);
-        document.getElementById('towingLineBtn').href = buildLine(`宸翔您好！我家有 10 年舊車想換購 ${t.name}，想拍行照請您核對資格、估殘值與安排拖吊！`);
+        setLine('hookColorBtn', `宸翔您好！我想查詢 ${t.name} 的「${c.name}」最新可交車與領牌時程，謝謝！`);
+        setLine('towingLineBtn', `宸翔您好！我家有 10 年舊車想換購 ${t.name}，想拍行照請您核對資格、估殘值與安排拖吊！`);
       }
 
       document.querySelectorAll('#trimGrid .pick-btn').forEach((b) => b.addEventListener('click', () => {

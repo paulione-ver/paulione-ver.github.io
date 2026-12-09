@@ -47,6 +47,76 @@
   }
 
   window.SITE_PROMO = PROMO;
+  window.LINE_OFFICIAL_URL = 'https://lin.ee/pwIkmUc';
+
+  function copyLineText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+      return;
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+
+  function showLineCopyToast() {
+    let toast = document.getElementById('dondonLineCopyToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'dondonLineCopyToast';
+      toast.setAttribute('role', 'status');
+      toast.style.cssText = [
+        'position:fixed',
+        'left:50%',
+        'bottom:84px',
+        'transform:translateX(-50%)',
+        'z-index:9999',
+        'background:#14161a',
+        'color:#ffffff',
+        'border:1px solid rgba(255,255,255,0.18)',
+        'box-shadow:0 12px 30px rgba(0,0,0,0.35)',
+        'border-radius:999px',
+        'padding:10px 18px',
+        'font-size:0.82rem',
+        'font-weight:700',
+        'max-width:calc(100vw - 24px)',
+        'text-align:center',
+        'transition:opacity 0.25s ease',
+        'pointer-events:none'
+      ].join(';');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = '已自動複製您的試算內容，進入 LINE 對話框貼上即可傳給宸翔！';
+    toast.style.opacity = '1';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () {
+      toast.style.opacity = '0';
+    }, 4200);
+  }
+
+  window.setLineLink = function (el, msg) {
+    if (!el) return;
+    el.href = window.LINE_OFFICIAL_URL;
+    if (msg) el.dataset.lineMsg = msg;
+  };
+
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[data-line-msg]') : null;
+    if (!a) return;
+    const msg = a.dataset.lineMsg;
+    if (msg) {
+      copyLineText(msg);
+      showLineCopyToast();
+    }
+  });
 
   // 全站自動在 navbar 下方注入克制低調的「當月動態效期聲明條」
   document.addEventListener('DOMContentLoaded', function () {
@@ -66,21 +136,21 @@
       'text-align:center'
     ].join(';');
 
-    const lineHref =
-      'https://line.me/R/oaMessage/@777mkmoa/?' +
-      encodeURIComponent(
-        '宸翔您好！我想確認本月（' +
-          PROMO.effectiveMonthLabel +
-          '）最新原廠購車優惠、配件金方案與可交車色配額，謝謝！'
-      );
+    const lineMsg =
+      '宸翔您好！我想確認本月（' +
+      PROMO.effectiveMonthLabel +
+      '）最新原廠購車優惠、配件金方案與可交車色配額，謝謝！';
 
     bar.innerHTML =
       '<span>' +
       (PROMO.isExpired ? PROMO.expiredNotice : PROMO.activeNotice) +
       '</span> ' +
       '<a href="' +
-      lineHref +
+      window.LINE_OFFICIAL_URL +
       '" target="_blank" rel="noopener noreferrer" style="color:#ffffff; text-decoration:underline; text-underline-offset:3px; font-weight:700; margin-left:6px; white-space:nowrap;">LINE 核對本月最新條件 →</a>';
+
+    const barLink = bar.querySelector('a');
+    if (barLink) barLink.dataset.lineMsg = lineMsg;
 
     nav.insertAdjacentElement('afterend', bar);
   });
