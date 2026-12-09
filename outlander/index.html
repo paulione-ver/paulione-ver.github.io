@@ -94,6 +94,15 @@
             }
           }
         ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "山林熱到不像話 | Mitsubishi Outlander 實車短影音（DonDonCars）",
+        "description": "DonDon 董宸翔實拍 2026 ALL NEW OUTLANDER 第 4 代日本原裝進口 SUV 戶外山林實車短影音，感受 1.5T 48V 輕油電、三區恆溫與日系旗艦座艙魅力。",
+        "thumbnailUrl": "https://i.ytimg.com/vi/2e18tdrFVdQ/hq2.jpg",
+        "uploadDate": "2026-12-08T00:00:00+08:00",
+        "contentUrl": "https://www.youtube.com/shorts/2e18tdrFVdQ",
+        "embedUrl": "https://www.youtube.com/embed/2e18tdrFVdQ"
       }
     ]
   }
@@ -211,6 +220,21 @@
     .lock-note { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); font-size: 0.78rem; color: #d1d5db; line-height: 1.55; }
     .blur-num { filter: blur(3.5px); font-family: var(--font-num); color: #fff; user-select: none; }
 
+    /* YouTube Shorts Showcase */
+    .shorts-shell { background: var(--bg-dark); color: var(--ink-light); border-radius: var(--radius-lg); border: 1px solid var(--border-dark); padding: clamp(20px, 3vw, 34px); display: grid; grid-template-columns: 300px 1fr; gap: clamp(20px, 3.6vw, 42px); align-items: center; }
+    .shorts-frame { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 40px rgba(0,0,0,0.45); margin: 0 auto; }
+    .shorts-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .shorts-points { list-style: none; display: grid; gap: 9px; margin: 16px 0 20px; font-size: 0.88rem; color: #cbd5e1; }
+    .shorts-points li { padding-left: 16px; position: relative; }
+    .shorts-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-weight: 900; }
+
+    /* Consultant & Official LINE@ QR Card */
+    .consultant-shell { background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: 1.35fr auto; gap: 24px; align-items: center; }
+    .contact-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .contact-chip { display: inline-flex; align-items: center; background: #f4f3ef; border: 1px solid var(--border-light); border-radius: 8px; padding: 8px 13px; font-size: 0.84rem; font-weight: 700; color: var(--ink-dark); }
+    .qr-panel { text-align: center; background: #f7f6f3; border: 1px solid var(--border-light); border-radius: 14px; padding: 16px; min-width: 196px; color: var(--ink-dark); }
+    .qr-panel img { width: 142px; height: 142px; border-radius: 8px; margin: 0 auto 8px; background: #fff; padding: 5px; border: 1px solid var(--border-light); }
+
     .mobile-sticky-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border-light); padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); grid-template-columns: 0.86fr 1.14fr; gap: 10px; }
     .sticky-call, .sticky-line { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; padding: 8px; min-height: 48px; font-weight: 700; }
     .sticky-call { background: var(--ink-dark); color: #fff; }
@@ -221,11 +245,12 @@
     body.elder-mode .hero-lead, body.elder-mode .hero-specs span, body.elder-mode .eyebrow { color: #4b5563; }
     body.elder-mode .hero-specs strong, body.elder-mode .hero-lead strong { color: #14161a; }
     body.elder-mode .btn-ghost { color: #14161a; border-color: #14161a; }
-    body.elder-mode .summary-box { background: #fff; color: #14161a; border: 1.5px solid #14161a; }
+    body.elder-mode .summary-box, body.elder-mode .shorts-shell { background: #fff; color: #14161a; border: 1.5px solid #14161a; }
+    body.elder-mode .shorts-points { color: #374151; }
     body.elder-mode .sum-line, body.elder-mode .sum-line.total, body.elder-mode .sum-line.total strong, body.elder-mode .lock-note { color: #14161a; }
     body.elder-mode .lock-note { background: #f4f3ef; border-color: #d6d3cb; }
 
-    @media (max-width: 980px) { .hero-grid, .editorial-grid, .calc-layout { grid-template-columns: 1fr; } .summary-box { position: static; } }
+    @media (max-width: 980px) { .hero-grid, .editorial-grid, .calc-layout, .shorts-shell { grid-template-columns: 1fr; } .summary-box { position: static; } }
     @media (max-width: 768px) {
       body { padding-bottom: 78px; }
       .nav-inner { flex-wrap: wrap; gap: 6px; padding: 8px 0; }
@@ -233,6 +258,8 @@
       .nav-links { order: 3; width: 100%; padding-top: 5px; border-top: 1px solid var(--border-dark); }
       .tier-opts { grid-template-columns: 1fr !important; }
       .stage-thumbs { grid-template-columns: repeat(3, 1fr) !important; }
+      .consultant-shell { grid-template-columns: 1fr; }
+      .qr-panel { max-width: 240px; width: 100%; margin: 0 auto; }
       .mobile-sticky-bar { display: grid; }
     }
   </style>
@@ -330,6 +357,43 @@
       </div>
     </section>
 
+    <section class="section section-white" id="video">
+      <div class="container">
+        <span class="sec-eyebrow">LIVE REEL · DONDONCARS SHORTS</span>
+        <h2 class="sec-title">實車動態短片：山林實測 ALL NEW OUTLANDER</h2>
+        <div class="shorts-shell">
+          <div class="shorts-frame">
+            <iframe
+              src="https://www.youtube.com/embed/2e18tdrFVdQ?rel=0"
+              title="山林熱到不像話 | Mitsubishi Outlander 實車短影音"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">FIELD FOOTAGE · YOUTUBE SHORTS</span>
+            <h3 style="font-size:clamp(1.25rem, 2.2vw, 1.7rem); font-weight:900; line-height:1.28; margin-bottom:10px;">
+              光看照片不夠準？<br />30 秒直擊 Outlander 戶外山林實車氛圍
+            </h3>
+            <p style="font-size:0.9rem; color:#b9c0cc; line-height:1.7;">
+              由 DonDon 董宸翔實拍呈現第 4 代日本原裝 Outlander 戶外實車姿態。無論是山林高溫下的<strong>三區獨立恆溫空調、雙前座通風座椅</strong>，或是 <strong>1.5T 48V 輕油電＋S-AWC 四驅</strong>的山路從容感，都歡迎親自到新莊營業所 1 對 1 試乘體驗。
+            </p>
+            <ul class="shorts-points">
+              <li>實車光影與日本原裝烤漆質感，動態角度一眼看清</li>
+              <li>支援手機直式全螢幕播放，點擊即可開啟聲音觀賞</li>
+              <li>看完想預約新莊所實駕或查本月到港車色，下方直接掃 LINE@ 洽詢</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-primary" href="#calc">往下試算三編成價格 →</a>
+              <a class="btn btn-ghost" href="https://youtube.com/shorts/2e18tdrFVdQ" target="_blank" rel="noopener noreferrer">前往 YouTube 觀看原片</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-stone" id="calc">
       <div class="container">
         <span class="sec-eyebrow">TRANSPARENT ESTIMATE</span>
@@ -408,6 +472,32 @@
         </div>
       </div>
     </section>
+
+    <section class="section section-white" id="contact">
+      <div class="container">
+        <div class="consultant-shell">
+          <div>
+            <span class="sec-eyebrow">PERSONAL CONSULTANT · OFFICIAL LINE@</span>
+            <h2 style="font-size:clamp(1.28rem, 2.2vw, 1.7rem); font-weight:900; margin-bottom:6px;">董宸翔（DonDon 選車顧問）</h2>
+            <p style="font-size:0.88rem; color:var(--ink-muted);">匯豐汽車股份有限公司 新莊營業所｜歡迎掃描官方 LINE@ QR Code 或來電預約 Outlander 1 對 1 靜態鑑賞與試駕，同步提供中古車估價、低利分期與乙／丙式車體險書面規劃。</p>
+            <div class="contact-chips">
+              <a class="contact-chip" href="tel:0983014626">手機：0983-014-626</a>
+              <a class="contact-chip" href="tel:0229913338">市話：(02) 2991-3338</a>
+              <a class="contact-chip" href="https://maps.google.com/?q=新北市新莊區思源路56號" target="_blank" rel="noopener noreferrer">新北市新莊區思源路 56 號</a>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:9px;">
+              <a class="btn btn-line" id="contactLineBtn" href="https://line.me/R/oaMessage/@777mkmoa/" target="_blank" rel="noopener noreferrer">加入官方 LINE@（@777mkmoa）</a>
+              <a class="btn btn-outline" href="../">回北台灣全車系總展間</a>
+            </div>
+          </div>
+          <div class="qr-panel">
+            <img src="https://qr-official.line.me/gs/M_777mkmoa_GW.png?oat_content=qr" onerror="this.onerror=null;this.src='../assets/line-qr.png';" alt="董宸翔 DonDon 官方 LINE@ QR Code" />
+            <strong class="num" style="display:block; font-size:0.9rem;">官方 LINE：@777mkmoa</strong>
+            <small style="color:var(--ink-muted); font-size:0.74rem;">手機掃碼加入・即時索取報價表</small>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="mobile-sticky-bar">
@@ -455,7 +545,10 @@
           '想預約匯豐新莊營業所 1 對 1 靜態鑑賞與試駕，謝謝！'
         ].join('\n');
         const url = buildLine(msg);
-        ['heroLineBtn', 'sendLineBtn', 'stickyLineBtn'].forEach((id) => { document.getElementById(id).href = url; });
+        ['heroLineBtn', 'sendLineBtn', 'stickyLineBtn', 'contactLineBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = url;
+        });
         document.getElementById('stickySub').textContent = `${t.short} · 約 ${fmtW(net)} 萬`;
       }
 
