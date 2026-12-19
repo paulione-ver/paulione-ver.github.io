@@ -1,12 +1,14 @@
 /**
- * DonDon 董宸翔｜北台灣中華三菱雲端展間 — 全站每月促銷集中設定檔
- * ============================================================
- * 【每月 1 號只需修改這個檔案（約 10 秒），全站 7 頁自動同步！】
+ * DonDon 董宸翔｜北台灣中華三菱雲端展間 — 全站促銷、來源追蹤與 LINE 詢問單收單引擎
+ * =========================================================================
+ * 【每月 1 號只需修改上方 PROMO 區塊（約 10 秒），全站 7 頁自動同步！】
  *
- * 防過期保險機制：
- * 若系統日期超過 validUntil（例如跨年 1/1 尚未手動更新），
- * 全站將自動隱藏過期月份細節，切換為「最新月份專案更新中・加 LINE 即時核對」模式，
- * 避免顧客看到過期贈品或上月配件金條件造成誤會。
+ * 內建三大全站自動化機制：
+ * 1. 跨月／跨年防過期保險：超過 validUntil 自動切換保守模式，避免承諾過期方案。
+ * 2. 全站進線來源追蹤（Attribution）：自動辨識 ?src= / ?utm_source= / referrer
+ *    （Threads / FB / IG / YouTube Shorts / TikTok / Google 搜尋 / 商家地圖），跨頁保留並自動寫入詢問單。
+ * 3. 一鍵帶入 LINE 詢問單彈窗（Lead Sheet Modal）：點選任一 LINE 按鈕時，提供希望月付與關鍵字分流
+ *    （規劃／估價／試乘／月付）快選，一鍵複製完整試算詢問單並直開 https://lin.ee/pwIkmUc 貼上送出。
  */
 (function () {
   'use strict';
@@ -49,25 +51,152 @@
   window.SITE_PROMO = PROMO;
   window.LINE_OFFICIAL_URL = 'https://lin.ee/pwIkmUc';
 
-  function copyLineText(text) {
-    if (!text) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(function () {});
-      return;
+  // ============================================================
+  // A. 進線來源自動追蹤（?src= / ?utm_source= / referrer 跨頁保留）
+  // ============================================================
+  const SRC_STORE_KEY = 'dondon_lead_src_v1';
+  const SRC_LABELS = {
+    threads: 'Threads',
+    th: 'Threads',
+    fb: 'FB',
+    facebook: 'FB',
+    fb_group: 'FB 社團',
+    ig: 'IG',
+    instagram: 'IG',
+    yt: 'YouTube Shorts',
+    youtube: 'YouTube Shorts',
+    shorts: 'YouTube Shorts',
+    tiktok: 'TikTok',
+    tt: 'TikTok',
+    google: 'Google 搜尋',
+    seo: 'Google 搜尋',
+    gbp: 'Google 商家地圖',
+    maps: 'Google 商家地圖',
+    gmaps: 'Google 商家地圖',
+    line: 'LINE 官方帳號',
+    share: '親友轉傳',
+    family: '親友轉傳',
+    card: '實體名片／QR'
+  };
+
+  function getCurrentPageLabel() {
+    const p = (window.location.pathname || '/').toLowerCase();
+    if (p.indexOf('/xforce') !== -1) return 'XFORCE';
+    if (p.indexOf('/outlander') !== -1) return 'Outlander';
+    if (p.indexOf('/zinger') !== -1) return 'ZINGER 1.5T';
+    if (p.indexOf('/delica') !== -1) return 'Delica 得利卡';
+    if (p.indexOf('/jspace-cossi') !== -1) return 'J SPACE Cossi';
+    if (p.indexOf('/jspace-pro') !== -1) return 'J SPACE 商用';
+    return '總展間首頁';
+  }
+
+  function detectLeadSource() {
+    const params = new URLSearchParams(window.location.search || '');
+    const rawParam =
+      params.get('src') ||
+      params.get('utm_source') ||
+      params.get('ref') ||
+      '';
+    const campaign = params.get('utm_campaign') || params.get('c') || '';
+
+    if (rawParam) {
+      const key = rawParam.trim().toLowerCase();
+      const label = SRC_LABELS[key] || rawParam.trim();
+      const info = {
+        source: label,
+        campaign: campaign.trim(),
+        landingPage: getCurrentPageLabel(),
+        ts: Date.now()
+      };
+      try {
+        sessionStorage.setItem(SRC_STORE_KEY, JSON.stringify(info));
+        localStorage.setItem(SRC_STORE_KEY, JSON.stringify(info));
+      } catch (e) {}
+      return info;
     }
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SRC_STORE_KEY) || 'null');
+      if (saved && saved.source) return saved;
+    } catch (e) {}
+
+    const ref = (document.referrer || '').toLowerCase();
+    let refLabel = '';
+    if (ref) {
+      if (ref.indexOf('threads.net') !== -1 || ref.indexOf('threads.com') !== -1) refLabel = 'Threads';
+      else if (ref.indexOf('facebook.com') !== -1 || ref.indexOf('fb.com') !== -1) refLabel = 'FB';
+      else if (ref.indexOf('instagram.com') !== -1) refLabel = 'IG';
+      else if (ref.indexOf('youtube.com') !== -1 || ref.indexOf('youtu.be') !== -1) refLabel = 'YouTube';
+      else if (ref.indexOf('tiktok.com') !== -1) refLabel = 'TikTok';
+      else if (ref.indexOf('google.') !== -1) refLabel = 'Google 搜尋';
+      else if (ref.indexOf('bing.com') !== -1) refLabel = 'Bing 搜尋';
+      else if (ref.indexOf('yahoo.') !== -1) refLabel = 'Yahoo 搜尋';
+      else if (ref.indexOf('line.me') !== -1) refLabel = 'LINE';
+      else if (ref.indexOf('paulione-ver.github.io') === -1) {
+        try {
+          refLabel = new URL(document.referrer).hostname.replace(/^www\./, '');
+        } catch (e) {}
+      }
+    }
+
+    if (refLabel) {
+      const info = { source: refLabel, campaign: '', landingPage: getCurrentPageLabel(), ts: Date.now() };
+      try { sessionStorage.setItem(SRC_STORE_KEY, JSON.stringify(info)); } catch (e) {}
+      return info;
+    }
+
+    try {
+      const last = JSON.parse(localStorage.getItem(SRC_STORE_KEY) || 'null');
+      if (last && last.source && Date.now() - (last.ts || 0) < 7 * 86400 * 1000) {
+        return last;
+      }
+    } catch (e) {}
+
+    return { source: '直接造訪', campaign: '', landingPage: getCurrentPageLabel(), ts: Date.now() };
+  }
+
+  const LEAD_SOURCE = detectLeadSource();
+  window.getLeadSourceInfo = function () {
+    return Object.assign({}, LEAD_SOURCE, { currentPage: getCurrentPageLabel() });
+  };
+
+  function formatSourceLine() {
+    const cur = getCurrentPageLabel();
+    const parts = [LEAD_SOURCE.source];
+    if (LEAD_SOURCE.campaign) parts.push(LEAD_SOURCE.campaign);
+    const pageTrail =
+      LEAD_SOURCE.landingPage && LEAD_SOURCE.landingPage !== cur
+        ? LEAD_SOURCE.landingPage + ' → ' + cur
+        : cur;
+    return '【進線來源】' + parts.join(' / ') + '（頁面：' + pageTrail + '）';
+  }
+
+  // ============================================================
+  // B. 剪貼簿複製與輕量提示
+  // ============================================================
+  function copyLineText(text) {
+    if (!text) return false;
+    let copied = false;
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      document.execCommand('copy');
+      ta.setSelectionRange(0, text.length);
+      copied = document.execCommand('copy');
       document.body.removeChild(ta);
     } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+      copied = true;
+    }
+    return copied;
   }
 
-  function showLineCopyToast() {
+  function showLineCopyToast(customText) {
     let toast = document.getElementById('dondonLineCopyToast');
     if (!toast) {
       toast = document.createElement('div');
@@ -78,11 +207,11 @@
         'left:50%',
         'bottom:84px',
         'transform:translateX(-50%)',
-        'z-index:9999',
+        'z-index:10050',
         'background:#14161a',
         'color:#ffffff',
-        'border:1px solid rgba(255,255,255,0.18)',
-        'box-shadow:0 12px 30px rgba(0,0,0,0.35)',
+        'border:1px solid rgba(255,255,255,0.2)',
+        'box-shadow:0 12px 30px rgba(0,0,0,0.4)',
         'border-radius:999px',
         'padding:10px 18px',
         'font-size:0.82rem',
@@ -94,7 +223,8 @@
       ].join(';');
       document.body.appendChild(toast);
     }
-    toast.textContent = '已自動複製您的試算內容，進入 LINE 對話框貼上即可傳給宸翔！';
+    toast.textContent =
+      customText || '已自動複製您的詢問單！進入 LINE 對話框貼上即可送出給宸翔。';
     toast.style.opacity = '1';
     clearTimeout(toast._timer);
     toast._timer = setTimeout(function () {
@@ -108,13 +238,191 @@
     if (msg) el.dataset.lineMsg = msg;
   };
 
+  // ============================================================
+  // C. 全站 7 頁「一鍵帶入 LINE 詢問單確認彈窗」（支援月付快選＋關鍵字分流）
+  // ============================================================
+  const MODAL_STYLE = [
+    '#dondonLeadModal{position:fixed;inset:0;z-index:10020;background:rgba(11,13,17,0.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px;}',
+    '#dondonLeadModal.open{display:flex;}',
+    '#dondonLeadSheet{background:#ffffff;color:#14161a;width:min(540px,100%);max-height:90vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(20,22,26,0.12);box-shadow:0 24px 60px rgba(0,0,0,0.42);padding:20px 20px 18px;font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;}',
+    '.dlm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;}',
+    '.dlm-title{font-size:1.08rem;font-weight:900;line-height:1.3;color:#14161a;}',
+    '.dlm-sub{font-size:0.78rem;color:#5f6572;margin-top:3px;}',
+    '.dlm-close{width:32px;height:32px;border-radius:8px;background:#f4f3ef;color:#14161a;font-size:1.1rem;font-weight:900;flex-shrink:0;display:grid;place-items:center;cursor:pointer;border:1px solid rgba(20,22,26,0.1);}',
+    '.dlm-trust{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:9px;padding:7px 11px;font-size:0.76rem;font-weight:700;margin-bottom:12px;}',
+    '.dlm-label{font-size:0.78rem;font-weight:800;color:#14161a;margin:10px 0 6px;display:block;}',
+    '.dlm-pills{display:flex;flex-wrap:wrap;gap:6px;}',
+    '.dlm-pill{padding:6px 11px;border-radius:999px;font-size:0.77rem;font-weight:700;background:#f4f3ef;color:#374151;border:1.5px solid transparent;cursor:pointer;transition:all 0.15s;}',
+    '.dlm-pill:hover{background:#eae8e1;}',
+    '.dlm-pill.active{background:#14161a;color:#ffffff;border-color:#14161a;}',
+    '.dlm-preview{width:100%;min-height:132px;max-height:210px;margin-top:8px;padding:11px 12px;border-radius:10px;border:1px solid rgba(20,22,26,0.16);background:#f9f8f5;color:#14161a;font-size:0.8rem;line-height:1.55;resize:vertical;font-family:inherit;}',
+    '.dlm-actions{display:grid;gap:8px;margin-top:12px;}',
+    '.dlm-go-line{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:11px;background:#06b34c;color:#ffffff;font-weight:900;font-size:0.95rem;text-decoration:none;text-align:center;transition:background 0.16s;}',
+    '.dlm-go-line:hover{background:#05963f;}',
+    '.dlm-copy-only{width:100%;padding:9px 14px;border-radius:10px;background:#f4f3ef;color:#14161a;font-weight:700;font-size:0.82rem;border:1px solid rgba(20,22,26,0.12);cursor:pointer;}',
+    '.dlm-step-hint{font-size:0.74rem;color:#5f6572;text-align:center;margin-top:6px;}',
+    'body.elder-mode #dondonLeadSheet .dlm-title{font-size:1.28rem;}',
+    'body.elder-mode #dondonLeadSheet .dlm-sub,body.elder-mode #dondonLeadSheet .dlm-trust,body.elder-mode #dondonLeadSheet .dlm-label,body.elder-mode #dondonLeadSheet .dlm-pill,body.elder-mode #dondonLeadSheet .dlm-preview,body.elder-mode #dondonLeadSheet .dlm-copy-only{font-size:1rem;}',
+    'body.elder-mode #dondonLeadSheet .dlm-go-line{font-size:1.12rem;padding:15px 18px;}'
+  ].join('');
+
+  const modalState = {
+    baseMsg: '',
+    intent: '規劃',
+    budget: '不限／先看書面總價'
+  };
+
+  function inferIntentFromMsg(msg, triggerEl) {
+    const id = ((triggerEl && triggerEl.id) || '').toLowerCase();
+    const txt = (msg || '') + ' ' + id;
+    if (txt.indexOf('估價') !== -1 || txt.indexOf('拖吊') !== -1 || txt.indexOf('殘值') !== -1 || txt.indexOf('towing') !== -1) {
+      return '估價';
+    }
+    if (txt.indexOf('月付') !== -1 || txt.indexOf('分期') !== -1 || txt.indexOf('loan') !== -1) {
+      return '月付';
+    }
+    if (txt.indexOf('試駕') !== -1 || txt.indexOf('試乘') !== -1 || txt.indexOf('testdrive') !== -1) {
+      return '試乘';
+    }
+    return '規劃';
+  }
+
+  function composeFinalLeadMessage() {
+    const lines = [
+      '【LINE 關鍵字】' + modalState.intent,
+      modalState.baseMsg.trim()
+    ];
+    if (modalState.budget) {
+      lines.push('【希望月付／付款方式】' + modalState.budget);
+    }
+    lines.push(formatSourceLine());
+    return lines.join('\n');
+  }
+
+  function ensureLeadModal() {
+    if (document.getElementById('dondonLeadModal')) return;
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = MODAL_STYLE;
+    document.head.appendChild(styleEl);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'dondonLeadModal';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-labelledby', 'dlmHeading');
+    wrap.innerHTML = [
+      '<div id="dondonLeadSheet">',
+      '  <div class="dlm-head">',
+      '    <div>',
+      '      <div class="dlm-title" id="dlmHeading">您的專屬詢問單已整理好！</div>',
+      '      <div class="dlm-sub">不用進 LINE 重打字，點下方綠色按鈕自動複製並開啟 @777mkmoa 貼上即可。</div>',
+      '    </div>',
+      '    <button type="button" class="dlm-close" id="dlmCloseBtn" aria-label="關閉">×</button>',
+      '  </div>',
+      '  <div class="dlm-trust">✓ 免留電話　✓ 不奪命連環 call　✓ 只給透明書面數字，已讀不回也沒關係</div>',
+      '  <span class="dlm-label">1. 您目前最想先處理哪一項？（對應 LINE 關鍵字快速分流）</span>',
+      '  <div class="dlm-pills" id="dlmIntentPills">',
+      '    <button type="button" class="dlm-pill" data-intent="規劃">規劃｜選車與菜單報價</button>',
+      '    <button type="button" class="dlm-pill" data-intent="月付">月付｜頭期與分期試算</button>',
+      '    <button type="button" class="dlm-pill" data-intent="估價">估價｜舊車中古 vs 報廢</button>',
+      '    <button type="button" class="dlm-pill" data-intent="試乘">試乘｜約新莊所 1 對 1 看車</button>',
+      '  </div>',
+      '  <span class="dlm-label">2. 希望月付壓在多少？（點選會自動寫進詢問單）</span>',
+      '  <div class="dlm-pills" id="dlmBudgetPills">',
+      '    <button type="button" class="dlm-pill active" data-budget="不限／先看書面總價">先看書面總價</button>',
+      '    <button type="button" class="dlm-pill" data-budget="現金購車">現金購車</button>',
+      '    <button type="button" class="dlm-pill" data-budget="月付壓在 1 萬內">月付 1 萬內</button>',
+      '    <button type="button" class="dlm-pill" data-budget="月付壓在 1.2 萬內">月付 1.2 萬內</button>',
+      '    <button type="button" class="dlm-pill" data-budget="月付壓在 1.5 萬內">月付 1.5 萬內</button>',
+      '    <button type="button" class="dlm-pill" data-budget="公司行號分期／車隊">企業分期</button>',
+      '  </div>',
+      '  <span class="dlm-label">3. 將帶入 LINE 的詢問單內容（已自動附來源標記，可直接微調）</span>',
+      '  <textarea id="dlmPreview" class="dlm-preview"></textarea>',
+      '  <div class="dlm-actions">',
+      '    <a id="dlmGoLineBtn" class="dlm-go-line" href="' + window.LINE_OFFICIAL_URL + '" target="_blank" rel="noopener noreferrer">一鍵複製詢問單 → 前往 LINE 貼上送出</a>',
+      '    <button type="button" id="dlmCopyOnlyBtn" class="dlm-copy-only">只複製詢問單文字（方便先傳給家人／老闆看）</button>',
+      '  </div>',
+      '  <div class="dlm-step-hint">步驟：點綠色按鈕 → 進入 LINE（@777mkmoa）對話框長按「貼上」送出即可！</div>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(wrap);
+
+    const closeModal = function () {
+      wrap.classList.remove('open');
+    };
+
+    document.getElementById('dlmCloseBtn').addEventListener('click', closeModal);
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('open')) closeModal();
+    });
+
+    const refreshPreview = function () {
+      document.querySelectorAll('#dlmIntentPills .dlm-pill').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.intent === modalState.intent);
+      });
+      document.querySelectorAll('#dlmBudgetPills .dlm-pill').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.budget === modalState.budget);
+      });
+      document.getElementById('dlmPreview').value = composeFinalLeadMessage();
+    };
+
+    document.querySelectorAll('#dlmIntentPills .dlm-pill').forEach(function (b) {
+      b.addEventListener('click', function () {
+        modalState.intent = b.dataset.intent;
+        refreshPreview();
+      });
+    });
+    document.querySelectorAll('#dlmBudgetPills .dlm-pill').forEach(function (b) {
+      b.addEventListener('click', function () {
+        modalState.budget = b.dataset.budget;
+        refreshPreview();
+      });
+    });
+
+    document.getElementById('dlmGoLineBtn').addEventListener('click', function () {
+      const txt = document.getElementById('dlmPreview').value;
+      copyLineText(txt);
+      showLineCopyToast('詢問單已複製！進入 LINE 對話框長按「貼上」送出即可。');
+      setTimeout(closeModal, 350);
+    });
+
+    document.getElementById('dlmCopyOnlyBtn').addEventListener('click', function () {
+      const txt = document.getElementById('dlmPreview').value;
+      copyLineText(txt);
+      const btn = document.getElementById('dlmCopyOnlyBtn');
+      const orig = btn.textContent;
+      btn.textContent = '✓ 已複製詢問單文字！可直接貼到 LINE 或傳給家人';
+      showLineCopyToast('已複製完整詢問單文字！');
+      setTimeout(function () {
+        btn.textContent = orig;
+      }, 2500);
+    });
+
+    wrap._refresh = refreshPreview;
+  }
+
+  function openLeadModal(baseMsg, triggerEl) {
+    ensureLeadModal();
+    modalState.baseMsg = baseMsg || '宸翔您好！我想諮詢中華三菱購車方案與 2026 補助試算，謝謝！';
+    modalState.intent = inferIntentFromMsg(modalState.baseMsg, triggerEl);
+    const wrap = document.getElementById('dondonLeadModal');
+    if (wrap._refresh) wrap._refresh();
+    // 預先嘗試複製一次，雙重保險
+    copyLineText(document.getElementById('dlmPreview').value);
+    wrap.classList.add('open');
+  }
+
   document.addEventListener('click', function (e) {
     const a = e.target && e.target.closest ? e.target.closest('a[data-line-msg]') : null;
-    if (!a) return;
+    if (!a || a.id === 'dlmGoLineBtn') return;
     const msg = a.dataset.lineMsg;
     if (msg) {
-      copyLineText(msg);
-      showLineCopyToast();
+      e.preventDefault();
+      openLeadModal(msg, a);
     }
   });
 
