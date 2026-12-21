@@ -462,4 +462,50 @@
 
     nav.insertAdjacentElement('afterend', bar);
   });
+
+  // 全站 GA4 / Google Tag 轉換事件自動追蹤（LINE 點擊、加價階梯切車、休旅比較互動）
+  document.addEventListener('click', function (e) {
+    if (typeof window.gtag !== 'function' || !e.target || !e.target.closest) return;
+    const params = new URLSearchParams(window.location.search);
+    const fromSource = params.get('from') || params.get('utm_source') || 'direct';
+    const pagePath = window.location.pathname;
+
+    const lineEl = e.target.closest('a[href*="lin.ee"], a[href*="line.me"], a[data-line-msg], #dlmGoLineBtn');
+    if (lineEl) {
+      window.gtag('event', 'line_cta_click', {
+        page_path: pagePath,
+        cta_id: lineEl.id || lineEl.dataset.trackCta || 'line_link',
+        cta_text: (lineEl.textContent || '').trim().slice(0, 60),
+        from_source: fromSource
+      });
+      return;
+    }
+
+    const ladderTab = e.target.closest('.tab[data-id]');
+    if (ladderTab && pagePath.indexOf('trim-ladder') !== -1) {
+      window.gtag('event', 'trim_ladder_view_car', {
+        car_series: ladderTab.dataset.id,
+        from_source: fromSource
+      });
+      return;
+    }
+
+    const tierTab = e.target.closest('[data-tier]');
+    if (tierTab && pagePath.indexOf('suv-compare') !== -1) {
+      window.gtag('event', 'suv_compare_tier', {
+        tier: tierTab.dataset.tier,
+        from_source: fromSource
+      });
+      return;
+    }
+
+    const dlLink = e.target.closest('a[download]');
+    if (dlLink) {
+      window.gtag('event', 'card_download', {
+        page_path: pagePath,
+        file_name: dlLink.getAttribute('download') || dlLink.getAttribute('href') || '',
+        from_source: fromSource
+      });
+    }
+  });
 })();
