@@ -345,6 +345,40 @@
       .kpi-grid { grid-template-columns: 1fr; }
       .png-grid { grid-template-columns: 1fr; }
     }
+
+    /* 11月熱銷排行與任性原則區塊 */
+    .rank-panel { background: linear-gradient(145deg, #0f1e3a, #111827); color: #f8fafc; border-radius: 18px; padding: 20px 22px; margin: 18px 0 22px; border: 1px solid rgba(147,197,253,0.2); }
+    .rank-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .rank-head h3 { font-size: 1.08rem; font-weight: 900; color: #fde047; margin: 0; }
+    .rank-head span { font-size: 0.78rem; color: #bfdbfe; }
+    .rank-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 960px) { .rank-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .rank-grid { grid-template-columns: 1fr; } }
+    .rk-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 12px; }
+    .rk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .rk-no { font-size: 0.72rem; font-weight: 900; background: #f97316; color: #fff; padding: 2px 7px; border-radius: 99px; }
+    .rk-no.gold { background: #fde047; color: #111827; }
+    .rk-no.blue { background: #2563eb; color: #fff; }
+    .rk-qty { font-size: 0.92rem; font-weight: 900; color: #fde047; font-family: var(--font-num, sans-serif); }
+    .rk-name { font-size: 0.92rem; font-weight: 800; color: #fff; margin: 5px 0 4px; }
+    .rk-fit { font-size: 0.75rem; color: #cbd5e1; line-height: 1.45; }
+    .rk-fit b { color: #fde047; }
+    .rk-foot { margin-top: 12px; font-size: 0.76rem; color: #93c5fd; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
+    .chip-rank { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: 800; }
+    .chip-rank.top { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .chip-rank.dark { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .trust-sec { margin: 28px 0 18px; }
+    .trust-box { background: linear-gradient(145deg, #0b1528, #13264a); color: #f8fafc; border-radius: 20px; padding: 26px 24px; border: 1px solid rgba(147,197,253,0.22); }
+    .trust-box h2 { font-size: 1.28rem; font-weight: 900; color: #fff; margin: 0 0 6px; }
+    .trust-box h2 em { font-style: normal; color: #fde047; }
+    .trust-box .t-sub { font-size: 0.86rem; color: #bfdbfe; margin: 0 0 16px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .trust-grid { grid-template-columns: 1fr; } }
+    .t-item { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; }
+    .t-item .t-num { display: inline-block; font-size: 0.72rem; font-weight: 900; background: #f97316; color: #fff; padding: 2px 8px; border-radius: 99px; margin-bottom: 8px; }
+    .t-item strong { display: block; font-size: 0.96rem; color: #fde047; margin-bottom: 5px; }
+    .t-item p { font-size: 0.8rem; color: #dbeafe; line-height: 1.5; margin: 0; }
   </style>
 </head>
 <body>
@@ -461,6 +495,65 @@
               <button class="pill-btn" data-years="5" type="button">開 5 年</button>
               <button class="pill-btn active" data-years="10" type="button">開 10 年</button>
             </div>
+            <div class="sim-group">
+              <span class="sim-label">排列方式：</span>
+              <button class="pill-btn active" data-sort="tier" type="button">依預算五級距</button>
+              <button class="pill-btn" data-sort="rank" type="button">🏆 依 11 月熱銷排行</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2026/11 TAIWAN REGISTRATION RANKING × HONEST FIT -->
+        <div class="rank-panel" id="novRankPanel">
+          <div class="rank-head">
+            <h3>🏆 2026 年 11 月台灣休旅掛牌排行 × 「銷量王適不適合我？」</h3>
+            <span>資料來源：交通部監理站 2026/11 月表（總市場 36,004 輛）｜對手賣得好也老實寫</span>
+          </div>
+          <div class="rank-grid">
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no gold">總市場 No.1</span><span class="rk-qty">3,877 輛</span></div>
+              <div class="rk-name">Toyota Corolla Cross</div>
+              <div class="rk-fit"><b>適合跟風：</b>保值省油最安全。<br><b>別盲買：</b>重視後座寬敞或高速靜謐度建議往上看。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no gold">進口 No.1</span><span class="rk-qty">2,112 輛</span></div>
+              <div class="rk-name">Toyota RAV4</div>
+              <div class="rk-fit"><b>適合跟風：</b>大五座口碑最穩。<br><b>別盲買：</b>2.5L 少拿新購 5 萬、10 年稅金多 10.5 萬。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no gold">豪華 No.1</span><span class="rk-qty">1,349 輛</span></div>
+              <div class="rk-name">Lexus NX 車系</div>
+              <div class="rk-fit"><b>適合跟風：</b>面子＋妥善率＋殘值三贏。<br><b>別盲買：</b>NX 200 動力溫和、預算需拉至 170 萬級。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no">進口大黑馬</span><span class="rk-qty">1,279 輛</span></div>
+              <div class="rk-name">Mazda CX-5</div>
+              <div class="rk-fit"><b>適合跟風：</b>大改款質感創在台新高。<br><b>別盲買：</b>2.0L 以上稅金較高，後廂高度偏流線。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no blue">國產 No.2</span><span class="rk-qty">1,111 輛</span></div>
+              <div class="rk-name">Toyota Yaris Cross</div>
+              <div class="rk-fit"><b>適合跟風：</b>預算最省、市區超好鑽。<br><b>別盲買：</b>常滿載 4 位大人跑長途會偏緊湊。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no blue">國產 No.3</span><span class="rk-qty">754 輛</span></div>
+              <div class="rk-name">Honda CR-V</div>
+              <div class="rk-fit"><b>適合跟風：</b>後座空間與 90° 後門超友善長輩。<br><b>別盲買：</b>無第三排，下訂前務必確認客貨／客車認證。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no blue">國產並列 No.4</span><span class="rk-qty">743 輛</span></div>
+              <div class="rk-name">Honda HR-V</div>
+              <div class="rk-fit"><b>適合跟風：</b>ULTR 座椅變化極好用。<br><b>別盲買：</b>各階配備落差大，要先對照規配表。</div>
+            </div>
+            <div class="rk-card">
+              <div class="rk-top"><span class="rk-no blue">國產前 10</span><span class="rk-qty">339 輛</span></div>
+              <div class="rk-name">Mitsubishi XFORCE</div>
+              <div class="rk-fit"><b>老實說：</b>銷量不如雙田，2026 累計破 4,876 輛；靠 5.2m 迴轉＋8 段後座＋L2 配滿切入。</div>
+            </div>
+          </div>
+          <div class="rk-foot">
+            <span>※ Tesla Model Y 因船期空窗 11 月僅 23 輛，但今年累計已破 9,300 輛，屬船期集中交車型；4 代 Outlander 9 月剛導入進口，依到港配額交車。</span>
+            <button type="button" class="pill-btn" id="jumpRankSortBtn" style="background:#f97316;color:#fff;border-color:#f97316;">一鍵切換「依 11 月熱銷排序」看全部 18 款 →</button>
           </div>
         </div>
 
@@ -521,6 +614,37 @@
             <div class="png-foot">
               <strong>級距 E｜170–249 萬</strong>
               <a class="dl-btn" href="../assets/compare-cards/card-tier-e-170-249.png" download="DonDon_E_170-249萬旗艦純電懶人包.png">下載高清圖卡</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-sec" id="my-principles">
+      <div class="container">
+        <div class="trust-box">
+          <h2>找我買車前的 <em>4 條先說清楚</em>（我的任性原則）</h2>
+          <p class="t-sub">比起貼一張名片要你私訊，我更想先把合作方式講白——合拍再聊，完全不勉強。</p>
+          <div class="trust-grid">
+            <div class="t-item">
+              <span class="t-num">原則 01</span>
+              <strong>不推最貴的，只找甜蜜點</strong>
+              <p>用不到四驅、第三排或頂規音響，我會直接叫你買中階把錢省下來，不為了衝業績硬推高階。</p>
+            </div>
+            <div class="t-item">
+              <span class="t-num">原則 02</span>
+              <strong>不玩殺價套路，拒絕流血單</strong>
+              <p>不先開高價再假裝大折、不拿回饋當釣餌；我把合理折讓、稅金與補助攤開算，讓你買得安心。</p>
+            </div>
+            <div class="t-item">
+              <span class="t-num">原則 03</span>
+              <strong>缺點先說，對手賣得好也照寫</strong>
+              <p>這頁連 Toyota、Lexus、Mazda 的 11 月掛牌冠軍都直接列給你；適合別牌我就直接幫你轉介熟識窗口。</p>
+            </div>
+            <div class="t-item">
+              <span class="t-num">原則 04</span>
+              <strong>交車後還找得到人</strong>
+              <p>新車交車教學、功能設定、定保提醒與舊車拖吊代辦都透過 LINE 持續服務，不會簽完單就消失。</p>
             </div>
           </div>
         </div>
@@ -656,6 +780,7 @@
       // Tier A
       {
         id: 'yaris-cross', tier: '70-90', name: 'Toyota Yaris Cross', origin: '國產輕休旅', seats: '5 座',
+        novSales: 1111, rankBadge: '🏆 11月國產 No.2｜1,111 輛', rankCls: 'top',
         priceMin: 71.0, priceMax: 82.0, priceLabel: '約 71–82 萬', sub: '入手門檻最低・好鑽好停',
         power: '1.5L NA', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '純小客車最高省 10 萬', rebateCls: '',
@@ -666,16 +791,18 @@
       },
       {
         id: 'xforce', tier: '70-90', name: 'Mitsubishi XFORCE', origin: '中華三菱主力', seats: '5 座・8段椅背',
+        novSales: 339, rankBadge: '🔥 11月國產前10｜339 輛', rankCls: 'dark',
         priceMin: 76.9, priceMax: 84.2, priceLabel: '76.9–84.2 萬', sub: '滿額減徵進 66.9–74.2 萬',
         power: '1.5L NA', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '純小客車最高省 10 萬', rebateCls: '',
-        scores: [5, 4, 4],
+        scores: [4, 4, 4],
         pro: '5.2m 迴轉半徑爸媽超好停、8 段後座可調＋全速域 L2＋Yamaha 音響',
         watch: '1.5L 走平順省油調校，非猛爆加速路線，建議帶長輩實駕',
         detailUrl: '../xforce/'
       },
       {
         id: 'hrv', tier: '70-90', name: 'Honda HR-V', origin: '國產跨界休旅', seats: '5 座・魔術變化',
+        novSales: 743, rankBadge: '🔥 11月並列 No.4｜743 輛', rankCls: '',
         priceMin: 80.0, priceMax: 90.0, priceLabel: '約 80–90 萬', sub: 'ULTR 座椅空間變化彈性大',
         power: '1.5L / e:HEV', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'check10', rebateTag: '2.0 以下可核對減徵', rebateCls: '',
@@ -686,6 +813,7 @@
       },
       {
         id: 'corolla-cross', tier: '70-90', name: 'Toyota Corolla Cross', origin: '國產銷量王', seats: '5 座・油電省油',
+        novSales: 3877, rankBadge: '🏆 11月總市場 No.1｜3,877 輛', rankCls: 'top',
         priceMin: 84.9, priceMax: 90.9, priceLabel: 'Hybrid 84.9–90.9 萬', sub: '二手保值與省油標竿',
         power: '1.8L 油電', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'check10', rebateTag: '1.8L 省稅・可核對減徵', rebateCls: '',
@@ -698,6 +826,7 @@
       // Tier B
       {
         id: 'cx5', tier: '95-120', name: 'Mazda CX-5', origin: '日本原裝進口', seats: '5 座・質感越級',
+        novSales: 1279, rankBadge: '🏆 11月總市場 No.4｜1,279 輛', rankCls: 'top',
         priceMin: 94.9, priceMax: 116.9, priceLabel: '約 94.9–116.9 萬', sub: '內裝質感與隔音直逼豪華牌',
         power: '汽油 / 渦輪', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'check20', rebateTag: '依排氣量核對 5–10 萬', rebateCls: 'mid',
@@ -708,6 +837,7 @@
       },
       {
         id: 'crv-mid', tier: '95-120', name: 'Honda CR-V 中低階', origin: '國產空間王', seats: '5 座・90°後門',
+        novSales: 754, rankBadge: '🔥 11月國產 No.3｜754 輛', rankCls: '',
         priceMin: 105.9, priceMax: 118.0, priceLabel: '約 105.9–118 萬', sub: '超大後座・好扶長輩上下車',
         power: '1.5T / 2.0 油電', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'checkCert', rebateTag: '下訂前確認客貨／純小客', rebateCls: 'mid',
@@ -718,10 +848,11 @@
       },
       {
         id: 'outlander-base', tier: '95-120', name: 'Mitsubishi Outlander 雅緻', origin: '日本原裝進口', seats: '5 座・純小客車',
+        novSales: 0, rankBadge: '💎 新世代進口｜配額交車', rankCls: 'dark',
         priceMin: 116.9, priceMax: 116.9, priceLabel: '116.9 萬', sub: '第 4 代日本進口・1.5L 省稅滿配起步',
         power: '1.5T + 48V', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '1.5L 省稅・最高省 10 萬', rebateCls: '',
-        scores: [5, 4, 5],
+        scores: [4, 4, 5],
         pro: '入門即享日本進口、雙 12.3 吋螢幕、Yamaha 8 支音響與 7 氣囊',
         watch: '雅緻版為 5 座 FWD（若要全景天窗、環景或 5+2 座看 128.9 萬起）',
         detailUrl: '../outlander/'
@@ -730,16 +861,18 @@
       // Tier C
       {
         id: 'outlander-top', tier: '120-140', name: 'Mitsubishi Outlander 臻選 / 極上', origin: '日本原裝進口', seats: '5 座 / 5+2 四驅',
+        novSales: 0, rankBadge: '💎 新世代進口｜配額交車', rankCls: 'dark',
         priceMin: 128.9, priceMax: 138.9, priceLabel: '128.9 / 138.9 萬', sub: '1.5L 省稅享越級滿配座艙',
         power: '1.5T + 48V', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '1.5L 省稅・最高省 10 萬', rebateCls: '',
-        scores: [5, 5, 5],
+        scores: [4, 5, 5],
         pro: '臻選配 360 環景／HUD／全景天窗；極上直上 S-AWC 四驅＋5+2 座＋雙前座通風按摩椅',
         watch: '第 4 代進口配額依車色排單，有急用車需先確認當月到港色',
         detailUrl: '../outlander/'
       },
       {
         id: 'crv-ehev', tier: '120-140', name: 'Honda CR-V e:HEV 頂規', origin: '國產油電旗艦', seats: '5 座・90°後門',
+        novSales: 754, rankBadge: '🔥 11月國產 No.3｜754 輛', rankCls: '',
         priceMin: 120.0, priceMax: 129.9, priceLabel: '約 120–129.9 萬', sub: '電驅油電順暢・大空間友善長輩',
         power: '2.0L 油電', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'checkCert', rebateTag: '下訂前確認認證別', rebateCls: 'mid',
@@ -750,6 +883,7 @@
       },
       {
         id: 'rav4', tier: '120-140', name: 'Toyota RAV4 2.5 Hybrid', origin: '日本原裝進口', seats: '5 座・大後廂',
+        novSales: 2112, rankBadge: '🏆 11月進口 No.1｜2,112 輛', rankCls: 'top',
         priceMin: 130.0, priceMax: 133.0, priceLabel: '旗艦約 130–133 萬', sub: '口碑與二手行情最穩大五座',
         power: '2.5L 油電', annualTax: 22410, taxTone: 'tax-high', isEv: false,
         rebateType: 'old5only', rebateTag: '逾 2.0L 無新購 5 萬', rebateCls: 'high',
@@ -762,6 +896,7 @@
       // Tier D
       {
         id: 'tiguan', tier: '140-185', name: 'VW Tiguan（大改款地瓜）', origin: '德國原裝進口', seats: '5 座・歐系底盤',
+        novSales: 0, rankBadge: '💎 德國大改款｜進口配額', rankCls: '',
         priceMin: 139.8, priceMax: 198.0, priceLabel: '280 eTSI 139.8 萬起', sub: '全車系約 139.8–198 萬',
         power: '1.5T 輕油電', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '1.5L 省稅・可核對減徵', rebateCls: '',
@@ -772,6 +907,7 @@
       },
       {
         id: 'ux300h', tier: '140-185', name: 'Lexus UX 300h', origin: '日系豪華入門', seats: '5 座・都會小巧',
+        novSales: 0, rankBadge: '💎 豪華入門油電｜穩定熱銷', rankCls: '',
         priceMin: 149.9, priceMax: 171.9, priceLabel: '149.9 / 171.9 萬', sub: '最親民 Lexus 油電門票',
         power: '2.0L 油電', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'full10', rebateTag: '2.0 以下可核對減徵', rebateCls: '',
@@ -782,6 +918,7 @@
       },
       {
         id: 'kodiaq', tier: '140-185', name: 'Škoda Kodiaq（大棕熊）', origin: '歐洲進口 7 座王', seats: '正 7 人座',
+        novSales: 0, rankBadge: '💎 進口正七座常勝軍', rankCls: '',
         priceMin: 153.8, priceMax: 174.8, priceLabel: '153.8 / 174.8 萬', sub: '連續多年進口正 7 人座銷冠',
         power: '1.5T / 2.0T 4x4', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '1.5L 省稅・最高省 10 萬', rebateCls: '',
@@ -792,6 +929,7 @@
       },
       {
         id: 'nx200', tier: '140-185', name: 'Lexus NX 200（汽油版）', origin: '豪華休旅 CP 王', seats: '5 座・品牌面子',
+        novSales: 1349, rankBadge: '🏆 11月豪華 No.1｜NX 1,349 輛', rankCls: 'top',
         priceMin: 171.0, priceMax: 181.0, priceLabel: '菁英 171 / 豪華 181 萬', sub: '台灣豪華品牌 CP 值神車',
         power: '2.0L 自然進氣', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'full10', rebateTag: '2.0 以下可核對減徵', rebateCls: '',
@@ -804,6 +942,7 @@
       // Tier E
       {
         id: 'xc40', tier: '170-249', name: 'Volvo XC40 B3 / EX40', origin: '北歐安全坦克', seats: '5 座・無毒座艙',
+        novSales: 0, rankBadge: '💎 北歐安全口碑款', rankCls: '',
         priceMin: 169.0, priceMax: 199.0, priceLabel: '約 169–199 萬', sub: '輕油電與純電雙動力選擇',
         power: '2.0 輕油電 / 純電', annualTax: 17410, taxTone: 'tax-mid', isEv: false,
         rebateType: 'check20', rebateTag: '年式轉換折價常驚人', rebateCls: '',
@@ -814,6 +953,7 @@
       },
       {
         id: 'santa-fe', tier: '170-249', name: 'Hyundai Santa Fe 油電', origin: '韓國進口旗艦', seats: '正 7 人座・方正',
+        novSales: 0, rankBadge: '💎 省稅油電大七座', rankCls: '',
         priceMin: 172.9, priceMax: 212.9, priceLabel: '172.9–212.9 萬', sub: '1.6T 省稅油電大七座',
         power: '1.6T 油電', annualTax: 11920, taxTone: 'tax-good', isEv: false,
         rebateType: 'full10', rebateTag: '1.6L 省稅・最高省 10 萬', rebateCls: '',
@@ -824,6 +964,7 @@
       },
       {
         id: 'nx350h', tier: '170-249', name: 'Lexus NX 350h', origin: '豪華油電標竿', seats: '5 座・豪華油電',
+        novSales: 1349, rankBadge: '🏆 11月豪華 No.1｜NX 1,349 輛', rankCls: 'top',
         priceMin: 199.0, priceMax: 249.5, priceLabel: '約 199 萬起', sub: '200 萬級最穩妥豪華油電',
         power: '2.5L 油電', annualTax: 22410, taxTone: 'tax-high', isEv: false,
         rebateType: 'old5only', rebateTag: '逾 2.0L 無新購 5 萬', rebateCls: 'high',
@@ -834,6 +975,7 @@
       },
       {
         id: 'model-y', tier: '170-249', name: 'Tesla Model Y', origin: '純電休旅銷冠', seats: '5 座・前後大廂',
+        novSales: 23, rankBadge: '🚢 11月船期 23 輛（年銷破 9,300）', rankCls: '',
         priceMin: 190.0, priceMax: 249.9, priceLabel: '約 190–249.9 萬', sub: '家用充電樁買家首選',
         power: '純電馬達', annualTax: 0, taxTone: 'tax-ev', isEv: true,
         rebateType: 'ev', rebateTag: '依電動車現行減免規範', rebateCls: 'ev',
@@ -846,6 +988,7 @@
 
     const state = {
       tier: 'all',
+      sortMode: 'tier',
       rebate: 'both10',
       years: 10,
       selected: [],
@@ -859,6 +1002,10 @@
     const params = new URLSearchParams(window.location.search);
     const initTier = params.get('tier');
     if (['70-90', '95-120', '120-140', '140-185', '170-249'].includes(initTier)) state.tier = initTier;
+    if (params.get('sort') === 'rank') {
+      state.sortMode = 'rank';
+      document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b.dataset.sort === 'rank'));
+    }
     const utmSource = params.get('from') || params.get('utm_source') || '';
 
     const rootEl = document.getElementById('carListRoot');
@@ -955,6 +1102,7 @@
                   <div>
                     <div class="pk-car-name">${c.name}</div>
                     <div style="font-size:0.75rem;color:#94a3b8;">${c.origin}・${c.seats}・${c.power}</div>
+                    <div style="font-size:0.72rem;color:#fde047;margin-top:3px;font-weight:700;">${c.rankBadge}</div>
                   </div>
                   <button type="button" class="pk-rm-btn" data-pk-rm="${c.id}">移除</button>
                 </div>
@@ -985,11 +1133,24 @@
     }
 
     function renderCars() {
-      const activeTiers = state.tier === 'all' ? TIER_META : TIER_META.filter(t => t.key === state.tier);
+      let groups;
+      if (state.sortMode === 'rank') {
+        const pool = state.tier === 'all' ? CARS.slice() : CARS.filter(c => c.tier === state.tier);
+        pool.sort((a, b) => (b.novSales || 0) - (a.novSales || 0));
+        groups = [{
+          badge: '11 月排行', color: '#1d4ed8', soft: '#eff6ff', bg: '#f0f7ff',
+          title: '🏆 依 2026 年 11 月台灣掛牌熱度排序（由高到低）',
+          desc: '高掛牌＝市場驗證保值安全；低掛牌／新車＝看配備、稅金與車格是否剛好打中你的需求（點上方級距可同時篩預算）',
+          list: pool
+        }];
+      } else {
+        const activeTiers = state.tier === 'all' ? TIER_META : TIER_META.filter(t => t.key === state.tier);
+        groups = activeTiers.map(t => ({ ...t, list: CARS.filter(c => c.tier === t.key) }));
+      }
       let html = '';
 
-      activeTiers.forEach(t => {
-        const list = CARS.filter(c => c.tier === t.key);
+      groups.forEach(t => {
+        const list = t.list;
         html += `
           <div class="tier-heading" style="--th-bg:${t.bg};">
             <h2><span class="tier-badge" style="background:${t.color};">${t.badge}</span>${t.title}</h2>
@@ -1014,6 +1175,7 @@
               return `
                 <article class="car-card ${isPicked ? 'selected' : ''}" style="--card-accent:${t.color};--card-soft:${t.soft};">
                   <div class="chip-row">
+                    <span class="chip chip-rank ${car.rankCls}">${car.rankBadge}</span>
                     <span class="chip chip-tier">${car.origin}</span>
                     <span class="chip chip-seat">${SVG.seat} ${car.seats}</span>
                     <span class="chip chip-rebate ${car.rebateCls}">${car.rebateTag}</span>
@@ -1184,6 +1346,22 @@
         renderPkBoard();
       });
     });
+
+    function setSortMode(mode) {
+      state.sortMode = mode;
+      document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b.dataset.sort === mode));
+      renderCars();
+    }
+    document.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', () => setSortMode(btn.dataset.sort));
+    });
+    const jumpRankBtn = document.getElementById('jumpRankSortBtn');
+    if (jumpRankBtn) {
+      jumpRankBtn.addEventListener('click', () => {
+        setSortMode('rank');
+        rootEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     // Qualifiers
     document.querySelectorAll('.q-options').forEach(group => {
