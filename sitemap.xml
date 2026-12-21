@@ -7,6 +7,18 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://paulione-ver.github.io/suv-compare/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://paulione-ver.github.io/trim-ladder/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://paulione-ver.github.io/xforce/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
