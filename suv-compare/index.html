@@ -379,6 +379,31 @@
     .t-item .t-num { display: inline-block; font-size: 0.72rem; font-weight: 900; background: #f97316; color: #fff; padding: 2px 8px; border-radius: 99px; margin-bottom: 8px; }
     .t-item strong { display: block; font-size: 0.96rem; color: #fde047; margin-bottom: 5px; }
     .t-item p { font-size: 0.8rem; color: #dbeafe; line-height: 1.5; margin: 0; }
+
+    /* 手機版單手滑卡模式 (Thumb-zone Swipe Deck) */
+    .deck-bar { display: none; }
+    .chat-car-btn { flex: 0 0 auto; background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; box-shadow: 0 3px 10px rgba(249,115,22,0.28); }
+    .chat-car-btn:hover { filter: brightness(1.06); }
+    @media (max-width: 767px) {
+      .rank-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 2px 14px 10px 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .rank-grid::-webkit-scrollbar { display: none; }
+      .rk-card { flex: 0 0 76vw; max-width: 280px; scroll-snap-align: start; }
+      .trust-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 2px 14px 8px 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .trust-grid::-webkit-scrollbar { display: none; }
+      .t-item { flex: 0 0 78vw; max-width: 290px; scroll-snap-align: start; }
+
+      .deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 8px; font-size: 0.78rem; color: #475569; font-weight: 700; }
+      .deck-dots { display: flex; gap: 5px; align-items: center; }
+      .deck-dot { width: 7px; height: 7px; border-radius: 99px; background: #cbd5e1; transition: .2s; }
+      .deck-dot.on { width: 18px; background: #1d4ed8; }
+      .deck-mode-btn { background: #fff; border: 1px solid #cbd5e1; color: #334155; border-radius: 99px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+
+      body:not(.list-view) .car-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 22px 14px 2px; margin: 0 -14px; padding-left: 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      body:not(.list-view) .car-grid::-webkit-scrollbar { display: none; }
+      body:not(.list-view) .car-grid .car-card { flex: 0 0 85vw; max-width: 345px; scroll-snap-align: center; }
+      .car-actions { flex-wrap: nowrap !important; gap: 8px !important; }
+      .pick-btn { padding: 10px 8px !important; font-size: 0.78rem !important; }
+    }
   </style>
 </head>
 <body>
@@ -1156,7 +1181,12 @@
             <h2><span class="tier-badge" style="background:${t.color};">${t.badge}</span>${t.title}</h2>
             <p>${t.desc}</p>
           </div>
-          <div class="car-grid">
+          <div class="deck-bar">
+            <span class="deck-hint">👆 左右滑看這組（<b class="deck-idx">1</b> / ${list.length}）</span>
+            <div class="deck-dots">${list.map((_, di) => `<span class="deck-dot ${di === 0 ? 'on' : ''}"></span>`).join('')}</div>
+            <button type="button" class="deck-mode-btn" data-toggle-view>${document.body.classList.contains('list-view') ? '切滑卡' : '切列表'}</button>
+          </div>
+          <div class="car-grid" data-deck>
             ${list.map(car => {
               const net = calcNet(car);
               const isPicked = state.selected.includes(car.id);
@@ -1212,10 +1242,11 @@
 
                   <div class="car-actions">
                     <button type="button" class="pick-btn ${isPicked ? 'picked' : ''}" data-pick="${car.id}">
-                      ${isPicked ? '✓ 已加入 PK／比價' : '＋ 加入 PK／比價（限 2 台）'}
+                      ${isPicked ? '✓ 已選入 PK' : '＋ 加入 PK'}
                     </button>
-                    ${car.detailUrl ? `<a class="detail-link" href="${car.detailUrl}">看完整實車試算 →</a>` : ''}
+                    <a class="chat-car-btn" href="https://line.me/R/oaMessage/@777mkmoa/?${encodeURIComponent(`宸翔您好！我在休旅比較頁滑到【${car.name}】，想請你用專業角度幫我算落地總價、適不適合我跟目前條件，謝謝！`)}" target="_blank" rel="noopener noreferrer" data-track-cta="swipe_chat_${car.id}">💬 私訊算這台</a>
                   </div>
+                  ${car.detailUrl ? `<a class="detail-link" href="${car.detailUrl}" style="display:block;text-align:center;margin-top:6px;">看 ${car.name} 完整實車頁 →</a>` : ''}
                 </article>
               `;
             }).join('')}
@@ -1226,6 +1257,27 @@
       rootEl.innerHTML = html;
       rootEl.querySelectorAll('[data-pick]').forEach(btn => {
         btn.addEventListener('click', () => toggleCar(btn.dataset.pick));
+      });
+      rootEl.querySelectorAll('[data-toggle-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.body.classList.toggle('list-view');
+          const isList = document.body.classList.contains('list-view');
+          document.querySelectorAll('[data-toggle-view]').forEach(b => b.textContent = isList ? '切滑卡' : '切列表');
+        });
+      });
+      rootEl.querySelectorAll('[data-deck]').forEach(deck => {
+        const bar = deck.previousElementSibling;
+        if (!bar || !bar.classList.contains('deck-bar')) return;
+        const dots = bar.querySelectorAll('.deck-dot');
+        const idxEl = bar.querySelector('.deck-idx');
+        deck.addEventListener('scroll', () => {
+          const cards = deck.querySelectorAll('.car-card');
+          if (!cards.length) return;
+          const stepW = cards[0].offsetWidth + 12;
+          const cur = Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / stepW)));
+          if (idxEl) idxEl.textContent = String(cur + 1);
+          dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+        }, { passive: true });
       });
     }
 
