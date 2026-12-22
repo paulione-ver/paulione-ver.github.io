@@ -132,7 +132,7 @@
       else if (ref.indexOf('bing.com') !== -1) refLabel = 'Bing 搜尋';
       else if (ref.indexOf('yahoo.') !== -1) refLabel = 'Yahoo 搜尋';
       else if (ref.indexOf('line.me') !== -1) refLabel = 'LINE';
-      else if (ref.indexOf('paulione-ver.github.io') === -1) {
+      else if (ref.indexOf('dondoncars.com') === -1 && ref.indexOf('paulione-ver.github.io') === -1) {
         try {
           refLabel = new URL(document.referrer).hostname.replace(/^www\./, '');
         } catch (e) {}
