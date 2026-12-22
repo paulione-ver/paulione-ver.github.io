@@ -508,4 +508,88 @@
       });
     }
   });
+
+  // 全站輕量互動：「你還想看什麼？」單手許願卡（點選即送 GA4 wish_topic_click，也可一鍵私訊）
+  document.addEventListener('DOMContentLoaded', function () {
+    const footer = document.querySelector('footer');
+    if (!footer || document.getElementById('dondonWishBox')) return;
+
+    const topics = [
+      { id: 'otd_price', label: '💰 落地總價（稅險規費）' },
+      { id: 'monthly_pay', label: '📅 頭期與月付試算' },
+      { id: 'car_vs', label: '🚗 兩台車優缺點對決' },
+      { id: 'space_real', label: '🪑 後座／行李廂實測' },
+      { id: 'resale_cost', label: '🔧 養車保養與保值' },
+      { id: 'short_video', label: '🎥 實車短影音帶看' }
+    ];
+
+    const wrap = document.createElement('section');
+    wrap.id = 'dondonWishBox';
+    wrap.style.cssText = 'max-width:1120px;margin:22px auto 12px;padding:0 16px;font-family:"Noto Sans TC",system-ui,sans-serif;';
+    wrap.innerHTML =
+      '<div style="background:linear-gradient(145deg,#0f2347,#111827);border:1px solid rgba(147,197,253,0.22);border-radius:18px;padding:20px 18px;color:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,0.12);">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px;">' +
+          '<h3 style="margin:0;font-size:1.08rem;font-weight:900;color:#fde047;">🙋 你還想看什麼？（點一下告訴我）</h3>' +
+          '<span style="font-size:0.75rem;color:#93c5fd;">我優先補你想看的內容・專業細節也能直接聊聊</span>' +
+        '</div>' +
+        '<div id="wishChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+          topics.map(function (t) {
+            return '<button type="button" data-wish="' + t.id + '" data-wish-label="' + t.label + '" style="background:rgba(255,255,255,0.08);border:1px solid rgba(147,197,253,0.26);color:#f1f5f9;border-radius:999px;padding:8px 13px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:.15s;">' + t.label + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          '<input id="wishInput" type="text" placeholder="或直接打車款／問題（例：想看 Sportage vs CX-5）" style="flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(147,197,253,0.3);background:rgba(9,19,38,0.65);color:#fff;font-size:0.84rem;outline:none;" />' +
+          '<a id="wishSendBtn" href="https://line.me/R/oaMessage/@777mkmoa/?' + encodeURIComponent('宸翔您好！我在 dondoncars.com 逛網站，想許願看一個主題：') + '" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;text-decoration:none;font-weight:900;font-size:0.84rem;padding:10px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 12px rgba(249,115,22,0.28);">💬 傳給宸翔許願</a>' +
+        '</div>' +
+        '<div id="wishDone" style="display:none;margin-top:9px;font-size:0.78rem;color:#86efac;font-weight:700;"></div>' +
+      '</div>';
+
+    footer.parentNode.insertBefore(wrap, footer);
+
+    const selected = [];
+    const inputEl = wrap.querySelector('#wishInput');
+    const sendBtn = wrap.querySelector('#wishSendBtn');
+    const doneEl = wrap.querySelector('#wishDone');
+
+    function syncMsg() {
+      const pickedText = selected.length ? '【' + selected.join('、') + '】' : '';
+      const extra = (inputEl.value || '').trim();
+      const body = '宸翔您好！我在 dondoncars.com（' + window.location.pathname + '）看到「你還想看什麼」，我想看：' +
+        (pickedText || '') + (extra ? (pickedText ? '，補充：' : '') + extra : (pickedText ? '' : '（請輸入想看的車款或問題）'));
+      sendBtn.href = 'https://line.me/R/oaMessage/@777mkmoa/?' + encodeURIComponent(body);
+    }
+
+    wrap.querySelectorAll('[data-wish]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const label = btn.getAttribute('data-wish-label');
+        const id = btn.getAttribute('data-wish');
+        const idx = selected.indexOf(label);
+        if (idx === -1) {
+          selected.push(label);
+          btn.style.background = '#fde047';
+          btn.style.color = '#0f172a';
+          btn.style.borderColor = '#fde047';
+          if (typeof window.gtag === 'function') {
+            const p = new URLSearchParams(window.location.search);
+            window.gtag('event', 'wish_topic_click', {
+              topic_id: id,
+              topic_label: label,
+              page_path: window.location.pathname,
+              from_source: p.get('from') || p.get('utm_source') || 'direct'
+            });
+          }
+          doneEl.style.display = 'block';
+          doneEl.textContent = '✓ 已收到你的許願！想直接聊聊也可以點右邊橘色按鈕私訊我。';
+        } else {
+          selected.splice(idx, 1);
+          btn.style.background = 'rgba(255,255,255,0.08)';
+          btn.style.color = '#f1f5f9';
+          btn.style.borderColor = 'rgba(147,197,253,0.26)';
+        }
+        syncMsg();
+      });
+    });
+
+    inputEl.addEventListener('input', syncMsg);
+  });
 })();
