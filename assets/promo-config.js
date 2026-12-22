@@ -592,4 +592,82 @@
 
     inputEl.addEventListener('input', syncMsg);
   });
+
+  // 全站質感升級層：自動載入 ui-polish.css ＋ 閱讀進度條 ＋ 聚光燈卡片 ＋ 捲動進場
+  (function initUiPolish() {
+    const selfScript = document.querySelector('script[src*="promo-config.js"]');
+    const cssHref = selfScript
+      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css')
+      : '/assets/ui-polish.css';
+    if (!document.getElementById('ddUiPolishCss')) {
+      const link = document.createElement('link');
+      link.id = 'ddUiPolishCss';
+      link.rel = 'stylesheet';
+      link.href = cssHref;
+      document.head.appendChild(link);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. 頂部三色進度條
+      const prog = document.createElement('div');
+      prog.id = 'ddScrollProgress';
+      document.body.appendChild(prog);
+      function updateProg() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        prog.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProg, { passive: true });
+      updateProg();
+
+      // 2. 聚光燈卡片（桌面滑鼠追蹤，手機零負擔）
+      function wireSpots(root) {
+        const sel = '.car-card, .rk-card, .t-item, .pk-col, .matcher-shell, .png-card, .step';
+        (root || document).querySelectorAll(sel).forEach(function (el) {
+          if (el.classList.contains('dd-spot')) return;
+          el.classList.add('dd-spot');
+          el.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          }, { passive: true });
+        });
+      }
+      wireSpots(document);
+
+      // 3. 捲動進場微動畫（IntersectionObserver）
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }) : null;
+
+      function wireReveals(root) {
+        if (!io) return;
+        const sel = '.rank-panel, .trust-box, .quote-box, #dondonWishBox, .matcher-shell, .cards-section .png-card';
+        (root || document).querySelectorAll(sel).forEach(function (el, i) {
+          if (el.dataset.ddRev) return;
+          el.dataset.ddRev = '1';
+          el.classList.add('dd-reveal');
+          el.style.transitionDelay = Math.min(i * 35, 140) + 'ms';
+          io.observe(el);
+        });
+      }
+      wireReveals(document);
+
+      // 動態切換級距／車系時同步補上聚光燈
+      if ('MutationObserver' in window) {
+        const mo = new MutationObserver(function () {
+          wireSpots(document);
+        });
+        const watchRoot = document.getElementById('carListRoot') || document.getElementById('main');
+        if (watchRoot) mo.observe(watchRoot, { childList: true });
+      }
+    });
+  })();
 })();
