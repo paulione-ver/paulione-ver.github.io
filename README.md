@@ -4,19 +4,19 @@
 
 ## 一、已上線分頁總覽（全站 7 頁）
 
-- **總展間首頁（30 秒六大情境配對＋官方棚拍畫廊）**：https://paulione-ver.github.io/
-- **Mitsubishi XFORCE 2026.12 完整指南與配件試算**：https://paulione-ver.github.io/xforce/
-- **Mitsubishi Outlander 第 4 代日本原裝進口鑑賞與試算**：https://paulione-ver.github.io/outlander/
-- **2026 中華 ZINGER 1.5T 8AT（5 人客貨 vs 7 人純小客車 10 萬差額試算＋買前避坑）**：https://paulione-ver.github.io/zinger/
-- **2026 中華 Delica 得利卡（重載貨床底盤／8 人廂車／19 人幼童車／冷凍尾門打造試算）**：https://paulione-ver.github.io/delica/
-- **J SPACE Cossi（平日載貨・週末載全家／客貨 vs 客車試算）**：https://paulione-ver.github.io/jspace-cossi/
-- **J SPACE 貨車／廂型 頭家商用試算專區**：https://paulione-ver.github.io/jspace-pro/
+- **總展間首頁（30 秒六大情境配對＋官方棚拍畫廊）**：https://dondoncars.com/
+- **Mitsubishi XFORCE 2026.12 完整指南與配件試算**：https://dondoncars.com/xforce/
+- **Mitsubishi Outlander 第 4 代日本原裝進口鑑賞與試算**：https://dondoncars.com/outlander/
+- **2026 中華 ZINGER 1.5T 8AT（5 人客貨 vs 7 人純小客車 10 萬差額試算＋買前避坑）**：https://dondoncars.com/zinger/
+- **2026 中華 Delica 得利卡（重載貨床底盤／8 人廂車／19 人幼童車／冷凍尾門打造試算）**：https://dondoncars.com/delica/
+- **J SPACE Cossi（平日載貨・週末載全家／客貨 vs 客車試算）**：https://dondoncars.com/jspace-cossi/
+- **J SPACE 貨車／廂型 頭家商用試算專區**：https://dondoncars.com/jspace-pro/
 
 ## 二、自然搜尋（SEO）與 AI 搜尋（GEO）零費用設定清單
 
 本站已內建 `googledb1b1e4f73359428.html`（Google Search Console 網站驗證檔）、`robots.txt`、`sitemap.xml`、`llms.txt` 與全站 `JSON-LD`（`AutoDealer`、`Car`、`ItemList`、`FAQPage`），完成以下兩步免費提交即可加速 Google 與 ChatGPT / Gemini / Perplexity 收錄：
 
-1. **Google Search Console（免費）**：於資源 `https://paulione-ver.github.io/` 點擊 HTML 檔案驗證，並於左側 **Sitemap** 送出 `https://paulione-ver.github.io/sitemap.xml`。
+1. **Google Search Console（免費）**：於資源 `https://dondoncars.com/` 點擊 HTML 檔案驗證，並於左側 **Sitemap** 送出 `https://dondoncars.com/sitemap.xml`。
 2. **Bing Webmaster Tools（免費・ChatGPT Search 關鍵索引來源）**：登入後一鍵從 Google Search Console 匯入即可同步收錄。
 
 ## 三、未來升級自有網域（無痛 301 跳轉）

@@ -17,4 +17,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://paulione-ver.github.io/sitemap.xml
+Sitemap: https://dondoncars.com/sitemap.xml
