@@ -621,6 +621,20 @@
       window.addEventListener('scroll', updateProg, { passive: true });
       updateProg();
 
+      const footerEl = document.querySelector('footer');
+      if (footerEl && window.location.pathname.indexOf('/privacy') === -1 && !footerEl.querySelector('a[href*="privacy"]')) {
+        const selfS = document.querySelector('script[src*="promo-config.js"]');
+        const privHref = selfS
+          ? selfS.getAttribute('src').replace(/assets\/promo-config\.js(\?.*)?$/, 'privacy/')
+          : '/privacy/';
+        const pLink = document.createElement('a');
+        pLink.id = 'pdpaFooterLink';
+        pLink.href = privHref;
+        pLink.textContent = '隱私權與個資告知（個資法第 8 條）';
+        pLink.style.cssText = 'display:inline-block;margin-left:8px;text-decoration:underline;font-weight:700;color:inherit;';
+        footerEl.appendChild(pLink);
+      }
+
       // 2. 聚光燈卡片（桌面滑鼠追蹤，手機零負擔）
       function wireSpots(root) {
         const sel = '.car-card, .rk-card, .t-item, .pk-col, .matcher-shell, .png-card, .step';
