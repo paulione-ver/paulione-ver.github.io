@@ -8,7 +8,7 @@
  * 2. 全站進線來源追蹤（Attribution）：自動辨識 ?src= / ?utm_source= / referrer
  *    （Threads / FB / IG / YouTube Shorts / TikTok / Google 搜尋 / 商家地圖），跨頁保留並自動寫入詢問單。
  * 3. 一鍵帶入 LINE 詢問單彈窗（Lead Sheet Modal）：點選任一 LINE 按鈕時，提供希望月付與關鍵字分流
- *    （規劃／估價／試乘／月付）快選，一鍵複製完整試算詢問單並直開 https://lin.ee/pwIkmUc 貼上送出。
+ *    （規劃／估價／試乘／月付）快選，一鍵複製完整試算詢問單並直開 https://lin.ee/zplIFDT 貼上送出。
  */
 (function () {
   'use strict';
@@ -49,7 +49,7 @@
   }
 
   window.SITE_PROMO = PROMO;
-  window.LINE_OFFICIAL_URL = 'https://lin.ee/pwIkmUc';
+  window.LINE_OFFICIAL_URL = 'https://lin.ee/zplIFDT';
 
   // ============================================================
   // A. 進線來源自動追蹤（?src= / ?utm_source= / referrer 跨頁保留）
