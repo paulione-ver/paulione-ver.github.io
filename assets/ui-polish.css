@@ -143,3 +143,125 @@ header.navbar {
     transition: none !important;
   }
 }
+
+/* 9. 聖誕限定：品牌 LOGO 聖誕帽（透過 promo-config.js 一鍵開關／自動過季收起） */
+.dd-santa-host {
+  position: relative !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.dd-santa-host > img {
+  border-radius: 8px;
+}
+.dd-santa-hat {
+  position: absolute;
+  top: -12px;
+  right: -9px;
+  width: 26px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 6;
+  transform: rotate(14deg);
+  transform-origin: 40% 80%;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brand:hover .dd-santa-hat,
+a:hover > .dd-santa-host .dd-santa-hat {
+  transform: rotate(22deg) scale(1.08);
+}
+
+/* 10. 資料可信度與更新制度標示列（跨品牌排行／車價／試算／攻略通用） */
+.dd-freshness-wrap {
+  max-width: 1120px;
+  margin: 14px auto 18px;
+  padding: 0 18px;
+}
+.dd-freshness-bar {
+  background: #fdfbf7;
+  color: #292d2a;
+  border: 1px solid rgba(41, 45, 42, 0.14);
+  border-left: 4px solid #c69b69;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 6px 18px rgba(41, 45, 42, 0.06);
+}
+.dd-freshness-bar.is-expired {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.38);
+  border-left-color: #d97706;
+}
+.dd-fr-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dd-fr-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #292d2a;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dd-fr-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+}
+.dd-freshness-bar.is-expired .dd-fr-status {
+  background: rgba(217, 119, 6, 0.16);
+  color: #92400e;
+}
+.dd-fr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.dd-fr-item {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #555c57;
+}
+.dd-fr-item b {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #7d5b2e;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.dd-fr-recheck {
+  color: #065f46;
+  font-weight: 700;
+}
+.dd-freshness-bar.is-expired .dd-fr-recheck {
+  color: #b45309;
+}
+.dd-fr-recheck a {
+  color: #06c755;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .dd-freshness-wrap { padding: 0 14px; margin: 10px auto 14px; }
+  .dd-fr-grid { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+}
+@media (max-width: 460px) {
+  .dd-fr-grid { grid-template-columns: 1fr; }
+}
+

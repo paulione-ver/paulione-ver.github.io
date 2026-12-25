@@ -18,6 +18,8 @@
     campaignMonthLabel: '2026 年 12 月',
     validUntil: '2026-12-31', // 格式 YYYY-MM-DD（台灣時間 23:59:59 截止）
     isYearEndPush: true,      // 年底力道加碼標記（1月起改 false）
+    seasonalSantaHat: true,   // 聖誕節 LOGO 聖誕帽開關（改 false 即收起）
+    santaHatUntil: '2027-01-05', // 超過此日期自動收起聖誕帽
 
     // 2. 全站頂部動態聲明條文案
     activeNotice:
@@ -87,6 +89,11 @@
     if (p.indexOf('/delica') !== -1) return 'Delica 得利卡';
     if (p.indexOf('/jspace-cossi') !== -1) return 'J SPACE Cossi';
     if (p.indexOf('/jspace-pro') !== -1) return 'J SPACE 商用';
+    if (p.indexOf('/suv-compare') !== -1) return '跨品牌休旅比較';
+    if (p.indexOf('/trim-ladder') !== -1) return '三菱加價階梯';
+    if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
+    if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
+    if (p.indexOf('/guides') !== -1) return '購車知識專欄';
     return '總展間首頁';
   }
 
@@ -689,6 +696,159 @@
         const watchRoot = document.getElementById('carListRoot') || document.getElementById('main');
         if (watchRoot) mo.observe(watchRoot, { childList: true });
       }
+
+      // 4. 聖誕限定：全站 LOGO 自動戴上向量聖誕帽（可一鍵關閉或於 santaHatUntil 後自動收起）
+      (function initSeasonalSantaHat() {
+        if (!PROMO.seasonalSantaHat) return;
+        const hatEndTs = PROMO.santaHatUntil ? Date.parse(PROMO.santaHatUntil + 'T23:59:59+08:00') : Infinity;
+        if (Number.isFinite(hatEndTs) && Date.now() > hatEndTs) return;
+
+        const hatSvg =
+          '<svg class="dd-santa-hat" viewBox="0 0 64 52" aria-hidden="true" focusable="false">' +
+          '<path d="M9 38 C12 16, 27 5, 44 8 C52 9.5, 57 16, 55 24 C50 22, 44 21, 38 23 C42 27, 45 32, 46 38 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M16 33 C20 18, 30 11, 41 12" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<rect x="5" y="34" width="44" height="12" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>' +
+          '<circle cx="55" cy="24" r="6.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.6"/>' +
+          '</svg>';
+
+        const logoTargets = document.querySelectorAll('.brand-logo, header img[src*="logo-mark"], nav img[src*="logo-mark"]');
+        logoTargets.forEach(function (el) {
+          let host = el;
+          if (el.tagName === 'IMG') {
+            if (el.parentElement && el.parentElement.classList.contains('brand-logo')) {
+              host = el.parentElement;
+            } else if (!el.parentElement || !el.parentElement.classList.contains('dd-santa-host')) {
+              const wrap = document.createElement('span');
+              wrap.className = 'dd-santa-host';
+              el.parentNode.insertBefore(wrap, el);
+              wrap.appendChild(el);
+              host = wrap;
+            } else {
+              host = el.parentElement;
+            }
+          }
+          host.classList.add('dd-santa-host');
+          if (!host.querySelector('.dd-santa-hat')) {
+            host.insertAdjacentHTML('beforeend', hatSvg);
+          }
+        });
+      })();
+
+      // 5. 資料可信度與更新制度標示（最後更新日期／資料來源／適用條件／是否需要重新確認）
+      (function initDataFreshnessBar() {
+        const path = (window.location.pathname || '/').toLowerCase();
+        if (document.getElementById('ddFreshnessBar')) return;
+
+        const REGISTRY = [
+          {
+            match: '/suv-compare',
+            updated: '2026-12-25',
+            source: '台灣監理所 2026 年 11 月掛牌統計・各品牌台灣官網公告售價',
+            condition: '跨品牌 20 款休旅參考價與 2026 貨物稅減徵（2.0L 以下小客車最高 5+5 萬）依領牌當月條件為準',
+            cycle: '每月更新排行與車價',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/trim-ladder',
+            updated: '2026-12-25',
+            source: '中華三菱店內車價速見表（2026-11-17 牌組）與實車配備核對',
+            condition: '各等級牌價不含貨物稅減徵與舊換新補助；標註＊者為經銷商標準選配',
+            cycle: '原廠規格或牌價異動時更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/pick',
+            updated: '2026-12-25',
+            source: '中華三菱 2026 年 12 月全車系牌價與 20 款跨品牌休旅資料庫',
+            condition: '依預算與用車情境快速初篩，實際優惠與現車配額依領牌月份核定',
+            cycle: '每月隨專案與庫存更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/outlander',
+            updated: '2026-12-25',
+            source: '中華三菱官網公告規格・2026 年 12 月領牌專案條件',
+            condition: '1.5T 48V 輕油電 116.9–138.9 萬；實際折讓、配件金與現車色依當月領牌為準',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/xforce',
+            updated: '2026-12-25',
+            source: '中華三菱官網公告規格・2026 年 12 月領牌專案條件',
+            condition: '79.9–84.2 萬（黑車頂另加 1.5 萬）；1.5L 純小客車適用貨物稅新購 5 萬＋汰舊 5 萬',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/zinger',
+            updated: '2026-12-25',
+            source: '中華三菱官網與店內速見表（2026/7 版）',
+            condition: '1.5T 5人/7人客車與客貨認證適用之貨物稅減徵額度不同，試算前請先確認認證別',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/jspace-cossi',
+            updated: '2026-12-25',
+            source: '中華三菱官網與店內速見表（2026/6/4 版）',
+            condition: '5 人／8 人與客車／廂車認證別影響稅制與減徵資格，雙色／訂作車需確認交期',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/jspace-pro',
+            updated: '2026-12-25',
+            source: '中華三菱官網與店內速見表（2026/6/4 版）',
+            condition: '商用廂車／貨車與訂作車型（四驅、底盤）之交期與補助條件依公司／個人登記核定',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          },
+          {
+            match: '/delica',
+            updated: '2026-12-25',
+            source: '中華三菱官網與店內速見表（2026/9 版）',
+            condition: '表列為末端參考售價（含防鏽／售服／經銷配件），訂作與特殊車型交期另確認',
+            cycle: '每月隨領牌專案更新',
+            expires: PROMO.validUntil
+          }
+        ];
+
+        const meta = REGISTRY.find(function (r) { return path.indexOf(r.match) !== -1; });
+        if (!meta) return;
+
+        const expTs = Date.parse(meta.expires + 'T23:59:59+08:00');
+        const expired = Number.isFinite(expTs) ? Date.now() > expTs : PROMO.isExpired;
+
+        const wrap = document.createElement('section');
+        wrap.className = 'dd-freshness-wrap';
+        wrap.setAttribute('aria-label', '資料可信度與更新聲明');
+        wrap.innerHTML =
+          '<div class="dd-freshness-bar' + (expired ? ' is-expired' : '') + '" id="ddFreshnessBar">' +
+            '<div class="dd-fr-top">' +
+              '<span class="dd-fr-title">📋 資料可信度與更新制度</span>' +
+              '<span class="dd-fr-status">' + (expired ? '⚠ 已跨月・請重新確認最新條件' : '✓ 本月已人工核對（' + meta.expires + ' 前有效）') + '</span>' +
+            '</div>' +
+            '<div class="dd-fr-grid">' +
+              '<div class="dd-fr-item"><b>最後更新日期</b>' + meta.updated + '（' + meta.cycle + '）</div>' +
+              '<div class="dd-fr-item"><b>資料來源</b>' + meta.source + '</div>' +
+              '<div class="dd-fr-item"><b>適用條件</b>' + meta.condition + '</div>' +
+              '<div class="dd-fr-item dd-fr-recheck"><b>是否需要重新確認</b>' +
+                (expired
+                  ? '本頁專案可能已過期，請先 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我看到網站上的資料已跨月，想請你幫我確認最新月份的車價與領牌條件！" target="_blank" rel="noopener noreferrer">LINE 核對本月最新條件</a>。'
+                  : '牌價與規格已核對；實車現車配額與個人減徵資格可隨時 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我想核對本頁車款的最新領牌條件與貨物稅減徵資格！" target="_blank" rel="noopener noreferrer">LINE 確認</a>。') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const heroEl = document.querySelector('.hero, .cinema-hero, .sub-hero, .page-hero');
+        if (heroEl && heroEl.parentNode) {
+          heroEl.parentNode.insertBefore(wrap, heroEl.nextSibling);
+        } else {
+          const mainEl = document.querySelector('main') || document.body;
+          mainEl.insertBefore(wrap, mainEl.firstChild);
+        }
+      })();
     });
   })();
 })();
