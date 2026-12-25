@@ -79,67 +79,72 @@
   <script src="./assets/promo-config.js"></script>
   <style>
     :root {
-      --navy: #081426;
-      --graphite: #151A23;
-      --ivory: #F4F3EF;
+      --ivory: #F4F0E8;
+      --ivory-soft: #FAF8F3;
+      --charcoal: #292D2A;
+      --charcoal-deep: #1E2220;
+      --navy: #142238;
+      --sage: #A6AA91;
+      --sand: #C69B69;
       --white: #FFFFFF;
-      --ink-light: #F4F3EF;
-      --ink-muted-dark: #9BA6B8;
-      --ink-dark: #141923;
-      --ink-muted: #5A6270;
-      --gold: #D8BD78;
-      --gold-soft: rgba(216, 189, 120, 0.16);
+      --ink-light: #F4F0E8;
+      --ink-muted-dark: #B6BCB6;
+      --ink-dark: #292D2A;
+      --ink-muted: #5C625E;
+      --gold: #C69B69;
       --line-green: #06C755;
       --line-green-hover: #05A847;
-      --border-dark: rgba(255, 255, 255, 0.11);
-      --border-light: rgba(20, 25, 35, 0.09);
+      --border-dark: rgba(244, 240, 232, 0.14);
+      --border-light: rgba(41, 45, 42, 0.10);
       --font-serif: 'Noto Serif TC', Georgia, serif;
       --font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
       --font-num: 'Space Grotesk', 'Noto Sans TC', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: var(--font-body); background: var(--navy); color: var(--ink-light); overflow-x: clip; }
-    body { line-height: 1.7; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; font-family: var(--font-body); background: var(--ivory); color: var(--ink-dark); overflow-x: clip; }
+    body { line-height: 1.7; overflow-x: clip; -webkit-font-smoothing: antialiased; background: var(--ivory); }
     body.elder-mode { font-size: 115%; }
     img { display: block; max-width: 100%; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a { color: inherit; text-decoration: none; }
     .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
-    .container { width: min(1140px, 100% - 36px); margin: 0 auto; }
+    .container { width: min(1160px, 100% - 36px); margin: 0 auto; }
 
-    /* ===== P1: MINIMAL EDITORIAL NAVBAR ===== */
+    /* ===== MINIMAL EDITORIAL NAVBAR (INDEPENDENT FROM HERO) ===== */
     .navbar {
       position: sticky; top: 0; z-index: 120;
-      background: rgba(8, 20, 38, 0.90);
-      backdrop-filter: saturate(150%) blur(16px);
-      -webkit-backdrop-filter: saturate(150%) blur(16px);
-      border-bottom: 1px solid var(--border-dark);
+      background: rgba(244, 240, 232, 0.92);
+      backdrop-filter: saturate(140%) blur(16px);
+      -webkit-backdrop-filter: saturate(140%) blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      color: var(--charcoal);
+      box-shadow: none !important;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
     .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .brand-logo { width: 32px; height: 32px; border-radius: 8px; overflow: hidden; display: block; }
-    .brand-title { font-weight: 900; font-size: 0.95rem; letter-spacing: 0.03em; color: #fff; display: block; line-height: 1.15; }
-    .brand-sub { font-size: 0.66rem; color: var(--gold); letter-spacing: 0.06em; display: block; }
+    .brand-title { font-weight: 900; font-size: 0.95rem; letter-spacing: 0.03em; color: var(--charcoal); display: block; line-height: 1.15; }
+    .brand-sub { font-size: 0.66rem; color: #7d6342; letter-spacing: 0.06em; display: block; font-weight: 700; }
 
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-link { font-size: 0.84rem; font-weight: 600; color: rgba(244,243,239,0.78); padding: 7px 12px; border-radius: 8px; white-space: nowrap; transition: .18s; }
-    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { font-size: 0.84rem; font-weight: 700; color: rgba(41,45,42,0.78); padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: .18s; }
+    .nav-link:hover { color: var(--charcoal); background: rgba(41,45,42,0.06); }
     .nav-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .elder-toggle { padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); color: #dbeafe; }
-    .elder-toggle[aria-pressed="true"] { background: var(--ivory); color: var(--ink-dark); border-color: var(--ivory); }
-    .nav-line-btn { padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--line-green); color: #fff; white-space: nowrap; }
+    .elder-toggle { padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(41,45,42,0.22); color: var(--charcoal); }
+    .elder-toggle[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+    .nav-line-btn { padding: 7px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--line-green); color: #fff; white-space: nowrap; }
     .nav-line-btn:hover { background: var(--line-green-hover); }
-    .menu-btn { display: none; padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22); font-size: 0.8rem; font-weight: 700; color: #f4f3ef; }
+    .menu-btn { display: none; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(41,45,42,0.22); font-size: 0.8rem; font-weight: 700; color: var(--charcoal); }
 
     .mobile-drawer {
-      display: none; background: rgba(8, 20, 38, 0.98);
-      border-bottom: 1px solid var(--border-dark); padding: 14px 18px 18px;
+      display: none; background: var(--ivory-soft);
+      border-bottom: 1px solid var(--border-light); padding: 14px 18px 18px;
     }
     .mobile-drawer.open { display: block; }
     .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .drawer-link { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; font-weight: 700; color: #f4f3ef; }
-    .drawer-link.gold { border-color: rgba(216,189,120,0.45); color: var(--gold); }
+    .drawer-link { background: #fff; border: 1px solid var(--border-light); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; font-weight: 700; color: var(--charcoal); }
+    .drawer-link.gold { border-color: rgba(198,155,105,0.65); color: #7d592d; background: #fcf7ef; }
 
     @media (max-width: 860px) {
       .nav-links, .elder-toggle { display: none; }
@@ -152,89 +157,111 @@
     /* ===== BUTTONS ===== */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; line-height: 1.25; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
     .btn:active { transform: scale(0.97); }
-    .btn-line { background: var(--line-green); color: #fff; box-shadow: 0 8px 24px rgba(6, 199, 85, 0.28); }
+    .btn-charcoal { background: var(--charcoal); color: var(--ivory); box-shadow: 0 10px 24px rgba(41,45,42,0.18); }
+    .btn-charcoal:hover { background: #1a1d1b; }
+    .btn-line { background: var(--line-green); color: #fff; box-shadow: 0 8px 22px rgba(6, 199, 85, 0.24); }
     .btn-line:hover { background: var(--line-green-hover); }
-    .btn-gold-outline { background: rgba(216, 189, 120, 0.1); color: var(--gold); border: 1px solid rgba(216, 189, 120, 0.55); }
-    .btn-gold-outline:hover { background: rgba(216, 189, 120, 0.2); }
-    .btn-dark { background: var(--navy); color: #fff; }
-    .btn-outline-dark { background: transparent; color: var(--ink-dark); border: 1px solid rgba(20,25,35,0.22); }
+    .btn-sand-outline { background: transparent; color: var(--charcoal); border: 1.5px solid rgba(41,45,42,0.28); }
+    .btn-sand-outline:hover { border-color: var(--charcoal); background: rgba(41,45,42,0.04); }
+    .btn-gold-outline { background: rgba(198,155,105,0.12); color: var(--sand); border: 1px solid rgba(198,155,105,0.55); }
+    .btn-gold-outline:hover { background: rgba(198,155,105,0.22); }
 
-    /* ===== 01 / AUTOMOTIVE LIFESTYLE HERO (CAR FIRST!) ===== */
-    .cinema-hero {
-      position: relative;
-      min-height: min(86vh, 720px);
-      display: flex; align-items: flex-end;
-      background: var(--navy);
-      overflow: hidden;
+    /* ===== 01 / V1.0 MODERN LIFESTYLE EDITORIAL HERO (WARM IVORY) ===== */
+    .editorial-hero {
+      background: var(--ivory);
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--border-light);
+      padding: clamp(22px, 3vw, 40px) 0 clamp(28px, 3.6vw, 48px);
     }
-    .hero-bg {
-      position: absolute; inset: 0; z-index: 0;
+    .hero-split {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(24px, 3.5vw, 44px);
+      align-items: center;
     }
-    .hero-bg img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
-      transition: opacity .45s ease, transform 6s ease;
+    .hero-copy { max-width: 480px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid rgba(198,155,105,0.45);
+      border-radius: 999px; padding: 4px 12px 4px 4px;
+      font-size: 0.74rem; font-weight: 800; color: #6e522c; margin-bottom: 16px;
     }
-    .hero-bg::after {
-      content: ''; position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(8,20,38,0.28) 0%, rgba(8,20,38,0.12) 38%, rgba(8,20,38,0.78) 72%, rgba(8,20,38,0.97) 100%),
-        linear-gradient(90deg, rgba(8,20,38,0.82) 0%, rgba(8,20,38,0.38) 52%, rgba(8,20,38,0.08) 100%);
-    }
-    .hero-content {
-      position: relative; z-index: 2; width: 100%;
-      padding: 120px 0 42px;
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px;
-    }
-    .hero-copy { max-width: 600px; }
-    .hero-eyebrow {
-      font-family: var(--font-num); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
-      display: inline-block; margin-bottom: 12px;
-    }
-    .cinema-hero h1 {
+    .hero-tag img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+    .editorial-hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 6.2vw, 3.85rem);
-      font-weight: 900; line-height: 1.12; letter-spacing: 0.01em;
-      color: var(--ivory); margin-bottom: 12px;
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-weight: 900; line-height: 1.14; letter-spacing: 0.01em;
+      color: var(--charcoal); margin-bottom: 10px;
     }
-    .hero-promise {
-      font-size: clamp(1.06rem, 2.4vw, 1.32rem); font-weight: 700;
-      color: var(--gold); margin-bottom: 10px; letter-spacing: 0.02em;
+    .hero-sub {
+      font-size: clamp(1.04rem, 1.8vw, 1.24rem); font-weight: 700;
+      color: #7d5b2e; margin-bottom: 12px; line-height: 1.4;
     }
-    .hero-identity {
-      font-size: 0.88rem; color: rgba(244, 243, 239, 0.82); margin-bottom: 24px;
+    .hero-desc {
+      font-size: 0.9rem; color: var(--ink-muted); line-height: 1.72; margin-bottom: 22px;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .hero-foot {
+      font-size: 0.76rem; color: #6c736e; font-weight: 600;
+      border-top: 1px solid var(--border-light); padding-top: 12px;
+    }
 
-    /* Lifestyle scene mood switcher */
-    .scene-switcher { display: flex; gap: 8px; align-items: center; }
-    .scene-pill {
-      display: flex; align-items: center; gap: 8px; padding: 5px 11px 5px 5px;
-      border-radius: 999px; background: rgba(8,20,38,0.72);
-      border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px);
-      font-size: 0.74rem; font-weight: 700; color: #dbeafe; transition: .2s;
+    .hero-art {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: #e9e4d9; box-shadow: 0 22px 48px rgba(41, 45, 42, 0.13);
+      border: 1px solid rgba(41, 45, 42, 0.08);
     }
-    .scene-pill img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
-    .scene-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(216,189,120,0.15); }
+    .hero-art picture, .hero-art img { width: 100%; height: auto; display: block; }
+    .hero-art-cap {
+      position: absolute; right: 14px; bottom: 14px;
+      background: rgba(41, 45, 42, 0.78); backdrop-filter: blur(8px);
+      color: var(--ivory); font-size: 0.72rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; letter-spacing: 0.04em;
+    }
 
+    /* Mobile V1.0: Text First -> Full Portrait Character+Car -> Full-width One-Hand CTAs */
+    .hero-mobile-actions { display: none; }
+    @media (max-width: 860px) {
+      .editorial-hero { padding: 18px 0 26px; }
+      .hero-split { grid-template-columns: 1fr; gap: 16px; }
+      .hero-copy { max-width: 100%; }
+      .hero-desc, .hero-actions, .hero-foot { display: none; }
+      .hero-art { border-radius: 18px; }
+      .hero-art-cap { display: none; }
+      .hero-mobile-actions { display: flex; flex-direction: column; gap: 9px; }
+      .hero-mobile-actions .btn { width: 100%; }
+      .hero-mobile-foot { text-align: center; font-size: 0.74rem; color: #6c736e; margin-top: 4px; }
+    }
+
+    /* ===== CLEAN IP EXPRESSION MEDALLIONS (RAZOR-CLEAN FRAMED CROPS) ===== */
+    .sec-head-ip { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .ip-badge {
+      width: 60px; height: 60px; flex: 0 0 60px; border-radius: 16px; overflow: hidden;
+      border: 2px solid var(--sand); background: var(--ivory-soft);
+      box-shadow: 0 6px 18px rgba(41,45,42,0.12);
+    }
+    .ip-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ip-strip {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+      margin-top: 22px;
+    }
     @media (max-width: 760px) {
-      .cinema-hero { min-height: 540px; max-height: 640px; }
-      .hero-bg img { object-position: 46% 52%; }
-      .hero-bg::after {
-        background: linear-gradient(180deg, rgba(8,20,38,0.16) 0%, rgba(8,20,38,0.04) 34%, rgba(8,20,38,0.82) 66%, #081426 100%);
-      }
-      .hero-content { padding: 230px 0 26px; gap: 16px; }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1 1 auto; padding: 12px 16px; font-size: 0.86rem; }
-      .scene-switcher { width: 100%; overflow-x: auto; scrollbar-width: none; }
-      .scene-switcher::-webkit-scrollbar { display: none; }
+      .ip-strip { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 6px; scrollbar-width: none; }
+      .ip-strip::-webkit-scrollbar { display: none; }
+      .ip-mini { flex: 0 0 118px; }
     }
+    .ip-mini {
+      background: #fff; border: 1px solid var(--border-light); border-radius: 14px;
+      overflow: hidden; text-align: center; box-shadow: 0 4px 12px rgba(41,45,42,0.05);
+    }
+    .ip-mini img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .ip-mini span { display: block; font-size: 0.72rem; font-weight: 800; color: var(--charcoal); padding: 6px 4px; }
 
     /* ===== SHARED SECTION HEADERS ===== */
     .sec { padding: clamp(52px, 6.5vw, 84px) 0; }
     .sec-ivory { background: var(--ivory); color: var(--ink-dark); }
-    .sec-graphite { background: var(--graphite); color: var(--ink-light); }
-    .sec-navy { background: var(--navy); color: var(--ink-light); }
+    .sec-graphite { background: var(--charcoal); color: var(--ink-light); }
+    .sec-navy { background: var(--charcoal-deep); color: var(--ink-light); }
     .sec-num {
       font-family: var(--font-num); font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
@@ -335,7 +362,7 @@
     /* ===== 06 / CONVERSION SANCTUARY ===== */
     .conv-box {
       display: grid; grid-template-columns: 1.3fr auto; gap: 28px; align-items: center;
-      background: linear-gradient(145deg, #0d1f3c, #081426);
+      background: linear-gradient(145deg, #292D2A, #1B1F1D);
       border: 1px solid rgba(216,189,120,0.28); border-radius: 22px; padding: clamp(24px, 4vw, 42px);
     }
     @media (max-width: 780px) { .conv-box { grid-template-columns: 1fr; } }
@@ -530,33 +557,39 @@
   </header>
 
   <main>
-    <!-- 01 / HERO: AUTOMOTIVE LIFESTYLE FIRST -->
-    <section class="cinema-hero" id="hero">
-      <div class="hero-bg">
-        <img id="heroSceneImg" src="./assets/outlander/outlander-hero.jpg" alt="Mitsubishi Outlander 日本原裝海岸生活場景" />
-      </div>
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">AUTOMOTIVE LIFESTYLE · PERSONAL CONSULTANT</span>
-          <h1>買車，<em>不必猜。</em></h1>
-          <div class="hero-promise">數字講清楚，缺點也先說。</div>
-          <p class="hero-identity">DonDon 董宸翔｜北台灣中華三菱購車顧問・跨品牌透明比較</p>
-          <div class="hero-actions">
-            <a class="btn btn-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我從 dondoncars.com 首頁進來，想請你幫我評估適合的車款與落地試算！" target="_blank" rel="noopener noreferrer" data-track-cta="hero_line_cta">LINE 免費試算 →</a>
-            <a class="btn btn-gold-outline" href="./pick/" data-track-cta="hero_pick_cta">⚡ 30 秒單手找車</a>
+    <!-- 01 / HERO: V1.0 MODERN LIFESTYLE EDITORIAL (DON-DON × YEYE × OUTLANDER) -->
+    <section class="editorial-hero" id="hero">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-copy">
+            <span class="hero-tag">
+              <img src="./assets/ip/dondon-yeye-hi.webp" alt="DonDon 與耶耶打招呼" />
+              DonDon × 耶耶｜Automotive Lifestyle Advisory
+            </span>
+            <h1>買車，不必猜。</h1>
+            <div class="hero-sub">找到適合你的車，從理解自己開始。</div>
+            <p class="hero-desc">不只是介紹車款。從預算、空間、配備到實際使用情境，陪你把每個選擇想清楚——缺點也先講白。</p>
+            <div class="hero-actions">
+              <a class="btn btn-charcoal" href="./pick/" data-track-cta="hero_pick_cta">開始找適合我的車 →</a>
+              <a class="btn btn-sand-outline" href="#trust" data-track-cta="hero_about_cta">認識 DonDon</a>
+            </div>
+            <div class="hero-foot">專業購車顧問｜中華三菱車款服務｜跨品牌購車比較</div>
           </div>
-        </div>
 
-        <div class="scene-switcher" aria-label="切換生活場景">
-          <button type="button" class="scene-pill active" data-scene="./assets/outlander/outlander-hero.jpg" data-alt="Outlander 海岸生活">
-            <img src="./assets/outlander/outlander-hero.jpg" alt="" />家庭休旅
-          </button>
-          <button type="button" class="scene-pill" data-scene="./assets/zinger/zinger-camping.jpg" data-alt="ZINGER 森林露營">
-            <img src="./assets/zinger/zinger-camping.jpg" alt="" />露營車宿
-          </button>
-          <button type="button" class="scene-pill" data-scene="./assets/xforce/xforce-hero.jpg" data-alt="XFORCE 都會跨界">
-            <img src="./assets/xforce/xforce-hero.jpg" alt="" />都會跨界
-          </button>
+          <div class="hero-art">
+            <picture>
+              <source media="(max-width: 860px)" srcset="./assets/hero/hero-mobile.webp" type="image/webp" />
+              <source media="(max-width: 860px)" srcset="./assets/hero/hero-mobile.jpg" type="image/jpeg" />
+              <source srcset="./assets/hero/hero-desktop.webp" type="image/webp" />
+              <img src="./assets/hero/hero-desktop.jpg" alt="DonDon 董宸翔與白色薩摩耶耶耶站在自然光海岸邊的 Mitsubishi Outlander 休旅車旁" fetchpriority="high" decoding="sync" />
+            </picture>
+            <span class="hero-art-cap">DonDon × 耶耶 · 陪你探索下一段生活</span>
+          </div>
+
+          <div class="hero-mobile-actions">
+            <a class="btn btn-charcoal" href="./pick/" data-track-cta="hero_mob_pick">開始找適合我的車 →</a>
+            <a class="hero-mobile-foot" href="#trust">認識 DonDon ↓　｜　中華三菱 × 跨品牌透明比較</a>
+          </div>
         </div>
       </div>
     </section>
@@ -565,7 +598,7 @@
     <section class="sec sec-ivory" id="collection">
       <div class="container">
         <span class="sec-num">02 / START BY YOUR NEED</span>
-        <h2 class="sec-title">你現在想解決哪一種購車需求？</h2>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-think.webp" alt="DonDon 與耶耶思考表情" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">你現在想解決哪一種購車需求？</h2></div>
         <p class="sec-desc">先從你的日常情境點進去，不用自己研究產品目錄——下方會立刻篩出最適合的車款與跨品牌入口。</p>
 
         <div class="need-grid" id="needGrid">
@@ -688,7 +721,7 @@
     <section class="sec sec-graphite" id="tools">
       <div class="container">
         <span class="sec-num">03 / TRANSPARENT PRICING</span>
-        <h2 class="sec-title">買車之前，先把數字看清楚。</h2>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="DonDon 與耶耶驚訝表情" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">買車之前，先把數字看清楚。</h2></div>
         <p class="sec-desc">先了解價格、稅金與等級差異，再決定要不要買。網頁只講有共鳴的共通重點，專業細節留給私訊一對一幫你算。</p>
 
         <div class="tools-grid">
@@ -720,7 +753,7 @@
     <section class="sec sec-ivory" id="trust">
       <div class="container">
         <span class="sec-num">04 / PERSONAL CONSULTANT</span>
-        <h2 class="sec-title">買車是一個決定，不該是一場猜謎。</h2>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶歡迎介紹" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">買車是一個決定，不該是一場猜謎。</h2></div>
 
         <div class="consult-grid">
           <div>
@@ -757,6 +790,15 @@
               <p>交車教學、功能設定、保養與舊車拖吊持續服務。</p>
             </div>
           </div>
+        </div>
+
+        <div class="ip-strip" aria-label="DonDon 與耶耶品牌表情系統">
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-hi.webp" alt="Hi 打招呼" loading="lazy" /><span>Hi! 輕鬆聊聊</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-think.webp" alt="一起思考選車" loading="lazy" /><span>幫你想清楚</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="發現價差亮點" loading="lazy" /><span>數字會說話</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-doubt.webp" alt="先點出缺點" loading="lazy" /><span>缺點先講白</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="帶看實車" loading="lazy" /><span>陪看每台車</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="開心交車" loading="lazy" /><span>放心開回家</span></div>
         </div>
 
         <div class="delivery-wrap" id="deliveries">
@@ -848,7 +890,7 @@
         <div class="conv-box">
           <div>
             <span class="sec-num">06 / START A CONVERSATION</span>
-            <h2>你的下一台車，從一次對話開始。</h2>
+            <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="DonDon 與耶耶開心微笑" loading="lazy" /></span><h2 style="margin:0;">你的下一台車，從一次對話開始。</h2></div>
             <p>不用急著決定，也不會有壓力推銷。把你在看哪 1–2 台、預算與有沒有 10 年舊車告訴我，我先把條件與落地總價算給你看。</p>
             <div class="conv-actions">
               <a class="btn btn-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想諮詢選車與 2026 補助試算！" target="_blank" rel="noopener noreferrer" data-track-cta="footer_line_cta">LINE 免費試算 →</a>
@@ -946,20 +988,7 @@
         menuBtn.textContent = '選單 ☰';
       }));
 
-      // Hero lifestyle scene switcher
-      const heroImg = document.getElementById('heroSceneImg');
-      document.querySelectorAll('.scene-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.scene-pill').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          heroImg.style.opacity = '0.35';
-          setTimeout(() => {
-            heroImg.src = btn.dataset.scene;
-            heroImg.alt = btn.dataset.alt || '';
-            heroImg.style.opacity = '1';
-          }, 160);
-        });
-      });
+
 
       // Elder mode toggle
       const elderBtn = document.getElementById('elderModeToggle');
