@@ -93,6 +93,9 @@
     if (p.indexOf('/trim-ladder') !== -1) return '三菱加價階梯';
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
+    if (p.indexOf('/guides/hidden-car-costs') !== -1) return '攻略：買車額外費用';
+    if (p.indexOf('/how-big-car-do-you-need') !== -1) return '攻略：車要買多大';
+    if (p.indexOf('/commercial-fleet') !== -1) return '商用車・企業採購專區';
     if (p.indexOf('/guides') !== -1) return '購車知識專欄';
     return '總展間首頁';
   }
@@ -852,6 +855,91 @@
         } else {
           const mainEl = document.querySelector('main') || document.body;
           mainEl.insertBefore(wrap, mainEl.firstChild);
+        }
+      })();
+
+      // 6. 全站桌機滑鼠拖曳／滾輪／鍵盤左右鍵橫向滑動支援（長選單列與滑卡區通用）
+      (function initDesktopHScroll() {
+        const H_SELECTORS = [
+          '.res-deck', '.car-grid', '.delivery-grid', '.ip-strip', '.tier-tabs',
+          '.rank-grid', '.trust-grid', '.veh-grid', '.tabs', '.tab-bar',
+          '.car-tabs', '.step-deck', '.nav-links', '.b2b-tabs', '[data-hscroll]'
+        ].join(',');
+
+        function bindHScroll(root) {
+          (root || document).querySelectorAll(H_SELECTORS).forEach(function (el) {
+            if (el.dataset.ddHscrollBound) return;
+            el.dataset.ddHscrollBound = '1';
+            el.classList.add('dd-hscroll-ready');
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+
+            let isDown = false;
+            let startX = 0;
+            let startLeft = 0;
+            let moved = false;
+
+            el.addEventListener('mousedown', function (e) {
+              if (e.button !== 0) return;
+              if (el.scrollWidth <= el.clientWidth + 2) return;
+              isDown = true;
+              moved = false;
+              startX = e.pageX;
+              startLeft = el.scrollLeft;
+              el.classList.add('dd-dragging');
+            });
+
+            window.addEventListener('mousemove', function (e) {
+              if (!isDown) return;
+              const dx = e.pageX - startX;
+              if (Math.abs(dx) > 5) moved = true;
+              if (moved) {
+                e.preventDefault();
+                el.scrollLeft = startLeft - dx * 1.15;
+              }
+            });
+
+            window.addEventListener('mouseup', function () {
+              if (!isDown) return;
+              isDown = false;
+              el.classList.remove('dd-dragging');
+              if (moved) {
+                const swallow = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+                el.addEventListener('click', swallow, { capture: true, once: true });
+                setTimeout(function () { el.removeEventListener('click', swallow, { capture: true }); }, 60);
+              }
+            });
+
+            // 滑鼠滾輪在橫向列上自動轉橫向捲動（不卡垂直長頁）
+            el.addEventListener('wheel', function (e) {
+              if (el.scrollWidth <= el.clientWidth + 2) return;
+              if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                const atStart = el.scrollLeft <= 1 && e.deltaY < 0;
+                const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 && e.deltaY > 0;
+                if (!atStart && !atEnd) {
+                  e.preventDefault();
+                  el.scrollLeft += e.deltaY;
+                }
+              }
+            }, { passive: false });
+
+            // 鍵盤左右鍵
+            el.addEventListener('keydown', function (e) {
+              if (el.scrollWidth <= el.clientWidth + 2) return;
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                el.scrollBy({ left: 320, behavior: 'smooth' });
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                el.scrollBy({ left: -320, behavior: 'smooth' });
+              }
+            });
+          });
+        }
+
+        bindHScroll(document);
+        if ('MutationObserver' in window) {
+          const hmo = new MutationObserver(function () { bindHScroll(document); });
+          hmo.observe(document.body, { childList: true, subtree: true });
         }
       })();
     });

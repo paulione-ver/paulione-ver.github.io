@@ -11,8 +11,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>30 秒單手滑卡找車｜不聽業務話術，3 題找出最適合你的 2 台車｜DonDon 選車顧問</title>
-  <meta name="description" content="30 秒單手點完 3 個問題（預算、常載誰、最怕踩什麼雷），跨品牌透明篩出最適合你的 2–3 台車與真實缺點，專業落地總價留給 LINE 一對一聊聊。" />
+  <title>30 秒找車測驗｜桌機手機皆適用・連動 26 款休旅＋商用生財車｜DonDon 選車顧問</title>
+  <meta name="description" content="30 秒點完 3 題（預算、常載誰、最怕踩什麼雷），連動全站 26 款跨品牌話題休旅與中華商用生財／福祉車庫，桌機支援鍵盤與滑鼠切換，缺點也先講清楚。" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#091326" />
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
@@ -22,8 +22,8 @@
   <link rel="canonical" href="https://dondoncars.com/pick/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="30 秒單手滑卡找車｜3 題篩出最適合你的 2 台車｜DonDon 選車顧問" />
-  <meta property="og:description" content="別再被 30 張業務名片洗版！單手點 3 題，跨品牌透明挑出適合你的車，缺點也先講清楚。" />
+  <meta property="og:title" content="30 秒找車測驗｜連動 26 款休旅＋商用車｜DonDon 選車顧問" />
+  <meta property="og:description" content="別再被 30 張業務名片洗版！3 題篩出最適合你的 3 台候選車，連缺點一起講白。" />
   <meta property="og:url" content="https://dondoncars.com/pick/" />
   <meta property="og:image" content="https://dondoncars.com/assets/brand/og-suv-compare.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -50,124 +50,164 @@
     a { color: inherit; text-decoration: none; }
     .num { font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif; }
 
-    /* Minimal zero-distraction header */
-    .top-bar { position: sticky; top: 0; z-index: 60; background: rgba(9,19,38,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(147,197,253,0.14); }
-    .top-in { width: min(560px, 100% - 28px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 11px 0; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+    /* Responsive header: wide on desktop, compact on mobile */
+    .top-bar { position: sticky; top: 0; z-index: 60; background: rgba(9,19,38,0.9); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(147,197,253,0.14); }
+    .top-in { width: min(1040px, 100% - 28px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 11px 0; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; display: block; }
+    .brand-logo img { width: 100%; height: 100%; border-radius: 8px; display: block; }
     .brand b { display: block; font-size: 0.92rem; font-weight: 900; line-height: 1.15; }
     .brand span { display: block; font-size: 0.68rem; color: #93c5fd; }
-    .hub-link { font-size: 0.76rem; font-weight: 700; color: #dbeafe; border: 1px solid rgba(147,197,253,0.28); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+    .top-nav { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .hub-link { font-size: 0.76rem; font-weight: 700; color: #dbeafe; border: 1px solid rgba(147,197,253,0.28); padding: 5px 12px; border-radius: 999px; white-space: nowrap; transition: .18s; }
+    .hub-link:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    @media (max-width: 640px) { .desk-only-link { display: none; } }
 
-    /* Main thumb-friendly column */
-    .wrap { width: min(560px, 100% - 28px); margin: 0 auto; padding: 20px 0 40px; }
+    /* Responsive main container: 960px on desktop, full thumb-friendly on mobile */
+    .wrap { width: min(980px, 100% - 28px); margin: 0 auto; padding: 24px 0 48px; }
+    .quiz-shell { max-width: 820px; margin: 0 auto; }
 
     /* Progress bar */
-    .prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
-    .prog-segs { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .prog-seg { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .prog-segs { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .prog-seg { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
     .prog-seg i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--yellow)); transition: width .28s ease; }
     .prog-seg.done i { width: 100%; }
     .prog-seg.now i { width: 65%; }
-    .back-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(147,197,253,0.25); color: #dbeafe; border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; visibility: hidden; }
+    .back-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(147,197,253,0.25); color: #dbeafe; border-radius: 999px; padding: 5px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer; visibility: hidden; }
     .back-btn.show { visibility: visible; }
-    .step-txt { font-size: 0.76rem; font-weight: 800; color: var(--yellow); min-width: 34px; text-align: right; }
+    .step-txt { font-size: 0.78rem; font-weight: 800; color: var(--yellow); min-width: 42px; text-align: right; }
 
     /* Question stage */
-    .stage { animation: fadeSlide .26s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes fadeSlide { from { opacity: 0; transform: translate3d(18px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    .kicker { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--yellow); background: rgba(253,224,71,0.12); border: 1px solid rgba(253,224,71,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
-    h1.q-title { font-size: clamp(1.48rem, 5.8vw, 1.95rem); font-weight: 900; line-height: 1.24; margin-bottom: 8px; }
-    .q-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+    .stage { animation: fadeSlide .24s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .kicker { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--yellow); background: rgba(253,224,71,0.12); border: 1px solid rgba(253,224,71,0.35); padding: 3px 11px; border-radius: 999px; margin-bottom: 10px; }
+    h1.q-title { font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 900; line-height: 1.24; margin-bottom: 8px; }
+    .q-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .kbd-hint { display: inline-block; font-size: 0.72rem; color: #93c5fd; margin-left: 8px; opacity: 0.85; }
+    @media (max-width: 760px) { .kbd-hint { display: none; } }
 
-    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    /* Desktop 2-col grid, mobile 1-col stack */
+    .opt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 680px) { .opt-list { grid-template-columns: 1fr; gap: 10px; } }
     .opt-btn {
       width: 100%; text-align: left; cursor: pointer; font-family: inherit;
       background: rgba(255,255,255,0.06); border: 1.5px solid rgba(147,197,253,0.24);
-      border-radius: 15px; padding: 15px 16px; color: #fff;
-      display: flex; align-items: center; gap: 13px;
+      border-radius: 16px; padding: 16px 18px; color: #fff;
+      display: flex; align-items: center; gap: 14px;
       transition: transform .15s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .opt-btn:hover { background: rgba(37,99,235,0.22); border-color: #60a5fa; }
-    .opt-btn:active { transform: scale(0.975); }
+    .opt-btn:hover { background: rgba(37,99,235,0.22); border-color: #60a5fa; transform: translateY(-2px); }
+    .opt-btn:active { transform: scale(0.98); }
     .opt-btn.picked { background: rgba(249,115,22,0.22); border-color: var(--orange); box-shadow: 0 0 0 2px rgba(249,115,22,0.35); }
-    .opt-ico { width: 42px; height: 42px; border-radius: 12px; background: rgba(37,99,235,0.28); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex: 0 0 42px; }
+    .opt-ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(37,99,235,0.28); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex: 0 0 44px; }
     .opt-btn strong { display: block; font-size: 0.98rem; font-weight: 900; line-height: 1.25; }
-    .opt-btn div span { display: block; font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
-    .opt-arr { margin-left: auto; color: #93c5fd; font-weight: 900; font-size: 1rem; }
+    .opt-btn div span { display: block; font-size: 0.78rem; color: #cbd5e1; margin-top: 3px; }
+    .opt-key { margin-left: auto; font-size: 0.72rem; font-weight: 800; color: #93c5fd; background: rgba(255,255,255,0.08); border: 1px solid rgba(147,197,253,0.25); padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
+    @media (max-width: 760px) { .opt-key { display: none; } }
 
-    /* Result swipe deck */
-    .res-summary { background: rgba(37,99,235,0.18); border: 1px solid rgba(147,197,253,0.3); border-radius: 14px; padding: 12px 14px; font-size: 0.8rem; color: #dbeafe; margin-bottom: 14px; }
+    /* Result stage: Desktop side-by-side cards + interactive arrow controls; Mobile swipe deck */
+    .res-summary { background: rgba(37,99,235,0.18); border: 1px solid rgba(147,197,253,0.3); border-radius: 14px; padding: 13px 16px; font-size: 0.84rem; color: #dbeafe; margin-bottom: 16px; }
     .res-summary b { color: var(--yellow); }
-    .deck-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.78rem; color: #93c5fd; font-weight: 700; }
+
+    .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.8rem; color: #93c5fd; font-weight: 700; flex-wrap: wrap; }
+    .deck-controls { display: flex; align-items: center; gap: 8px; }
+    .deck-nav-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(147,197,253,0.32); color: #fff;
+      border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      transition: .16s;
+    }
+    .deck-nav-btn:hover { background: var(--orange); border-color: var(--orange); }
     .deck-dots { display: flex; gap: 5px; }
-    .deck-dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.25); transition: .2s; }
+    .deck-dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.25); transition: .2s; cursor: pointer; }
     .deck-dot.on { width: 18px; background: var(--yellow); }
-    .res-deck { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -14px; padding: 2px 24px 12px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .res-deck::-webkit-scrollbar { display: none; }
+
+    .res-deck {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px;
+      padding: 4px 2px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+      scrollbar-color: rgba(147,197,253,0.45) rgba(255,255,255,0.06);
+    }
+    .res-deck::-webkit-scrollbar { height: 7px; }
+    .res-deck::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 99px; }
+    .res-deck::-webkit-scrollbar-thumb { background: rgba(147,197,253,0.45); border-radius: 99px; }
+
     .res-card {
-      flex: 0 0 85%; max-width: 390px; scroll-snap-align: center;
+      flex: 0 0 306px; scroll-snap-align: start;
       background: linear-gradient(160deg, #132952, #0d1b36);
       border: 1.5px solid rgba(147,197,253,0.3); border-radius: 18px; padding: 18px;
       display: flex; flex-direction: column; gap: 10px;
       box-shadow: 0 14px 34px rgba(0,0,0,0.32);
     }
-    .res-card.top { border-color: rgba(253,224,71,0.65); }
+    @media (max-width: 640px) {
+      .res-deck { margin: 0 -14px; padding: 2px 24px 12px 14px; scrollbar-width: none; }
+      .res-deck::-webkit-scrollbar { display: none; }
+      .res-card { flex: 0 0 85%; max-width: 390px; scroll-snap-align: center; }
+    }
+    .res-card.top { border-color: rgba(253,224,71,0.68); }
     .rc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .rc-badge { font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(253,224,71,0.16); color: var(--yellow); border: 1px solid rgba(253,224,71,0.45); }
     .rc-badge.rk { background: rgba(37,99,235,0.3); color: #dbeafe; border-color: rgba(147,197,253,0.35); }
-    .rc-name { font-size: 1.24rem; font-weight: 900; color: #fff; line-height: 1.2; }
-    .rc-price { font-size: 1.05rem; font-weight: 900; color: var(--yellow); }
-    .rc-why { font-size: 0.86rem; color: #eff6ff; background: rgba(255,255,255,0.06); border-radius: 11px; padding: 10px 12px; line-height: 1.55; }
+    .rc-name { font-size: 1.18rem; font-weight: 900; color: #fff; line-height: 1.24; }
+    .rc-price { font-size: 1.02rem; font-weight: 900; color: var(--yellow); }
+    .rc-why { font-size: 0.84rem; color: #eff6ff; background: rgba(255,255,255,0.06); border-radius: 11px; padding: 10px 12px; line-height: 1.55; }
     .rc-why b { color: #86efac; }
-    .rc-watch { font-size: 0.8rem; color: #fed7aa; background: rgba(249,115,22,0.12); border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; padding: 8px 11px; line-height: 1.5; }
+    .rc-watch { font-size: 0.79rem; color: #fed7aa; background: rgba(249,115,22,0.12); border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; padding: 8px 11px; line-height: 1.5; }
     .rc-link { margin-top: auto; font-size: 0.8rem; font-weight: 800; color: #93c5fd; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Thumb-zone CTA block */
-    .cta-box { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+    /* CTA block */
+    .cta-box { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin-left: auto; margin-right: auto; }
     .btn-main {
       display: flex; align-items: center; justify-content: center; gap: 7px;
       background: linear-gradient(135deg, var(--orange), var(--orange-d));
-      color: #fff; font-weight: 900; font-size: 0.96rem; padding: 14px 16px;
+      color: #fff; font-weight: 900; font-size: 0.96rem; padding: 14px 18px;
       border-radius: 13px; box-shadow: 0 8px 22px rgba(249,115,22,0.35); text-align: center;
     }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .btn-row { grid-template-columns: 1fr 1fr; } }
     .btn-sub {
       display: flex; align-items: center; justify-content: center; text-align: center;
       background: rgba(255,255,255,0.07); border: 1px solid rgba(147,197,253,0.26);
       color: #e2e8f0; font-weight: 800; font-size: 0.8rem; padding: 10px; border-radius: 11px; cursor: pointer; font-family: inherit;
     }
-    .re-btn { background: transparent; border: none; color: #93c5fd; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 6px; font-family: inherit; text-decoration: underline; }
-    footer { text-align: center; font-size: 0.72rem; color: #94a3b8; padding: 18px 14px 32px; line-height: 1.6; }
+    .btn-sub:hover { background: rgba(255,255,255,0.14); }
+    .re-btn { background: transparent; border: none; color: #93c5fd; font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px; font-family: inherit; text-decoration: underline; }
+    footer { text-align: center; font-size: 0.72rem; color: #94a3b8; padding: 18px 14px 36px; line-height: 1.6; }
   </style>
 </head>
 <body>
   <header class="top-bar">
     <div class="top-in">
       <a href="../" class="brand">
-        <img src="../assets/brand/logo-mark.svg" alt="DonDon" />
-        <span><b>DonDon 選車顧問</b><span>數字講清楚，缺點也先說</span></span>
+        <span class="brand-logo"><img src="../assets/brand/logo-mark.svg" alt="DonDon" /></span>
+        <span><b>DonDon 選車顧問</b><span>30 秒找車・連動 26 款休旅＋商用車</span></span>
       </a>
-      <a href="../" class="hub-link">看總展間 →</a>
+      <div class="top-nav">
+        <a href="../suv-compare/" class="hub-link desk-only-link">26 款休旅比較</a>
+        <a href="../commercial-fleet/" class="hub-link desk-only-link">商用／企業採購</a>
+        <a href="../" class="hub-link">回總展間 →</a>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="prog-row">
-      <button type="button" class="back-btn" id="backBtn">← 上一題</button>
-      <div class="prog-segs">
-        <span class="prog-seg now" id="seg0"><i></i></span>
-        <span class="prog-seg" id="seg1"><i></i></span>
-        <span class="prog-seg" id="seg2"><i></i></span>
+    <div class="quiz-shell">
+      <div class="prog-row">
+        <button type="button" class="back-btn" id="backBtn">← 上一題</button>
+        <div class="prog-segs">
+          <span class="prog-seg now" id="seg0"><i></i></span>
+          <span class="prog-seg" id="seg1"><i></i></span>
+          <span class="prog-seg" id="seg2"><i></i></span>
+        </div>
+        <span class="step-txt num" id="stepTxt">1 / 3</span>
       </div>
-      <span class="step-txt num" id="stepTxt">1 / 3</span>
     </div>
 
     <div id="stage"></div>
   </main>
 
   <footer>
-    ※ 本頁為 DonDon 董宸翔個人顧問選車引導工具（非原廠官網），跨品牌推薦皆依公開資訊與台灣 11 月監理站掛牌數據整理。<br />
+    ※ 本頁連動全站 26 款跨品牌話題休旅＋中華三菱商用生財／福祉車資料庫，依公開資訊與 2026/11 監理站掛牌數據整理。<br />
     匯豐汽車新莊營業所｜官方 LINE @777mkmoa｜<a href="../privacy/" style="text-decoration:underline;color:#cbd5e1;">隱私權與個資告知</a>
   </footer>
 
@@ -180,71 +220,94 @@
       key: 'budget',
       kicker: 'STEP 1｜先抓預算帶',
       title: '你這次買車，預算大概落在哪？',
-      sub: '單手點一下就好，不用算到很精準（補助細節之後私訊我幫你算）。',
+      sub: '點擊或按鍵盤數字鍵 1–5 即可快速作答（減徵與企業報價之後私訊我幫你算）。',
       options: [
-        { val: 'b1', ico: '🪙', label: '70–95 萬｜省稅代步組', desc: '好開好停、1.5L/1.8L 低稅金、首購或爸媽代步' },
-        { val: 'b2', ico: '🚙', label: '95–130 萬｜家庭主力組', desc: '空間舒適、主動安全配滿、最熱門家用休旅區間' },
-        { val: 'b3', ico: '✨', label: '130–185 萬｜旗艦・歐系・豪華入門', desc: '進口大空間、5+2 七人座、德系底盤或 Lexus 入門' },
-        { val: 'b4', ico: '⚡', label: '185 萬以上｜豪華油電・純電', desc: '重視品牌面子、靜謐度、正七座或家用充電純電' },
-        { val: 'b5', ico: '🛠️', label: '50–90 萬｜載貨生財・露營兩用', desc: '平日工作載重、假日載家人或車宿露營' }
+        { val: 'b1', ico: '🪙', label: '70–95 萬｜省稅代步・話題小休旅', desc: '好開好停、1.5L/1.8L 低稅金（含 XFORCE / CC / Jimny / MG ZS）' },
+        { val: 'b2', ico: '🚙', label: '95–130 萬｜家庭主力・百萬純電', desc: '空間舒適、主動安全配滿（含 Outlander / CR-V / CX-5 / n7 / Tucson L）' },
+        { val: 'b3', ico: '✨', label: '130–185 萬｜旗艦・歐系・韓系顏值・豪華入門', desc: '進口大空間、5+2 七座、Sportage / Tiguan / Kodiaq / NX 200 / Crown' },
+        { val: 'b4', ico: '⚡', label: '185 萬以上｜雙 B・豪華油電・純電旗艦', desc: 'BMW X1 / Lexus NX 350h / Volvo XC40 / Santa Fe / Model Y' },
+        { val: 'b5', ico: '🛠️', label: '50–100 萬｜生財載貨・冷凍底盤・福祉／企業車', desc: '水電裝潢、菜市場冷凍廂、倉儲物流、基金會福祉車或露營車宿' }
       ]
     },
     {
       key: 'who',
-      kicker: 'STEP 2｜最常載誰',
-      title: '這台車 80% 的時間是誰在坐？',
-      sub: '選最貼近你日常的，幫你避開「買太大難停、買太小擠爆」。',
+      kicker: 'STEP 2｜最常載誰或做什麼',
+      title: '這台車 80% 的時間是用來載誰？',
+      sub: '照日常真實頻率選，幫你避開「買太大難停、買太小擠爆」。',
       options: [
-        { val: 'parents', ico: '👨‍👩‍👧', label: '爸媽／長輩代步為主', desc: '好上手、好停車、上下車輕鬆、養車別太複雜' },
-        { val: 'family', ico: '🏡', label: '小家庭（2 大 1–2 小）', desc: '安全輔助要齊、後座與行李廂夠放推車或行李' },
-        { val: 'seven', ico: '👨‍👩‍👧‍👦', label: '三代同堂／偶爾載 6–7 人', desc: '需要 5+2 彈性第三排，或正 7 人座大空間' },
-        { val: 'work', ico: '📦', label: '平日載貨、假日載家人／露營', desc: '載重耐操、空間平整好利用，也要有基本安全' }
+        { val: 'parents', ico: '👨‍👩‍👧', label: '自己通勤／爸媽長輩代步', desc: '4.4 米左右好停車、上下車輕鬆、養車稅金省' },
+        { val: 'family', ico: '🏡', label: '小家庭（2 大 1–2 小）', desc: '安全輔助齊全、後座與行李廂夠放推車或行李' },
+        { val: 'seven', ico: '👨‍👩‍👧‍👦', label: '三代同堂／常載 6–8 人', desc: '需要 5+2 彈性第三排、正 7 人座或 8 人座大空間' },
+        { val: 'work', ico: '📦', label: '工作生財／冷凍改裝／福祉／露營床車', desc: '水電裝潢工班、菜市場送貨、倉儲物流、福祉接送或車宿' }
       ]
     },
     {
       key: 'fear',
       kicker: 'STEP 3｜最怕踩的雷',
-      title: '買這台車，你最怕遇到哪件事？',
-      sub: '選完立刻給你 2–3 台最對味的候選車（連缺點一起講）。',
+      title: '買這台車，你最在意或最怕遇到哪件事？',
+      sub: '選完立刻從全站 30+ 車款中挑出最對味的 4 台候選（桌機可直接橫看／左右鍵切換）。',
       options: [
-        { val: 'cost', ico: '💸', label: '怕稅金油錢太燒、後續難養', desc: '希望 1.5L/1.8L 省稅、妥善率高、二手保值穩' },
-        { val: 'trim', ico: '🧩', label: '怕不懂等級差在哪、多花冤枉錢', desc: '不想被業務硬推頂規，想買剛好的「甜蜜點」' },
-        { val: 'space', ico: '📏', label: '怕空間不夠或坐起來不舒服', desc: '在意後座寬敞度、隔音質感與長途舒適' },
-        { val: 'honest', ico: '🤝', label: '怕業務話術、只講優點不講缺點', desc: '想找講真話的人，連別牌比較適合也直說' }
+        { val: 'cost', ico: '💸', label: '怕稅金油錢太燒、後續難養', desc: '希望 1.5L–1.8L 低稅金、省油或純電低保養、二手保值穩' },
+        { val: 'trim', ico: '🧩', label: '怕不懂等級差在哪、多花冤枉錢', desc: '不想被硬推頂規，想買剛好的「甜蜜點」或透明企業報價' },
+        { val: 'space', ico: '📏', label: '怕空間不夠、載重不足或不夠帥', desc: '在意後座寬敞、外型辨識度、長途質感或載重尺碼' },
+        { val: 'honest', ico: '🤝', label: '怕業務話術、只講優點不講缺點', desc: '想找講真話的顧問，連別牌比較適合也直接老實講' }
       ]
     }
   ];
 
+  // Full synced pool: All 26 SUVs from suv-compare + Mitsubishi Commercial / Fleet / Special-purpose
   const POOL = [
+    // Tier A (70-90)
     { id:'cc', name:'Toyota Corolla Cross 油電', price:'約 84.9–90.9 萬', rk:'🏆 11月總市場 No.1・3,877 輛', budgets:['b1'], whos:['parents','family'], fears:['cost','honest'],
-      why:'妥善率、省油與二手保值都是台灣天花板，閉眼買最不容易被家人唸。', watch:'後座寬度與高速隔音偏務實，重視座艙質感建議往上一級看。', link:'../suv-compare/?tier=70-90', linkTxt:'看 70–90 萬完整比較 →' },
-    { id:'xforce', name:'Mitsubishi XFORCE', price:'76.9–84.2 萬（減徵後 66.9 起）', rk:'🔥 11月國產前10・年破 4,876 輛', budgets:['b1'], whos:['parents','family'], fears:['cost','trim','space','honest'],
-      why:'5.2m 迴轉半徑爸媽超好停，中階 QS370（+3 萬）就有足踢尾門＋盲點，8 段後座椅背坐起來更放鬆。', watch:'1.5L 走平順省油調校，非猛爆加速路線；入門版無盲點。', link:'../trim-ladder/?car=xforce', linkTxt:'滑看 XFORCE 加價階梯 →' },
+      why:'妥善率、省油與二手保值都是台灣天花板，閉眼買最不容易被家人唸。', watch:'後座寬度與高速隔音偏務實，重視座艙質感建議往上一級看。', link:'../suv-compare/?tier=70-90', linkTxt:'去 26 款比較頁看詳情 →' },
+    { id:'xforce', name:'Mitsubishi XFORCE', price:'76.9–84.2 萬（減徵後 66.9 起）', rk:'🔥 11月國產前10・4.39m 甜蜜點', budgets:['b1'], whos:['parents','family'], fears:['cost','trim','space','honest'],
+      why:'車長 4,390mm＋5.2m 迴轉半徑超好停，中階 QS370（+3 萬）就有足踢尾門＋盲點，8 段後座椅背坐起來更放鬆。', watch:'1.5L 走平順省油調校，非猛爆加速路線；入門版無盲點。', link:'../trim-ladder/?car=xforce', linkTxt:'滑看 XFORCE 加價階梯 →' },
+    { id:'jimny', name:'Suzuki Jimny（小 G-Class）', price:'約 84.9 萬', rk:'🔥 社群破圈話題王・極保值', budgets:['b1'], whos:['parents'], fears:['space','honest','cost'],
+      why:'外型辨識度與改裝文化無敵、車身短市區超好停、純機械四驅真能越野且二手殘值極高。', watch:'三門四座後廂極小、無全速域 ACC、高速晃動感明顯，不適合當家庭主力車。', link:'../suv-compare/?tier=70-90', linkTxt:'去 26 款比較頁 PK →' },
+    { id:'mg-zs', name:'MG ZS（旗艦滿配話題款）', price:'約 74.9 萬', rk:'🔥 75 萬級全景天窗＋L2', budgets:['b1'], whos:['parents','family'], fears:['trim','space'],
+      why:'75 萬內單一頂規就給全景天窗、360 環景與完整 Level 2，帳面配備 CP 值極具話題性。', watch:'1.5L 動力偏溫順；下訂前建議核對交期與長期保值／據點密度。', link:'../suv-compare/?tier=70-90', linkTxt:'去 26 款比較頁 PK →' },
     { id:'yc', name:'Toyota Yaris Cross', price:'約 71–82 萬', rk:'🏆 11月國產 No.2・1,111 輛', budgets:['b1'], whos:['parents'], fears:['cost'],
       why:'入手門檻最低、車身緊湊市區小巷超好鑽，純代步最省心。', watch:'常滿載 4 位大人跑長途會比較緊湊。', link:'../suv-compare/?tier=70-90', linkTxt:'看 70–90 萬完整比較 →' },
     { id:'hrv', name:'Honda HR-V', price:'約 80–90 萬', rk:'🔥 11月並列 No.4・743 輛', budgets:['b1'], whos:['parents','family'], fears:['space'],
       why:'ULTR 魔術後座翻折變化極好用，視野開闊、日常載物彈性大。', watch:'不同等級隔音與配備落差較明顯，要看清版本再訂。', link:'../suv-compare/?tier=70-90', linkTxt:'看 70–90 萬完整比較 →' },
 
+    // Tier B (95-120)
+    { id:'out-mid', name:'Mitsubishi Outlander 雅緻 / 臻選', price:'116.9 / 128.9 萬', rk:'💎 4 代日本原裝・1.5L 省稅', budgets:['b2','b3'], whos:['family','parents'], fears:['cost','trim','space','honest'],
+      why:'1.5T 輕油電年稅僅 11,920 元，入門就給雙 12.3 吋螢幕＋Yamaha 音響；臻選多全景天窗＋360 環景＋座椅通風。', watch:'品牌保值不如雙田；進口車色依到港配額排單。', link:'../trim-ladder/?car=outlander', linkTxt:'滑看 Outlander 雅緻/臻選/極上差異 →' },
+    { id:'luxgen-n7', name:'Luxgen n7（百萬國產純電）', price:'約 99.9–129.9 萬', rk:'⚡ 百萬純電破圈話題王', budgets:['b2'], whos:['family','seven'], fears:['cost','space'],
+      why:'百萬上下就能買到 2,920mm 長軸純電休旅，免牌燃稅免機油保養，露營模式話題度超高。', watch:'家裡若不能裝充電樁會增加補電成本；長途充電規劃需先評估。', link:'../suv-compare/?tier=95-120', linkTxt:'去 26 款比較頁 PK →' },
+    { id:'tucson-l', name:'Hyundai Tucson L（渦輪／油電）', price:'約 99.9–129.9 萬', rk:'🔥 1.6T 省稅韓系空間黑馬', budgets:['b2'], whos:['family'], fears:['space','cost'],
+      why:'隱藏式日行燈外型吸睛、長軸後座寬敞，1.6T 油電同時兼顧省稅與充沛動力。', watch:'部分車型屬客貨認證影響減徵額度；韓系品牌長輩接受度建議先溝通。', link:'../suv-compare/?tier=95-120', linkTxt:'去 26 款比較頁 PK →' },
     { id:'territory', name:'Ford Territory（27 年式）', price:'95.9 / 110.9 萬', rk:'🔥 11月並列 No.4・743 輛', budgets:['b2'], whos:['family'], fears:['cost','space'],
       why:'1.5L 省稅卻給 245ps 渦輪油電＋20km/L＋後座全平地板與雙 12.3 吋大螢幕。', watch:'二手保值與後勤感受較日系兩極，建議實駕比較。', link:'../suv-compare/?tier=95-120', linkTxt:'看 95–120 萬完整比較 →' },
     { id:'cx5', name:'Mazda CX-5（大改款）', price:'約 94.9–116.9 萬', rk:'🏆 11月總市場 No.4・1,279 輛', budgets:['b2'], whos:['family','parents'], fears:['space','honest'],
-      why:'日本原裝進口、內裝質感與隔音直逼豪華牌，11 月大改款銷量衝上在台新高。', watch:'2.0L 以上牌燃稅較 1.5L 高（10 年多約 5.5 萬）。', link:'../suv-compare/?tier=95-120', linkTxt:'看 95–120 萬完整比較 →' },
+      why:'日本原裝進口、內裝質感與隔音直逼豪華牌，大改款銷量衝上在台新高。', watch:'2.0L 以上牌燃稅較 1.5L 高（10 年多約 5.5 萬）。', link:'../suv-compare/?tier=95-120', linkTxt:'看 95–120 萬完整比較 →' },
     { id:'crv', name:'Honda CR-V（含 e:HEV）', price:'約 105.9–129.9 萬', rk:'🔥 11月國產 No.3・754 輛', budgets:['b2'], whos:['family','parents'], fears:['space','cost'],
       why:'同級超大後座空間＋近 90° 後門開啟，抱小孩或扶長輩上下車最友善。', watch:'純五人座無第三排；下訂前務必確認客貨或純小客認證。', link:'../suv-compare/?tier=95-120', linkTxt:'看 95–120 萬完整比較 →' },
-    { id:'out-mid', name:'Mitsubishi Outlander 雅緻 / 臻選', price:'116.9 / 128.9 萬', rk:'💎 4 代日本原裝・1.5L 省稅', budgets:['b2','b3'], whos:['family','parents'], fears:['cost','trim','space','honest'],
-      why:'1.5T 輕油電年稅僅 11,920 元，入門就給雙 12.3 吋螢幕＋Yamaha 音響；臻選多全景天窗＋360 環景＋座椅通風。', watch:'品牌保值不如雙田；進口車色依到港配額排單。', link:'../trim-ladder/?car=outlander', linkTxt:'滑看 Outlander 雅緻/臻選/極上差異 →' },
 
+    // Tier C & D (120-185)
     { id:'out-top', name:'Mitsubishi Outlander S-AWC 極上', price:'138.9 萬', rk:'💎 1.5L 省稅 5+2 四驅', budgets:['b3'], whos:['seven','family'], fears:['cost','trim','space','honest'],
-      why:'140 萬內少見同時給日本進口、1.5L 省稅、S-AWC 四驅、5+2 座位與雙前座按摩椅。', watch:'第三排適合約 160cm 以下孩童應急，且無冷氣出風口。', link:'../trim-ladder/?car=outlander', linkTxt:'滑看 Outlander 加價階梯 →' },
+      why:'140 萬內少見同時給日本進口、1.5L 省稅、S-AWC 四驅、5+2 座位與雙前座通風按摩椅。', watch:'第三排適合約 160cm 以下孩童應急，且無冷氣出風口。', link:'../trim-ladder/?car=outlander', linkTxt:'滑看 Outlander 加價階梯 →' },
+    { id:'sportage', name:'Kia Sportage（韓系顏值話題王）', price:'約 117.9–138.9 萬', rk:'🔥 社群顏值討論度前段班', budgets:['b3','b2'], whos:['family','parents'], fears:['space','cost'],
+      why:'雙 12.3 吋曲面螢幕＋通風加熱椅＋高辨識度外型，1.6T 進口一樣享低稅金。', watch:'純五人座無第三排；進口維修待料與周邊保修據點建議先確認。', link:'../suv-compare/?tier=120-140', linkTxt:'去 26 款比較頁 PK →' },
     { id:'rav4', name:'Toyota RAV4 2.5 Hybrid', price:'旗艦約 130–133 萬', rk:'🏆 11月進口 No.1・2,112 輛', budgets:['b3','b2'], whos:['family','parents'], fears:['honest','space'],
       why:'進口大五座口碑與二手行情最穩，後廂方正超好塞。', watch:'2.5L 少拿新購 5 萬減徵，且比 1.5L 十年多繳 10.5 萬稅金。', link:'../suv-compare/?tier=120-140', linkTxt:'看 120–140 萬完整比較 →' },
     { id:'kodiaq', name:'Škoda Kodiaq（大棕熊）', price:'153.8 / 174.8 萬', rk:'💎 進口正 7 人座常勝軍', budgets:['b3'], whos:['seven'], fears:['space','cost'],
       why:'1.5T 省稅就有歐系正 7 人座大空間＋滿配安全，三代出遊坐得比 5+2 更舒服。', watch:'車長近 4.76 米，老大樓或機械車位下訂前要實量。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
     { id:'tiguan', name:'VW Tiguan（大改款）', price:'139.8 萬起', rk:'💎 德國進口大改款', budgets:['b3'], whos:['family'], fears:['space','cost'],
       why:'德國進口紮實底盤高速超穩，1.5T 輕油電一樣享低稅金。', watch:'過保後歐系保養零件高於日系，建議帶家人試開低速感受。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
+    { id:'ux300h', name:'Lexus UX 300h', price:'149.9 / 171.9 萬', rk:'💎 最親民 Lexus 油電', budgets:['b3'], whos:['parents'], fears:['cost','honest'],
+      why:'Lexus 神級妥善率＋親民保養，車身靈巧超適合爸媽兩人代步。', watch:'後座腿部與後廂偏小，不適合常載滿 4 位大人出遊。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
+    { id:'crown', name:'Toyota Crown Crossover', price:'157 / 195 萬', rk:'👑 豐田旗艦跨界轎旅', budgets:['b3','b4'], whos:['family','parents'], fears:['space','honest'],
+      why:'軸距 2,850mm 後座寬裕、兼顧房車舒適與高視野，另有跑格 Crown Sport 可選。', watch:'2.5L 無新購 5 萬且年稅較高；車長近 4.98 米機械車位要先量。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
     { id:'nx200', name:'Lexus NX 200', price:'171 / 181 萬', rk:'🏆 11月豪華 No.1・NX 1,349 輛', budgets:['b3','b4'], whos:['parents','family'], fears:['cost','honest'],
-      why:'品牌面子、神級妥善率、原廠點心服務與二手殘值幾乎無敵。', watch:'2.0 NA 加速溫和，預算比日系頂規多 30–40 萬。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
+      why:'品牌面子、神級妥善率、原廠服務與二手殘值幾乎無敵。', watch:'2.0 NA 加速溫和，預算比日系頂規多 30–40 萬。', link:'../suv-compare/?tier=140-185', linkTxt:'看 140–185 萬完整比較 →' },
 
+    // Tier E (170-249)
+    { id:'bmw-x1', name:'BMW X1（sDrive18i / 20i）', price:'約 194–216 萬', rk:'🔥 雙 B 200 萬級必比款', budgets:['b4'], whos:['family','parents'], fears:['space','cost'],
+      why:'新世代放大尺碼後座超實用、雙 B 品牌光環強，1.5T 居然跟小車一樣低稅金。', watch:'過保後雙 B 保養零件高於日系；選配費用要先算進總預算。', link:'../suv-compare/?tier=170-249', linkTxt:'去 26 款比較頁 PK →' },
+    { id:'xc40', name:'Volvo XC40 B3 / EX40', price:'約 169–199 萬', rk:'💎 北歐安全坦克口碑', budgets:['b4','b3'], whos:['parents','family'], fears:['honest'],
+      why:'北歐坦克級安全口碑最打動父母、無毒座艙環保，年式轉換常有驚人優惠。', watch:'後座椅背略挺且空間偏緊湊；過保維修零件偏高。', link:'../suv-compare/?tier=170-249', linkTxt:'看 170–249 萬完整比較 →' },
     { id:'nx350h', name:'Lexus NX 350h', price:'約 199 萬起', rk:'🏆 11月豪華 No.1・NX 1,349 輛', budgets:['b4'], whos:['parents','family'], fears:['cost','honest','space'],
       why:'200 萬級最穩妥的豪華油電，靜謐動力、省油、後勤服務與殘值一次到位。', watch:'2.5L 無新購 5 萬減徵、年稅 22,410 元。', link:'../suv-compare/?tier=170-249', linkTxt:'看 170–249 萬完整比較 →' },
     { id:'santafe', name:'Hyundai Santa Fe 油電', price:'172.9–212.9 萬', rk:'💎 1.6T 省稅正七座旗艦', budgets:['b4'], whos:['seven'], fears:['space','cost'],
@@ -252,12 +315,15 @@
     { id:'modely', name:'Tesla Model Y', price:'約 190–249.9 萬', rk:'🚢 純電銷冠・年銷破 9,300 輛', budgets:['b4'], whos:['family'], fears:['cost','space'],
       why:'免換機油超低保養＋前後雙大行李廂，家裡能裝充電樁的首選。', watch:'交期看船班；全螢幕觸控無實體鍵，長輩需要適應期。', link:'../suv-compare/?tier=170-249', linkTxt:'看 170–249 萬完整比較 →' },
 
-    { id:'zinger', name:'中華 ZINGER 1.5T 8AT（5人/7人）', price:'72.9–92.5 萬', rk:'💎 1.5T 省稅・露營神車', budgets:['b5','b1','b2'], whos:['work','seven','family'], fears:['cost','trim','space','honest'],
-      why:'78.9 萬甜蜜點就有 Level 2＋6 氣囊＋後座空調＋全平躺車宿；7 人座純小客車還可拿滿 10 萬減徵！', watch:'5 人入門 72.9 萬沒有 ADAS 與側氣囊，載家人建議從 78.9 萬看起。', link:'../trim-ladder/?car=zinger', linkTxt:'滑看 ZINGER 加價階梯 →' },
+    // Commercial / Fleet / Special-purpose (B2B & Dual-use)
+    { id:'zinger', name:'中華 ZINGER 1.5T 8AT（5人/7人）', price:'72.9–92.5 萬', rk:'💎 1.5T 省稅・水電裝潢／露營神車', budgets:['b5','b1','b2'], whos:['work','seven','family'], fears:['cost','trim','space','honest'],
+      why:'78.9 萬甜蜜點就有 Level 2＋6 氣囊＋後座空調＋全平躺車宿；7 人座純小客車還可拿滿 10 萬減徵！', watch:'5 人入門 72.9 萬沒有 ADAS 與側氣囊，載家人建議從 78.9 萬看起。', link:'../commercial-fleet/', linkTxt:'進商用車與企業採購專區 →' },
     { id:'cossi', name:'中華 J SPACE Cossi（5人/8人）', price:'67.8–74.8 萬', rk:'🏆 11月總市場 No.6・J SPACE 1,032 輛', budgets:['b5'], whos:['work','seven','family'], fears:['cost','trim','space'],
-      why:'比純廂車多 3.5 萬就升級隔音、Push Start、15 吋鋁圈與舒適前座，平日賺錢假日帶全家露營。', watch:'後懸為葉片彈簧、過坑洞偏彈；車高 1,955mm 進地下室要先量。', link:'../trim-ladder/?car=cossi', linkTxt:'滑看 Cossi 加價階梯 →' },
-    { id:'delica', name:'中華 Delica 得利卡（貨床/8人廂）', price:'58.4–88.3 萬', rk:'💎 頭家耐操重載王', budgets:['b5'], whos:['work','seven'], fears:['trim','space'],
-      why:'貨床載重最高 1,190kg，66.3 萬自排＋雙氣囊是甜蜜點；另有 8 人廂車與冷凍尾門一站打造。', watch:'2.4L 僅適用汰舊換新 5 萬，不適用新購 5 萬減徵。', link:'../trim-ladder/?car=delica', linkTxt:'滑看 Delica 加價階梯 →' }
+      why:'比純廂車多 3.5 萬升級隔音、Push Start、15 吋鋁圈與舒適前座；8 人 Cossi 74.8 萬補齊 Level 2！', watch:'後懸為葉片彈簧、過坑洞偏彈；車高 1,955mm 進地下室要先量。', link:'../commercial-fleet/', linkTxt:'進商用車與企業採購專區 →' },
+    { id:'jspace-truck', name:'中華 J SPACE 貨車／冷凍底盤（8AT＋L2）', price:'51.7–60.8 萬（底盤自排 55.2 萬）', rk:'📦 菜市場／倉儲宅配／冷凍改裝主力', budgets:['b5'], whos:['work'], fears:['cost','trim','space'],
+      why:'58.7 萬甜蜜點就有 8AT 自排＋Level 2 國道跟車（一天跑 300 公里右腳可休息）；底盤車可直接客製冷凍冷藏箱或尾門。', watch:'最低價 51.7 萬手排沒列氣囊，司機安全建議至少選 53.2 萬起或直上 58.7 萬。', link:'../commercial-fleet/', linkTxt:'看冷凍底盤／企業採購攻略 →' },
+    { id:'delica', name:'中華 Delica 得利卡（木床／8人／福祉／冷凍）', price:'58.4–99.9 萬（福祉 88.1 萬）', rk:'🏗️ 工班重載／基金會福祉／幼童車王者', budgets:['b5'], whos:['work','seven'], fears:['trim','space','honest'],
+      why:'66.3 萬自排雙氣囊木床耐操好請司機；8 人 83.3 萬載完工班有 BSW 盲點；支援冷凍底盤、5 人福祉車與 19 人幼童車訂作。', watch:'2.4L 僅適用汰舊換新 5 萬，不適用新購 5 萬；特殊車型屬訂作需確認交期。', link:'../commercial-fleet/', linkTxt:'看福祉／工班／冷凍全攻略 →' }
   ];
 
   const ans = {};
@@ -286,12 +352,24 @@
       if (c.budgets.includes(ans.budget)) sc += 50;
       if (c.whos.includes(ans.who)) sc += 30;
       if (c.fears.includes(ans.fear)) sc += 15;
-      // Extra boost for work/seven exact match
-      if (ans.who === 'work' && c.budgets.includes('b5')) sc += 25;
+      if (ans.who === 'work' && c.budgets.includes('b5')) sc += 30;
       if (ans.who === 'seven' && c.whos.includes('seven')) sc += 20;
       return { car: c, sc };
     }).sort((a, b) => b.sc - a.sc);
-    return scored.slice(0, 3).map(x => x.car);
+    return scored.slice(0, 4).map(x => x.car);
+  }
+
+  function selectOption(idx) {
+    if (step >= 3) return;
+    const q = QUESTIONS[step];
+    const o = q.options[idx];
+    if (!o) return;
+    ans[q.key] = o.val;
+    ans[q.key + '_label'] = o.label;
+    track('pick_quiz_step', { step: step + 1, key: q.key, value: o.val });
+    step++;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function render() {
@@ -299,27 +377,24 @@
     if (step < 3) {
       const q = QUESTIONS[step];
       stage.innerHTML = `
-        <div class="stage">
+        <div class="stage quiz-shell">
           <span class="kicker">${q.kicker}</span>
           <h1 class="q-title">${q.title}</h1>
-          <p class="q-sub">${q.sub}</p>
+          <p class="q-sub">${q.sub}<span class="kbd-hint">（鍵盤可按 1–${q.options.length} 快速選）</span></p>
           <div class="opt-list">
-            ${q.options.map(o => `
-              <button type="button" class="opt-btn ${ans[q.key] === o.val ? 'picked' : ''}" data-val="${o.val}" data-label="${o.label}">
+            ${q.options.map((o, idx) => `
+              <button type="button" class="opt-btn ${ans[q.key] === o.val ? 'picked' : ''}" data-idx="${idx}">
                 <span class="opt-ico">${o.ico}</span>
                 <div><strong>${o.label}</strong><span>${o.desc}</span></div>
-                <span class="opt-arr">→</span>
+                <span class="opt-key">${idx + 1}</span>
               </button>
             `).join('')}
           </div>
         </div>`;
       stage.querySelectorAll('.opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          ans[q.key] = btn.dataset.val;
-          ans[q.key + '_label'] = btn.dataset.label;
           btn.classList.add('picked');
-          track('pick_quiz_step', { step: step + 1, key: q.key, value: btn.dataset.val });
-          setTimeout(() => { step++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 160);
+          setTimeout(() => selectOption(parseInt(btn.dataset.idx, 10)), 120);
         });
       });
       return;
@@ -335,22 +410,28 @@
       `・最常載：${ans.who_label}\n` +
       `・最在意：${ans.fear_label}\n` +
       `・系統篩出：${names}\n` +
-      `想請你用專業角度幫我判斷這幾台怎麼選、落地總價大概怎麼抓，謝謝！`;
+      `想請你幫我判斷這幾台怎麼選、落地總價或企業報價怎麼抓，謝謝！`;
 
     stage.innerHTML = `
       <div class="stage">
-        <span class="kicker">🎯 30 秒篩選結果・跨品牌實話版</span>
-        <h1 class="q-title">這 ${picks.length} 台最貼近你的需求</h1>
-        <div class="res-summary">
-          依你選的 <b>${ans.budget_label.split('｜')[0]}</b> × <b>${ans.who_label}</b> × <b>${ans.fear_label}</b> 篩出。網頁先幫你抓方向，實際落地價、保險與車色配額歡迎私訊聊聊！
+        <div class="quiz-shell">
+          <span class="kicker">🎯 30 秒篩選結果・已連動全站 26 款休旅＋商用車</span>
+          <h1 class="q-title">這 ${picks.length} 台最貼近你的需求</h1>
+          <div class="res-summary">
+            依你選的 <b>${ans.budget_label.split('｜')[0]}</b> × <b>${ans.who_label}</b> × <b>${ans.fear_label}</b> 篩出。桌機可用滑鼠拖曳、點左右鈕或按鍵盤 ← / → 切換。
+          </div>
         </div>
 
         <div class="deck-head">
-          <span>👆 左右滑看這 ${picks.length} 台（<b id="resIdx">1</b> / ${picks.length}）</span>
-          <div class="deck-dots">${picks.map((_, i) => `<span class="deck-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
+          <span>👆 滑動或點箭頭看這 ${picks.length} 台（<b id="resIdx">1</b> / ${picks.length}）</span>
+          <div class="deck-controls">
+            <button type="button" class="deck-nav-btn" id="deckPrev" aria-label="上一台">‹ 上一台</button>
+            <div class="deck-dots">${picks.map((_, i) => `<span class="deck-dot ${i === 0 ? 'on' : ''}" data-go="${i}"></span>`).join('')}</div>
+            <button type="button" class="deck-nav-btn" id="deckNext" aria-label="下一台">下一台 ›</button>
+          </div>
         </div>
 
-        <div class="res-deck" id="resDeck">
+        <div class="res-deck" id="resDeck" data-hscroll="1">
           ${picks.map((c, i) => `
             <article class="res-card ${i === 0 ? 'top' : ''}">
               <div class="rc-badges">
@@ -371,8 +452,9 @@
             💬 把這組結果帶去 LINE 聊聊（免費幫你算）
           </a>
           <div class="btn-row">
-            <a class="btn-sub" href="../suv-compare/">滑 20 款休旅比較</a>
-            <a class="btn-sub" href="../trim-ladder/">滑三菱加價階梯</a>
+            <a class="btn-sub" href="../suv-compare/">看 26 款話題休旅比較</a>
+            <a class="btn-sub" href="../commercial-fleet/">商用／冷凍／福祉車專區</a>
+            <a class="btn-sub" href="../trim-ladder/">看三菱加價階梯</a>
           </div>
           <button type="button" class="re-btn" id="restartBtn">↺ 換個條件再測一次</button>
         </div>
@@ -381,14 +463,23 @@
     const deck = document.getElementById('resDeck');
     const dots = stage.querySelectorAll('.deck-dot');
     const idxEl = document.getElementById('resIdx');
-    deck.addEventListener('scroll', () => {
+    function cardStep() {
+      const first = deck.querySelector('.res-card');
+      return first ? first.offsetWidth + 14 : 320;
+    }
+    function syncDots() {
       const cards = deck.querySelectorAll('.res-card');
       if (!cards.length) return;
-      const w = cards[0].offsetWidth + 12;
-      const cur = Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / w)));
+      const cur = Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / cardStep())));
       idxEl.textContent = String(cur + 1);
       dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-    }, { passive: true });
+    }
+    deck.addEventListener('scroll', syncDots, { passive: true });
+    document.getElementById('deckPrev').addEventListener('click', () => deck.scrollBy({ left: -cardStep(), behavior: 'smooth' }));
+    document.getElementById('deckNext').addEventListener('click', () => deck.scrollBy({ left: cardStep(), behavior: 'smooth' }));
+    dots.forEach(d => d.addEventListener('click', () => {
+      deck.scrollTo({ left: parseInt(d.dataset.go, 10) * cardStep(), behavior: 'smooth' });
+    }));
 
     document.getElementById('pickLineBtn').addEventListener('click', () => {
       track('pick_quiz_line', { top_car: picks[0].id, budget: ans.budget });
@@ -400,6 +491,23 @@
 
   backBtn.addEventListener('click', () => {
     if (step > 0) { step--; render(); }
+  });
+
+  // Global keyboard shortcuts for desktop UX: 1-5 select, Backspace back, ArrowLeft/Right scroll results
+  document.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (step < 3 && e.key >= '1' && e.key <= '5') {
+      selectOption(parseInt(e.key, 10) - 1);
+    } else if (e.key === 'Backspace' && step > 0) {
+      e.preventDefault();
+      step--;
+      render();
+    } else if (step === 3) {
+      const deck = document.getElementById('resDeck');
+      if (!deck) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); deck.scrollBy({ left: 320, behavior: 'smooth' }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); deck.scrollBy({ left: -320, behavior: 'smooth' }); }
+    }
   });
 
   render();

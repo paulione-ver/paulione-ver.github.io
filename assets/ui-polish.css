@@ -290,3 +290,17 @@ details.dd-freshness-bar.is-expired .dd-fr-recheck {
   .dd-fr-grid { grid-template-columns: 1fr; }
 }
 
+/* 11. 桌機滑鼠拖曳滑動與橫向選單友善體驗 */
+.dd-hscroll-ready {
+  cursor: grab;
+}
+.dd-hscroll-ready.dd-dragging {
+  cursor: grabbing !important;
+  user-select: none !important;
+  scroll-snap-type: none !important;
+}
+.dd-hscroll-ready.dd-dragging * {
+  user-select: none !important;
+}
+
+
