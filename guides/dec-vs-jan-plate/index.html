@@ -232,7 +232,7 @@
       border-radius: 20px; padding: 26px 24px; text-align: center;
     }
     .end-cta h3 { font-family: "Noto Serif TC", serif; font-size: 1.3rem; margin-bottom: 8px; }
-    .end-cta p { color: rgba(244,240,232,0.8); font-size: 0.9rem; margin-bottom: 16px; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .art-body .end-cta p, .end-cta p { color: rgba(244,240,232,0.86); font-size: 0.9rem; margin-bottom: 16px; max-width: 560px; margin-left: auto; margin-right: auto; }
     .end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .btn-ghost {
       display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px;
@@ -277,12 +277,23 @@
           <h1>12 月領牌還是 1 月領牌？2026 年底買車最該算清的 4 筆帳</h1>
           <p class="art-lead">每年一到 12 月，最常被問的就是：「現在買是不是虧一年車齡？」先講結論——<strong>沒有標準答案，完全看你打算開幾年、還有這台車 12 月多折多少。</strong></p>
 
-          <div class="art-freshness" id="ddFreshnessBar">
-            <div><b>最後更新日期</b>2026-12-25（常青篇每半年覆核・年底檔期每月更新）</div>
-            <div><b>資料來源</b>台灣監理所領牌稅費規定・中華三菱與各品牌年底專案實務</div>
-            <div><b>適用條件</b>適用台灣一般自用小客車／客貨車新車領牌（不含外匯或特殊專案車）</div>
-            <div><b>是否需要重新確認</b>稅制規則屬常青資訊；<a href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想確認目前看中車款的 12 月現車與領牌專案條件！" target="_blank" rel="noopener noreferrer" style="color:#06C755;font-weight:800;text-decoration:underline;">當月折讓與現車配額請 LINE 核對</a></div>
-          </div>
+          <details class="dd-freshness-bar" id="ddFreshnessBar" style="margin-top:10px;">
+            <summary class="dd-fr-summary">
+              <span class="dd-fr-left">
+                <span>📋 資料更新：2026-12-25</span>
+                <span class="dd-fr-status">✓ 常青篇已核對</span>
+              </span>
+              <span class="dd-fr-toggle">來源與適用條件</span>
+            </summary>
+            <div class="dd-fr-body">
+              <div class="dd-fr-grid">
+                <div class="dd-fr-item"><b>最後更新日期</b>2026-12-25（常青篇每半年覆核・年底檔期每月更新）</div>
+                <div class="dd-fr-item"><b>資料來源</b>台灣監理所領牌稅費規定・中華三菱與各品牌年底專案實務</div>
+                <div class="dd-fr-item"><b>適用條件</b>台灣一般自用小客車／客貨車新車領牌（不含外匯或特殊專案車）</div>
+                <div class="dd-fr-item dd-fr-recheck"><b>是否需要重新確認</b>稅制規則屬常青資訊；<a href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想確認目前看中車款的 12 月現車與領牌專案條件！" target="_blank" rel="noopener noreferrer">當月折讓與現車配額請 LINE 核對</a></div>
+              </div>
+            </div>
+          </details>
         </div>
       </header>
 

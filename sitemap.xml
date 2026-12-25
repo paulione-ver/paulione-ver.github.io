@@ -19,6 +19,18 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://dondoncars.com/guides/hidden-car-costs/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://dondoncars.com/how-big-car-do-you-need/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://dondoncars.com/pick/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>

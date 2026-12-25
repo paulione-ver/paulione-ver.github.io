@@ -824,22 +824,27 @@
         wrap.className = 'dd-freshness-wrap';
         wrap.setAttribute('aria-label', '資料可信度與更新聲明');
         wrap.innerHTML =
-          '<div class="dd-freshness-bar' + (expired ? ' is-expired' : '') + '" id="ddFreshnessBar">' +
-            '<div class="dd-fr-top">' +
-              '<span class="dd-fr-title">📋 資料可信度與更新制度</span>' +
-              '<span class="dd-fr-status">' + (expired ? '⚠ 已跨月・請重新確認最新條件' : '✓ 本月已人工核對（' + meta.expires + ' 前有效）') + '</span>' +
-            '</div>' +
-            '<div class="dd-fr-grid">' +
-              '<div class="dd-fr-item"><b>最後更新日期</b>' + meta.updated + '（' + meta.cycle + '）</div>' +
-              '<div class="dd-fr-item"><b>資料來源</b>' + meta.source + '</div>' +
-              '<div class="dd-fr-item"><b>適用條件</b>' + meta.condition + '</div>' +
-              '<div class="dd-fr-item dd-fr-recheck"><b>是否需要重新確認</b>' +
-                (expired
-                  ? '本頁專案可能已過期，請先 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我看到網站上的資料已跨月，想請你幫我確認最新月份的車價與領牌條件！" target="_blank" rel="noopener noreferrer">LINE 核對本月最新條件</a>。'
-                  : '牌價與規格已核對；實車現車配額與個人減徵資格可隨時 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我想核對本頁車款的最新領牌條件與貨物稅減徵資格！" target="_blank" rel="noopener noreferrer">LINE 確認</a>。') +
+          '<details class="dd-freshness-bar' + (expired ? ' is-expired' : '') + '" id="ddFreshnessBar"' + (expired ? ' open' : '') + '>' +
+            '<summary class="dd-fr-summary">' +
+              '<span class="dd-fr-left">' +
+                '<span>📋 資料更新：' + meta.updated + '</span>' +
+                '<span class="dd-fr-status">' + (expired ? '⚠ 已跨月・請重新確認' : '✓ 本月已核對') + '</span>' +
+              '</span>' +
+              '<span class="dd-fr-toggle">來源與適用條件</span>' +
+            '</summary>' +
+            '<div class="dd-fr-body">' +
+              '<div class="dd-fr-grid">' +
+                '<div class="dd-fr-item"><b>最後更新日期</b>' + meta.updated + '（' + meta.cycle + '）</div>' +
+                '<div class="dd-fr-item"><b>資料來源</b>' + meta.source + '</div>' +
+                '<div class="dd-fr-item"><b>適用條件</b>' + meta.condition + '</div>' +
+                '<div class="dd-fr-item dd-fr-recheck"><b>是否需要重新確認</b>' +
+                  (expired
+                    ? '本頁專案可能已過期，請先 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我看到網站上的資料已跨月，想請你幫我確認最新月份的車價與領牌條件！" target="_blank" rel="noopener noreferrer">LINE 核對本月最新條件</a>。'
+                    : '牌價與規格已核對；實車現車配額與個人減徵資格可隨時 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我想核對本頁車款的最新領牌條件與貨物稅減徵資格！" target="_blank" rel="noopener noreferrer">LINE 確認</a>。') +
+                '</div>' +
               '</div>' +
             '</div>' +
-          '</div>';
+          '</details>';
 
         const heroEl = document.querySelector('.hero, .cinema-hero, .sub-hero, .page-hero');
         if (heroEl && heroEl.parentNode) {
