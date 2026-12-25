@@ -21,7 +21,8 @@
 - 「中華 J SPACE 木床貨卡（載重 985kg / 8AT / 全速域 ACC / 唯一四驅 4WD）與公司行號車隊採購」
 - 「買新車順便處理中古車高價估價、透明分期貸款與乙／丙式車體險規劃」
 
-## 已上線互動選車與補助試算專頁（全站 9 頁）
+## 已上線互動選車與補助試算專頁（全站 10 頁）
+- [30 秒單手滑卡找車（短影音／Threads 專用無干擾入口頁）](https://dondoncars.com/pick/)：單手點完 3 個共鳴問題（預算帶、最常載誰、最怕踩什麼雷），跨品牌透明篩出最適合的 2–3 台車與真實缺點，並一鍵帶入 LINE 免費諮詢。
 - [中華三菱各車系「多幾萬差在哪」加價階梯實車圖解](https://dondoncars.com/trim-ladder/)：涵蓋 Outlander（116.9–138.9 萬）、XFORCE（79.9–84.2 萬）、ZINGER（72.9–92.5 萬）、J SPACE Cossi（64.3–74.8 萬）、J SPACE 廂車／貨車（51.7–69.3 萬）與 Delica 得利卡（58.4–99.9 萬），依店內車價牌照價格由低到高拆解每個價差的生活改變、主題配備清單、甜蜜點與誠實避坑，並以原廠實車照片互動標號指出新增配備位置。
 - [2026 休旅車五級距視覺比較（70–249 萬・18 款高 CP 值休旅）× 即時 2 台 PK 與跨品牌透明行情](https://dondoncars.com/suv-compare/)：依預算拆分為五段級距——70–90 萬（Yaris Cross / XFORCE / HR-V / Corolla Cross）、95–120 萬（CX-5 / CR-V / Outlander 雅緻）、120–140 萬（Outlander 臻選・極上 / CR-V e:HEV / RAV4 2.5 Hybrid）、140–185 萬（VW Tiguan / Lexus UX 300h / Škoda Kodiaq / Lexus NX 200）、170–249 萬（Volvo XC40 / Hyundai Santa Fe 油電 / Lexus NX 350h / Tesla Model Y），內建圖示色塊評分、即時 2 台並排 PK、5 張高清家庭群組圖卡下載，以及限鎖定 2 台之跨品牌透明轉介篩客器（北台灣優先、其他縣市亦盡力協助）。
 - [總展間首頁 × 30 秒六大情境配對](https://dondoncars.com/)：北台灣中華三菱六大主力車系導覽、30 秒情境配對器、雙北桃基竹賞車、中古車估價／貸款／車險與舊車拖吊代辦。

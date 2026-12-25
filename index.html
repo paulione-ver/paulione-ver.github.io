@@ -103,11 +103,11 @@
   <script src="./assets/promo-config.js"></script>
   <style>
     :root {
-      --bg-dark: #0b0d11; --bg-surface-dark: #13161e; --bg-card-dark: #171b24;
+      --bg-dark: #091326; --bg-surface-dark: #0f1e3a; --bg-card-dark: #171b24;
       --bg-stone: #f4f3ef; --bg-white: #ffffff;
       --ink-light: #f3f4f6; --ink-muted-dark: #949ba8;
       --ink-dark: #14161a; --ink-muted: #5f6572;
-      --accent: #b80016; --accent-hover: #960012;
+      --accent: #f97316; --accent-hover: #ea580c;
       --line-green: #06b34c; --line-green-hover: #05963f;
       --border-dark: rgba(255,255,255,0.11); --border-light: rgba(20,22,26,0.10);
       --radius-lg: 16px; --radius-md: 12px;
@@ -136,7 +136,7 @@
     .btn-outline:hover { border-color: var(--ink-dark); }
 
     /* NAVBAR */
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(11,13,17,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-dark); }
+    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(9,19,38,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-dark); }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
     .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
     .brand-logo { width: 30px; height: 30px; border-radius: 7px; background: #171b24; border: 1px solid var(--border-dark); display: grid; place-items: center; }
@@ -331,6 +331,7 @@
         <a class="nav-link current" href="./">總展間</a>
         <a class="nav-link" href="./suv-compare/">休旅分級比較</a>
         <a class="nav-link" href="./trim-ladder/">加價階梯</a>
+        <a class="nav-link" href="./pick/">30 秒找車</a>
         <a class="nav-link" href="./xforce/">XFORCE</a>
         <a class="nav-link" href="./outlander/">Outlander</a>
         <a class="nav-link" href="./zinger/">ZINGER 1.5T</a>
@@ -351,7 +352,7 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">NORTHERN TAIWAN SHOWROOM · FORTUNE MOTORS XINZHUANG</span>
-          <h1>數字講清楚，缺點也先說。<br />北台灣中華三菱透明選車指南。</h1>
+          <h1>數字講清楚，<em>缺點也先說。</em><br />北台灣透明選車 × 中華三菱雲端展間</h1>
           <p class="hero-lead">
             匯豐汽車新莊營業所 <strong>董宸翔（DonDon 選車顧問）</strong>。集結 <strong>XFORCE、Outlander 第 4 代、ZINGER 1.5T、Delica 得利卡、J SPACE Cossi 與商用全車系</strong>的官方高清棚拍、公開價位、2026 補助試算與真實避坑，並整合<strong>中古車估價、銷售、貸款與車體險</strong>一站服務。
           </p>
@@ -361,9 +362,9 @@
             <span>透明貸款・車體險・商用打造統籌</span>
           </div>
           <div class="hero-actions">
-            <a href="#lineup" class="btn btn-primary">瀏覽六大車系專頁</a>
-            <a href="#matcher" class="btn btn-ghost">30 秒車型配對</a>
-            <a href="tel:0983014626" class="btn btn-ghost">0983-014-626</a>
+            <a href="./suv-compare/" class="btn btn-primary" data-track-cta="hero_go_compare">🔥 還在挑品牌？滑 20 款休旅比較 →</a>
+            <a href="./trim-ladder/" class="btn" style="background:#1d4ed8;color:#fff;" data-track-cta="hero_go_ladder">📊 看三菱卡等級？多幾萬差在哪</a>
+            <a href="./pick/" class="btn btn-ghost" data-track-cta="hero_go_pick">⚡ 30 秒單手滑卡找車</a>
           </div>
         </div>
 
