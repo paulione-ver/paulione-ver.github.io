@@ -437,6 +437,53 @@
     .need-reset.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
     .need-extra { font-size: 0.82rem; font-weight: 800; color: #8c6d2c; text-decoration: underline; text-underline-offset: 3px; }
     .veh-card.hidden-by-need { display: none !important; }
+
+    /* ===== THE DELIVERY ISSUE: REAL MAGAZINE COVER GALLERY ===== */
+    .delivery-wrap { margin-top: 38px; padding-top: 32px; border-top: 1px solid var(--border-light); }
+    .delivery-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 18px; }
+    .delivery-head h3 { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.5vw, 1.65rem); font-weight: 900; color: var(--navy); line-height: 1.25; }
+    .delivery-head span { font-size: 0.78rem; color: var(--ink-muted); }
+    .deliv-bar { display: none; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 0.78rem; font-weight: 700; color: #64748b; }
+    .deliv-dots { display: flex; gap: 5px; }
+    .deliv-dot { width: 7px; height: 7px; border-radius: 99px; background: #cbd5e1; transition: .2s; }
+    .deliv-dot.on { width: 18px; background: var(--navy); }
+    .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .issue-card {
+      background: #fff; border-radius: 14px; overflow: hidden; cursor: pointer;
+      border: 1px solid var(--border-light); box-shadow: 0 8px 22px rgba(8,20,38,0.07);
+      transition: transform .25s ease, box-shadow .25s ease;
+      display: flex; flex-direction: column; text-align: left;
+    }
+    .issue-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(8,20,38,0.14); }
+    .issue-cover { aspect-ratio: 4 / 5; overflow: hidden; background: #0f172a; }
+    .issue-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .issue-card:hover .issue-cover img { transform: scale(1.03); }
+    .issue-cap { padding: 12px 14px 14px; }
+    .issue-cap small { display: block; font-family: var(--font-num); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #8c6d2c; margin-bottom: 2px; }
+    .issue-cap strong { display: block; font-size: 0.92rem; color: var(--navy); line-height: 1.3; }
+    .issue-cap span { display: block; font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
+    @media (max-width: 860px) { .delivery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) {
+      .deliv-bar { display: flex; }
+      .delivery-grid {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 12px; margin: 0 -18px; padding: 2px 28px 12px 18px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .delivery-grid::-webkit-scrollbar { display: none; }
+      .issue-card { flex: 0 0 74vw; max-width: 300px; scroll-snap-align: center; }
+    }
+
+    /* LIGHTBOX */
+    .deliv-lightbox {
+      position: fixed; inset: 0; z-index: 300; background: rgba(8, 20, 38, 0.90);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+      padding: 18px; flex-direction: column; gap: 12px;
+    }
+    .deliv-lightbox.open { display: flex; }
+    .deliv-lightbox img { max-width: min(480px, 92vw); max-height: 78vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .deliv-lb-cap { color: #f4f3ef; font-size: 0.86rem; text-align: center; max-width: 480px; }
+    .deliv-lb-close { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 7px 18px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -711,6 +758,55 @@
             </div>
           </div>
         </div>
+
+        <div class="delivery-wrap" id="deliveries">
+          <div class="delivery-head">
+            <div>
+              <span class="sec-num" style="margin-bottom:4px;">THE DELIVERY ISSUE · 2026</span>
+              <h3>真實交車實錄｜每一台車，都有一個生活故事</h3>
+            </div>
+            <span>非官方個人交車紀錄・已保護車主隱私與車牌・點擊封面可放大</span>
+          </div>
+
+          <div class="deliv-bar">
+            <span>👆 單手左右滑看交車特輯（<b id="delivIdx">1</b> / 6）</span>
+            <div class="deliv-dots" id="delivDots">
+              <span class="deliv-dot on"></span><span class="deliv-dot"></span><span class="deliv-dot"></span><span class="deliv-dot"></span><span class="deliv-dot"></span><span class="deliv-dot"></span>
+            </div>
+          </div>
+
+          <div class="delivery-grid" id="deliveryGrid">
+            <button type="button" class="issue-card" data-issue="ISSUE 01" data-img="./assets/deliveries/delivery-01.jpg" data-cap="ISSUE 01｜下工冒雨，也要今晚牽車 — Delica → 二手 ZINGER，順序排對比一步到位更重要。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-01.jpg" alt="ISSUE 01 下工冒雨也要今晚牽車 ZINGER 交車封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 01 · THE DELIVERY</small><strong>下工冒雨，也要今晚牽車</strong><span>Delica → 二手 ZINGER・缺點先說</span></div>
+            </button>
+
+            <button type="button" class="issue-card" data-issue="ISSUE 02" data-img="./assets/deliveries/delivery-02.jpg" data-cap="ISSUE 02｜白色，是新的開始 — 陽光正好的交車日，兩個人一起來牽車。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-02.jpg" alt="ISSUE 02 白色是新的開始 ZINGER 交車封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 02 · THE BRIGHT ISSUE</small><strong>白色，是新的開始</strong><span>陽光正好的交車日・感謝信任</span></div>
+            </button>
+
+            <button type="button" class="issue-card" data-issue="ISSUE 03" data-img="./assets/deliveries/delivery-03.jpg" data-cap="ISSUE 03｜燈還亮著，車就交到你手上 — 下班後的保養廠夜間交車，每個細節一樣做到位。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-03.jpg" alt="ISSUE 03 夜間交車特輯封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 03 · AFTER HOURS</small><strong>燈還亮著，車就交到你手上</strong><span>夜間交車特輯・細節做到位</span></div>
+            </button>
+
+            <button type="button" class="issue-card" data-issue="ISSUE 04" data-img="./assets/deliveries/delivery-04.jpg" data-cap="ISSUE 04｜黑色，是一種態度 — 方正大空間廂型繫上紅彩球，正式出發。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-04.jpg" alt="ISSUE 04 黑色是一種態度 J SPACE 交車封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 04 · MILESTONE</small><strong>黑色，是一種態度</strong><span>大空間廂型的新主人・兩個讚</span></div>
+            </button>
+
+            <button type="button" class="issue-card" data-issue="ISSUE 05" data-img="./assets/deliveries/delivery-05.jpg" data-cap="ISSUE 05｜下一段路，換新車陪 — 銀色休旅實地交車，鑰匙、文件、一瓶水，就這麼踏實。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-05.jpg" alt="ISSUE 05 下一段路換新車陪 銀色休旅交車封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 05 · JOURNEY</small><strong>下一段路，換新車陪</strong><span>銀色休旅實地交車・踏實交託</span></div>
+            </button>
+
+            <button type="button" class="issue-card" data-issue="ISSUE 06" data-img="./assets/deliveries/delivery-06.jpg" data-cap="ISSUE 06｜四張笑臉，一台新車 — 雙色方正廂型配上大紅彩球，今天的主角是它。">
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-06.jpg" alt="ISSUE 06 四張笑臉一台新車 J SPACE 交車封面" loading="lazy" /></div>
+              <div class="issue-cap"><small>ISSUE 06 · DRIVE</small><strong>四張笑臉，一台新車</strong><span>交車日合照特輯・感謝信任</span></div>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -778,6 +874,13 @@
       </div>
     </section>
   </main>
+
+  <!-- DELIVERY ISSUE LIGHTBOX -->
+  <div class="deliv-lightbox" id="delivLightbox" role="dialog" aria-modal="true" aria-label="交車封面放大檢視">
+    <img id="delivLbImg" src="" alt="" />
+    <div class="deliv-lb-cap" id="delivLbCap"></div>
+    <button type="button" class="deliv-lb-close" id="delivLbClose">關閉預覽</button>
+  </div>
 
   <!-- 24H BOOKING MODAL -->
   <div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
@@ -938,6 +1041,38 @@
           applyNeed(isAlreadyActive ? 'all' : target);
         });
       });
+
+
+      // 交車實錄滑卡圓點與放大檢視
+      const delivGrid = document.getElementById('deliveryGrid');
+      const delivDots = document.querySelectorAll('#delivDots .deliv-dot');
+      const delivIdx = document.getElementById('delivIdx');
+      if (delivGrid) {
+        delivGrid.addEventListener('scroll', () => {
+          const cards = delivGrid.querySelectorAll('.issue-card');
+          if (!cards.length) return;
+          const stepW = cards[0].offsetWidth + 12;
+          const cur = Math.max(0, Math.min(cards.length - 1, Math.round(delivGrid.scrollLeft / stepW)));
+          if (delivIdx) delivIdx.textContent = String(cur + 1);
+          delivDots.forEach((d, i) => d.classList.toggle('on', i === cur));
+        }, { passive: true });
+      }
+      const dLb = document.getElementById('delivLightbox');
+      const dLbImg = document.getElementById('delivLbImg');
+      const dLbCap = document.getElementById('delivLbCap');
+      document.querySelectorAll('.issue-card').forEach(card => {
+        card.addEventListener('click', () => {
+          dLbImg.src = card.dataset.img;
+          dLbImg.alt = card.dataset.issue;
+          dLbCap.textContent = card.dataset.cap;
+          dLb.classList.add('open');
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'delivery_issue_view', { issue_id: card.dataset.issue });
+          }
+        });
+      });
+      document.getElementById('delivLbClose').addEventListener('click', () => dLb.classList.remove('open'));
+      dLb.addEventListener('click', (e) => { if (e.target === dLb) dLb.classList.remove('open'); });
 
       syncBookingLink();
     })();
