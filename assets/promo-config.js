@@ -435,13 +435,16 @@
     bar.id = 'promoDynamicBar';
     bar.setAttribute('role', 'status');
     bar.style.cssText = [
-      'background:' + (PROMO.isExpired ? '#1f1618' : '#14171f'),
-      'color:#d1d5db',
-      'border-bottom:1px solid rgba(255,255,255,0.09)',
-      'font-size:0.76rem',
-      'line-height:1.5',
-      'padding:7px 16px',
-      'text-align:center'
+      'background:' + (PROMO.isExpired ? '#1f1618' : '#081426'),
+      'color:#cbd5e1',
+      'border-bottom:1px solid rgba(216,189,120,0.22)',
+      'font-size:0.74rem',
+      'line-height:1.4',
+      'padding:6px 14px',
+      'text-align:center',
+      'white-space:nowrap',
+      'overflow:hidden',
+      'text-overflow:ellipsis'
     ].join(';');
 
     const lineMsg =
@@ -449,13 +452,17 @@
       PROMO.effectiveMonthLabel +
       '）最新原廠購車優惠、配件金方案與可交車色配額，謝謝！';
 
+    const compactText = PROMO.isExpired
+      ? '新月份專案更新中・依原廠公告為準'
+      : PROMO.campaignMonthLabel + '年底加碼期・條件依領牌當月核定';
+
     bar.innerHTML =
       '<span>' +
-      (PROMO.isExpired ? PROMO.expiredNotice : PROMO.activeNotice) +
+      compactText +
       '</span> ' +
       '<a href="' +
       window.LINE_OFFICIAL_URL +
-      '" target="_blank" rel="noopener noreferrer" style="color:#ffffff; text-decoration:underline; text-underline-offset:3px; font-weight:700; margin-left:6px; white-space:nowrap;">LINE 核對本月最新條件 →</a>';
+      '" target="_blank" rel="noopener noreferrer" style="color:#d8bd78; text-decoration:underline; text-underline-offset:3px; font-weight:700; margin-left:6px; white-space:nowrap;">LINE 核對條件 →</a>';
 
     const barLink = bar.querySelector('a');
     if (barLink) barLink.dataset.lineMsg = lineMsg;

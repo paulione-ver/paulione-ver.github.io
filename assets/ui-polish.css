@@ -45,16 +45,16 @@
   100% { transform: translate3d(-1%, 2.5%, 0) scale(1.01); }
 }
 
-/* 3. 主標重點字質感流光（React Bits Shiny Text） */
+/* 3. 主標重點字香檳金質感流光（React Bits Shiny Text） */
 .hero h1 em,
 .cinema-hero h1 em {
-  background: linear-gradient(110deg, #fde047 10%, #fb923c 38%, #fef08a 52%, #fde047 82%);
+  background: linear-gradient(110deg, #d8bd78 10%, #f5e6b8 42%, #e6c982 58%, #d8bd78 88%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent;
-  animation: ddShimmer 5.5s linear infinite;
+  animation: ddShimmer 6.5s linear infinite;
 }
 @keyframes ddShimmer {
   0%   { background-position: 200% center; }
