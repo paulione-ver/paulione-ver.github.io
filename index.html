@@ -393,6 +393,50 @@
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     @media (max-width: 760px) { .mobile-dock { display: flex; } }
+
+    /* ===== 02 / FOUR BUYING SCENARIO CARDS (PROBLEM-FIRST ENTRY) ===== */
+    .need-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    @media (max-width: 960px) { .need-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .need-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    .need-card {
+      position: relative; border-radius: 16px; overflow: hidden; text-align: left;
+      aspect-ratio: 4 / 3; background: var(--navy); cursor: pointer;
+      border: 2px solid transparent; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .need-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .need-card:hover img { transform: scale(1.05); }
+    .need-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,20,38,0.10) 0%, rgba(8,20,38,0.52) 52%, rgba(8,20,38,0.92) 100%);
+    }
+    .need-card.active { border-color: var(--gold); box-shadow: 0 12px 28px rgba(8,20,38,0.22); transform: translateY(-2px); }
+    .need-card .nc-txt { position: absolute; left: 14px; right: 14px; bottom: 13px; z-index: 2; color: #fff; }
+    .need-card .nc-txt strong { display: block; font-size: 0.98rem; font-weight: 900; line-height: 1.25; margin-bottom: 3px; }
+    .need-card .nc-txt span { display: block; font-size: 0.74rem; color: rgba(244,243,239,0.84); line-height: 1.35; }
+    .need-card.active .nc-txt strong { color: var(--gold); }
+    @media (max-width: 560px) {
+      .need-card { aspect-ratio: 1 / 1; }
+      .need-card .nc-txt { left: 10px; right: 10px; bottom: 10px; }
+      .need-card .nc-txt strong { font-size: 0.88rem; }
+      .need-card .nc-txt span { font-size: 0.68rem; }
+    }
+    .need-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px; padding: 12px 16px; border-radius: 13px;
+      background: #fff; border: 1px solid var(--border-light); font-size: 0.84rem; color: var(--ink-dark);
+    }
+    .need-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .need-bar strong { color: var(--navy); }
+    .need-reset {
+      font-size: 0.76rem; font-weight: 800; color: var(--ink-muted);
+      background: var(--ivory); border: 1px solid var(--border-light);
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .need-reset.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .need-extra { font-size: 0.82rem; font-weight: 800; color: #8c6d2c; text-decoration: underline; text-underline-offset: 3px; }
+    .veh-card.hidden-by-need { display: none !important; }
   </style>
 </head>
 <body>
@@ -473,13 +517,52 @@
     <!-- 02 / VEHICLE COLLECTION (PHOTO-LED, ONE-HAND SWIPE ON MOBILE) -->
     <section class="sec sec-ivory" id="collection">
       <div class="container">
-        <span class="sec-num">02 / VEHICLE COLLECTION</span>
-        <h2 class="sec-title">找到適合你生活的車</h2>
-        <p class="sec-desc">每一台車都有它最適合的日常。用照片直接感受車格，點進去再看完整價位與補助試算。</p>
+        <span class="sec-num">02 / START BY YOUR NEED</span>
+        <h2 class="sec-title">你現在想解決哪一種購車需求？</h2>
+        <p class="sec-desc">先從你的日常情境點進去，不用自己研究產品目錄——下方會立刻篩出最適合的車款與跨品牌入口。</p>
 
-        <div class="deck-hint">👆 單手往左滑看全車系（6 款）</div>
-        <div class="car-collection">
-          <a class="veh-card" href="./xforce/" data-track-cta="col_xforce">
+        <div class="need-grid" id="needGrid">
+          <button type="button" class="need-card" data-need="family">
+            <img src="./assets/outlander/outlander-hero.jpg" alt="家庭與日常用車" loading="lazy" />
+            <div class="nc-txt">
+              <strong>家庭與日常用車</strong>
+              <span>空間、安全、油耗、舒適</span>
+            </div>
+          </button>
+          <button type="button" class="need-card" data-need="urban">
+            <img src="./assets/xforce/xforce-hero.jpg" alt="個人與都會用車" loading="lazy" />
+            <div class="nc-txt">
+              <strong>個人與都會用車</strong>
+              <span>預算、配備、停車、操控</span>
+            </div>
+          </button>
+          <button type="button" class="need-card" data-need="business">
+            <img src="./assets/delica/delica-truck-blue.jpg" alt="商家與企業用車" loading="lazy" />
+            <div class="nc-txt">
+              <strong>商家與企業用車</strong>
+              <span>載貨、營運成本、車隊需求</span>
+            </div>
+          </button>
+          <button type="button" class="need-card" data-need="special">
+            <img src="./assets/jspace/cossi-front.jpg" alt="特殊載運與生活需求" loading="lazy" />
+            <div class="nc-txt">
+              <strong>特殊載運與生活需求</strong>
+              <span>單車、輪椅、露營、特殊空間</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="need-bar" id="needBar">
+          <div class="need-bar-left">
+            <button type="button" class="need-reset active" data-need="all">全部 6 款</button>
+            <span id="needStatus">目前顯示：<strong>全車系 6 款</strong>（點上方 4 種情境可即時篩選）</span>
+          </div>
+          <a class="need-extra" id="needExtraLink" href="./suv-compare/">跨品牌看 20 款休旅比較 →</a>
+        </div>
+
+        <div class="deck-hint" id="deckHint">👆 單手往左滑看車款</div>
+        <div class="car-collection" id="carCollection">
+          <a class="veh-card" href="./xforce/" data-track-cta="col_xforce" data-needs="urban family">
             <div class="veh-photo">
               <img src="./assets/xforce/xforce-hero.jpg" alt="Mitsubishi XFORCE 都會跨界休旅" loading="lazy" />
               <span class="veh-tag">都會跨界・5.2m 好停</span>
@@ -491,7 +574,7 @@
             </div>
           </a>
 
-          <a class="veh-card" href="./outlander/" data-track-cta="col_outlander">
+          <a class="veh-card" href="./outlander/" data-track-cta="col_outlander" data-needs="family urban">
             <div class="veh-photo">
               <img src="./assets/outlander/outlander-hero.jpg" alt="Mitsubishi Outlander 日本原裝進口休旅" loading="lazy" />
               <span class="veh-tag">日本原裝・1.5T 輕油電</span>
@@ -503,7 +586,7 @@
             </div>
           </a>
 
-          <a class="veh-card" href="./zinger/" data-track-cta="col_zinger">
+          <a class="veh-card" href="./zinger/" data-track-cta="col_zinger" data-needs="family business special">
             <div class="veh-photo">
               <img src="./assets/zinger/zinger-camping.jpg" alt="中華 ZINGER 1.5T 露營多功能車" loading="lazy" />
               <span class="veh-tag">露營車宿・5人/7人</span>
@@ -515,7 +598,7 @@
             </div>
           </a>
 
-          <a class="veh-card" href="./jspace-cossi/" data-track-cta="col_cossi">
+          <a class="veh-card" href="./jspace-cossi/" data-track-cta="col_cossi" data-needs="special family business">
             <div class="veh-photo">
               <img src="./assets/jspace/cossi-front.jpg" alt="中華 J SPACE COSSI 斜槓露營廂車" loading="lazy" />
               <span class="veh-tag">斜槓生活・5人/8人</span>
@@ -527,7 +610,7 @@
             </div>
           </a>
 
-          <a class="veh-card" href="./delica/" data-track-cta="col_delica">
+          <a class="veh-card" href="./delica/" data-track-cta="col_delica" data-needs="business special">
             <div class="veh-photo">
               <img src="./assets/delica/delica-truck-blue.jpg" alt="中華 Delica 得利卡商用重載" loading="lazy" />
               <span class="veh-tag">頭家重載・1,190kg</span>
@@ -539,7 +622,7 @@
             </div>
           </a>
 
-          <a class="veh-card" href="./jspace-pro/" data-track-cta="col_pro">
+          <a class="veh-card" href="./jspace-pro/" data-track-cta="col_pro" data-needs="business">
             <div class="veh-photo">
               <img src="./assets/jspace/pro-hero.jpg" alt="中華 J SPACE 貨卡商用車" loading="lazy" />
               <span class="veh-tag">生財夥伴・8AT / 4WD</span>
@@ -816,6 +899,46 @@
           window.gtag('event', 'test_drive_booking_line', { car_series: bkCar, time_slot: bkTime });
         }
       });
+
+      // 02 / 四大購車情境篩選（共用車款資料）
+      const needMeta = {
+        all: { label: '全車系 6 款', extraTxt: '跨品牌看 20 款休旅比較 →', extraHref: './suv-compare/' },
+        family: { label: '家庭與日常用車（空間・安全・舒適）', extraTxt: '順便看 20 款家庭休旅跨牌比較 →', extraHref: './suv-compare/' },
+        urban: { label: '個人與都會用車（預算・停車・配備）', extraTxt: '順便看 70–90 萬都會休旅比較 →', extraHref: './suv-compare/?tier=70-90' },
+        business: { label: '商家與企業用車（載貨・營運・車隊）', extraTxt: '看 Delica／J SPACE 商用加價階梯 →', extraHref: './trim-ladder/?car=delica' },
+        special: { label: '特殊載運與生活需求（露營・單車・輪椅空間）', extraTxt: '看 Cossi／ZINGER 空間加價階梯 →', extraHref: './trim-ladder/?car=cossi' }
+      };
+      const needStatus = document.getElementById('needStatus');
+      const needExtraLink = document.getElementById('needExtraLink');
+      const carCollection = document.getElementById('carCollection');
+      function applyNeed(need) {
+        const m = needMeta[need] || needMeta.all;
+        document.querySelectorAll('[data-need]').forEach(el => {
+          el.classList.toggle('active', el.dataset.need === need);
+        });
+        let visibleCount = 0;
+        carCollection.querySelectorAll('.veh-card').forEach(card => {
+          const tags = (card.dataset.needs || '').split(' ');
+          const show = need === 'all' || tags.includes(need);
+          card.classList.toggle('hidden-by-need', !show);
+          if (show) visibleCount++;
+        });
+        needStatus.innerHTML = `目前篩選：<strong>${m.label}</strong>（共 ${visibleCount} 款）`;
+        needExtraLink.textContent = m.extraTxt;
+        needExtraLink.href = m.extraHref;
+        carCollection.scrollTo({ left: 0, behavior: 'smooth' });
+        if (typeof window.gtag === 'function' && need !== 'all') {
+          window.gtag('event', 'home_need_select', { need_id: need, visible_cars: visibleCount });
+        }
+      }
+      document.querySelectorAll('[data-need]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.need;
+          const isAlreadyActive = btn.classList.contains('active') && target !== 'all';
+          applyNeed(isAlreadyActive ? 'all' : target);
+        });
+      });
+
       syncBookingLink();
     })();
   </script>
