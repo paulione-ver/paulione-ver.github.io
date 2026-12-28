@@ -153,7 +153,7 @@ header.navbar {
   justify-content: center;
 }
 .dd-santa-host > img {
-  border-radius: 8px;
+  border-radius: inherit;
 }
 .dd-santa-hat {
   position: absolute;

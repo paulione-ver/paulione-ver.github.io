@@ -129,9 +129,10 @@
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 58px; }
     .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-    .brand-logo { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; display: block; box-shadow: 0 2px 8px rgba(41, 45, 42, 0.14); }
-    .brand-title { font-weight: 900; font-size: 0.9rem; letter-spacing: 0.02em; color: var(--charcoal); display: block; line-height: 1.15; }
-    .brand-sub { font-size: 0.63rem; color: #7d6342; letter-spacing: 0.05em; display: block; font-weight: 700; margin-top: 1px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; display: block; border: 1.5px solid var(--sand); background: var(--ivory-soft); box-shadow: 0 3px 10px rgba(41, 45, 42, 0.13); flex-shrink: 0; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 55%; border-radius: 50%; display: block; }
+    .brand-title { font-weight: 900; font-size: 0.92rem; letter-spacing: 0.02em; color: var(--charcoal); display: block; line-height: 1.15; }
+    .brand-sub { font-size: 0.64rem; color: #846134; letter-spacing: 0.04em; display: block; font-weight: 700; margin-top: 1px; }
 
     .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-link { font-size: 0.84rem; font-weight: 700; color: rgba(41,45,42,0.82); padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: .18s; }
@@ -141,7 +142,7 @@
     .elder-toggle[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
     .nav-line-btn { padding: 6px 13px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: var(--line-green); color: #fff; white-space: nowrap; }
     .nav-line-btn:hover { background: var(--line-green-hover); }
-    .menu-btn { display: none; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(41,45,42,0.20); font-size: 0.75rem; font-weight: 700; color: var(--charcoal); background: rgba(255,255,255,0.62); }
+    .menu-btn { display: none; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(41,45,42,0.18); font-size: 0.78rem; font-weight: 800; color: var(--charcoal); background: rgba(255,255,255,0.65); }
 
     .mobile-drawer {
       display: none; background: var(--ivory-soft);
@@ -154,11 +155,11 @@
 
     @media (max-width: 860px) {
       .nav-links, .elder-toggle { display: none; }
-      .menu-btn { display: inline-flex; align-items: center; gap: 4px; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
     }
     @media (max-width: 480px) {
-      .brand-title { font-size: 0.86rem; }
-      .brand-sub { font-size: 0.60rem; letter-spacing: 0.03em; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-sub { font-size: 0.62rem; }
     }
 
     /* ===== BUTTONS ===== */
@@ -794,10 +795,10 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="./" class="brand">
-        <span class="brand-logo"><img src="./assets/brand/logo-mark.svg" alt="DonDon" style="width:100%;height:100%;display:block;" /></span>
+        <span class="brand-logo"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶" /></span>
         <span>
           <span class="brand-title">DonDon 董宸翔</span>
-          <span class="brand-sub">NORTHERN TAIWAN · 選車顧問</span>
+          <span class="brand-sub">× 耶耶陪你選車</span>
         </span>
       </a>
 
@@ -811,8 +812,8 @@
 
       <div class="nav-tools">
         <button class="elder-toggle" id="elderModeToggle" type="button" aria-pressed="false">Aa <span id="elderToggleText">大字</span></button>
-        <a class="nav-line-btn" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想諮詢選車與 2026 補助試算！" target="_blank" rel="noopener noreferrer" data-track-cta="hub_nav_line">LINE 諮詢</a>
-        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false">選單 ☰</button>
+        <a class="nav-line-btn" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想諮詢選車與 2026 補助試算！" target="_blank" rel="noopener noreferrer" data-track-cta="hub_nav_line">LINE 聊聊</a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-label="開啟主選單">☰</button>
       </div>
     </div>
 

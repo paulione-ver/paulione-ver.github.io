@@ -56,8 +56,8 @@
     .top-bar { position: sticky; top: 0; z-index: 60; background: rgba(244, 240, 232, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
     .top-in { width: min(1040px, 100% - 28px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 11px 0; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-    .brand-logo { width: 32px; height: 32px; border-radius: 8px; display: block; }
-    .brand-logo img { width: 100%; height: 100%; border-radius: 8px; display: block; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; display: block; border: 1.5px solid var(--sand); background: var(--bg2); }
+    .brand-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 78% 55%; display: block; }
     .brand b { display: block; font-size: 0.92rem; font-weight: 900; line-height: 1.15; color: var(--charcoal); }
     .brand span { display: block; font-size: 0.68rem; color: var(--sand-dark); font-weight: 700; }
     .top-nav { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -185,7 +185,7 @@
   <header class="top-bar">
     <div class="top-in">
       <a href="../" class="brand">
-        <span class="brand-logo"><img src="../assets/brand/logo-mark.svg" alt="DonDon" /></span>
+        <span class="brand-logo"><img src="../assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶" /></span>
         <span><b>DonDon 選車顧問</b><span>30 秒找車・連動 26 款休旅＋商用車</span></span>
       </a>
       <div class="top-nav">
