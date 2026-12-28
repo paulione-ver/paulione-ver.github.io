@@ -157,15 +157,15 @@ header.navbar {
 }
 .dd-santa-hat {
   position: absolute;
-  top: -12px;
-  right: -9px;
-  width: 26px;
-  height: 22px;
+  top: -8px;
+  right: -6px;
+  width: 19px;
+  height: 16px;
   pointer-events: none;
   z-index: 6;
-  transform: rotate(14deg);
+  transform: rotate(12deg);
   transform-origin: 40% 80%;
-  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28));
+  filter: drop-shadow(0 1px 2px rgba(41, 45, 42, 0.24));
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .brand:hover .dd-santa-hat,
@@ -304,3 +304,304 @@ details.dd-freshness-bar.is-expired .dd-fr-recheck {
 }
 
 
+
+/* 12. DonDon 展間傳送門（迷你地圖）＋ 做功課進度 Toast ＋ 耶耶小彩蛋 */
+.dd-portal-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(41, 45, 42, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #F4F0E8;
+  border: 1.5px solid rgba(198, 155, 105, 0.48);
+  box-shadow: 0 10px 28px rgba(41, 45, 42, 0.24);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background 0.18s ease;
+}
+.dd-portal-fab:hover {
+  background: #1E2220;
+  transform: translateY(-2px);
+}
+.dd-portal-fab.is-hidden-top {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+}
+.dd-portal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(198, 155, 105, 0.24);
+  color: #E8C794;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .dd-portal-fab {
+    right: 14px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    padding: 8px 13px;
+    font-size: 0.76rem;
+  }
+}
+
+.dd-portal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: rgba(30, 34, 32, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dd-portal-backdrop.open {
+  display: flex;
+}
+.dd-portal-sheet {
+  width: min(640px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #FAF8F3;
+  color: #292D2A;
+  border: 1px solid rgba(198, 155, 105, 0.45);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(30, 34, 32, 0.32);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.dd-portal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.dd-portal-head h3 {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #292D2A;
+  margin-bottom: 3px;
+}
+.dd-portal-head p {
+  font-size: 0.78rem;
+  color: #5C625E;
+}
+.dd-portal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(41, 45, 42, 0.08);
+  color: #292D2A;
+  font-size: 0.95rem;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.dd-portal-close:hover {
+  background: #292D2A;
+  color: #F4F0E8;
+}
+.dd-portal-prog {
+  background: #F4F0E8;
+  border: 1px solid rgba(41, 45, 42, 0.09);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+}
+.dd-portal-prog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #7D5B2E;
+  margin-bottom: 6px;
+}
+.dd-portal-prog-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(41, 45, 42, 0.12);
+  overflow: hidden;
+}
+.dd-portal-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C69B69, #292D2A);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.dd-portal-sec-title {
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #846134;
+  margin: 12px 0 8px;
+}
+.dd-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .dd-portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dd-portal-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1px solid rgba(41, 45, 42, 0.11);
+  color: #292D2A;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+.dd-portal-tile:hover {
+  border-color: #C69B69;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(41, 45, 42, 0.08);
+}
+.dd-portal-tile strong {
+  font-size: 0.82rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.dd-portal-tile span {
+  font-size: 0.7rem;
+  color: #5C625E;
+}
+.dd-portal-tile.is-done {
+  border-color: rgba(6, 199, 85, 0.45);
+  background: #F4FBF6;
+}
+.dd-portal-tile.is-done::after {
+  content: '✓';
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #06A848;
+}
+.dd-portal-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(41, 45, 42, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dd-portal-yeye-btn {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #F4F0E8;
+  border: 1px solid rgba(198, 155, 105, 0.5);
+  color: #7D5B2E;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dd-portal-yeye-btn:hover { background: #EFE6D6; }
+.dd-portal-line {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #06C755;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+.dd-portal-line:hover { background: #05B14B; }
+
+/* 輕量做功課／耶耶防雷小提醒 Toast */
+.dd-toast {
+  position: fixed;
+  left: 18px;
+  bottom: 22px;
+  z-index: 340;
+  max-width: min(360px, calc(100vw - 36px));
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(41, 45, 42, 0.95);
+  backdrop-filter: blur(12px);
+  color: #F4F0E8;
+  border: 1px solid rgba(198, 155, 105, 0.5);
+  box-shadow: 0 14px 36px rgba(30, 34, 32, 0.28);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dd-toast.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.dd-toast img {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid #C69B69;
+}
+.dd-toast-txt b {
+  display: block;
+  font-size: 0.74rem;
+  color: #E8C794;
+  margin-bottom: 2px;
+}
+.dd-toast-txt span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #FAF8F3;
+}
+@media (max-width: 760px) {
+  .dd-toast {
+    left: 14px;
+    right: 14px;
+    bottom: calc(118px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+
+/* 可點擊互動的 DonDon × 耶耶表情卡 */
+.ip-mini,
+.ip-badge {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.ip-mini:hover,
+.ip-badge:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 22px rgba(41, 45, 42, 0.14);
+}

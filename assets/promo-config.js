@@ -619,8 +619,8 @@
   (function initUiPolish() {
     const selfScript = document.querySelector('script[src*="promo-config.js"]');
     const cssHref = selfScript
-      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css')
-      : '/assets/ui-polish.css';
+      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css?v=20261228v3')
+      : '/assets/ui-polish.css?v=20261228v3';
     if (!document.getElementById('ddUiPolishCss')) {
       const link = document.createElement('link');
       link.id = 'ddUiPolishCss';
@@ -946,6 +946,205 @@
           const hmo = new MutationObserver(function () { bindHScroll(document); });
           hmo.observe(document.body, { childList: true, subtree: true });
         }
+      })();
+
+      // 5. DonDon 展間傳送門（迷你地圖）＋ 做功課進度 ＋ 耶耶防雷小彩蛋
+      (function () {
+        if (document.getElementById('ddPortalFab')) return;
+
+        // 偵測相對根目錄路徑，讓各深度子頁都能正確連回
+        let siteRoot = './';
+        const scripts = document.querySelectorAll('script[src*="promo-config.js"]');
+        if (scripts.length) {
+          const rawSrc = scripts[scripts.length - 1].getAttribute('src') || '';
+          const idx = rawSrc.indexOf('assets/promo-config.js');
+          if (idx >= 0) siteRoot = rawSrc.slice(0, idx) || './';
+        }
+
+        const STORAGE_KEY = 'dd_explored_v1';
+        const MILESTONES = [
+          { id: 'pick', match: '/pick/', label: '30 秒找車測驗' },
+          { id: 'suv', match: '/suv-compare/', label: '26 款休旅比較' },
+          { id: 'ladder', match: '/trim-ladder/', label: '加價階梯圖解' },
+          { id: 'costs', match: '/guides/hidden-car-costs/', label: '落地總價速算' },
+          { id: 'honest_lamp', match: null, label: '開燈看實話' }
+        ];
+        const YEYE_TIPS = [
+          '談貸款時別只看月付金，記得順口問「總費用年百分率」與開辦費！',
+          '住社區大樓或老舊機械車位，試乘前先把車寬跟限高記在手機裡最保險。',
+          '乙式、丙式保險內容差很多，保單自己看過明細、不用怕問清楚。',
+          '舊車換新除了貨物稅減徵，舊車本身的殘值也能一起比過再決定怎麼處理。',
+          '試乘時如果平常會裝汽座或載貨，直接把需求告訴顧問最準！',
+          '買車不用硬上頂規，把加價階梯攤開看，確認多花的錢買到的是不是你天天用到的配備。'
+        ];
+
+        function loadExplored() {
+          try {
+            const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        function saveExplored(arr) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+        }
+
+        let toastTimer = null;
+        function showYeyeToast(title, text) {
+          let toast = document.getElementById('ddYeyeToast');
+          if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'ddYeyeToast';
+            toast.className = 'dd-toast';
+            toast.setAttribute('role', 'status');
+            toast.innerHTML =
+              '<img src="' + siteRoot + 'assets/ip/dondon-yeye-hi.webp" alt="耶耶" />' +
+              '<div class="dd-toast-txt"><b></b><span></span></div>';
+            document.body.appendChild(toast);
+          }
+          toast.querySelector('b').textContent = title;
+          toast.querySelector('span').textContent = text;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+          }, 3800);
+        }
+
+        function updatePortalProgressUI() {
+          const done = loadExplored();
+          const count = MILESTONES.filter(function (m) { return done.indexOf(m.id) >= 0; }).length;
+          const total = MILESTONES.length;
+          const badge = document.getElementById('ddPortalBadge');
+          if (badge) badge.textContent = count + '/' + total;
+          const txt = document.getElementById('ddPortalProgTxt');
+          if (txt) txt.textContent = '已探索 ' + count + ' / ' + total + ' 個功課工具';
+          const fill = document.getElementById('ddPortalProgFill');
+          if (fill) fill.style.width = Math.round((count / total) * 100) + '%';
+          document.querySelectorAll('.dd-portal-tile[data-ms]').forEach(function (tile) {
+            tile.classList.toggle('is-done', done.indexOf(tile.dataset.ms) >= 0);
+          });
+        }
+
+        window.ddUnlockMilestone = function (id, customMsg) {
+          const done = loadExplored();
+          if (done.indexOf(id) < 0) {
+            done.push(id);
+            saveExplored(done);
+            updatePortalProgressUI();
+            const count = MILESTONES.filter(function (m) { return done.indexOf(m.id) >= 0; }).length;
+            showYeyeToast('🐾 功課進度 ' + count + '/' + MILESTONES.length, customMsg || '又多逛完一個選車工具，買車更不怕踩雷！');
+          }
+        };
+
+        // 依目前網址自動紀錄已探索工具頁
+        const curPath = (window.location.pathname || '').toLowerCase();
+        MILESTONES.forEach(function (m) {
+          if (m.match && curPath.indexOf(m.match) >= 0) {
+            const done = loadExplored();
+            if (done.indexOf(m.id) < 0) {
+              done.push(m.id);
+              saveExplored(done);
+              setTimeout(function () {
+                const count = MILESTONES.filter(function (x) { return done.indexOf(x.id) >= 0; }).length;
+                showYeyeToast('🐾 功課進度 ' + count + '/' + MILESTONES.length, '已解鎖「' + m.label + '」，越懂越不怕被話術！');
+              }, 900);
+            }
+          }
+        });
+
+        // 建立浮動「展間地圖」按鈕
+        const fab = document.createElement('button');
+        fab.id = 'ddPortalFab';
+        fab.type = 'button';
+        fab.className = 'dd-portal-fab';
+        fab.setAttribute('aria-label', '開啟 DonDon 展間傳送門地圖');
+        fab.innerHTML = '<span>🧭 展間地圖</span><span class="dd-portal-badge" id="ddPortalBadge">0/5</span>';
+        document.body.appendChild(fab);
+
+        // 在全屏首頁頂部先隱藏浮動鈕，滑動後平滑出現，不干擾全屏主視覺
+        const hasFullHero = !!document.querySelector('section.editorial-hero');
+        function syncFabVisibility() {
+          if (!hasFullHero) return;
+          const hide = (window.scrollY || 0) < Math.min(260, window.innerHeight * 0.35);
+          fab.classList.toggle('is-hidden-top', hide);
+        }
+        if (hasFullHero) {
+          window.addEventListener('scroll', syncFabVisibility, { passive: true });
+          syncFabVisibility();
+        }
+
+        // 建立傳送門彈窗
+        const backdrop = document.createElement('div');
+        backdrop.id = 'ddPortalBackdrop';
+        backdrop.className = 'dd-portal-backdrop';
+        backdrop.innerHTML =
+          '<div class="dd-portal-sheet" role="dialog" aria-modal="true" aria-label="DonDon 展間傳送門">' +
+            '<div class="dd-portal-head">' +
+              '<div><h3>🧭 DonDon 雲端展間傳送門</h3><p>不用慢慢找，一鍵直達各選車工具與中華三菱全車系</p></div>' +
+              '<button type="button" class="dd-portal-close" id="ddPortalClose" aria-label="關閉">✕</button>' +
+            '</div>' +
+            '<div class="dd-portal-prog">' +
+              '<div class="dd-portal-prog-row"><span>買車功課探索進度</span><span id="ddPortalProgTxt">已探索 0 / 5 個功課工具</span></div>' +
+              '<div class="dd-portal-prog-track"><div class="dd-portal-prog-fill" id="ddPortalProgFill"></div></div>' +
+            '</div>' +
+            '<div class="dd-portal-sec-title">選車工具與攻略</div>' +
+            '<div class="dd-portal-grid">' +
+              '<a class="dd-portal-tile" data-ms="pick" href="' + siteRoot + 'pick/"><strong>⚡ 30 秒找車</strong><span>3 題篩出候選車</span></a>' +
+              '<a class="dd-portal-tile" data-ms="suv" href="' + siteRoot + 'suv-compare/"><strong>🏆 26 款休旅比較</strong><span>5 級距＋即時 PK</span></a>' +
+              '<a class="dd-portal-tile" data-ms="ladder" href="' + siteRoot + 'trim-ladder/"><strong>📊 加價階梯</strong><span>實車配備圖解</span></a>' +
+              '<a class="dd-portal-tile" data-ms="costs" href="' + siteRoot + 'guides/hidden-car-costs/"><strong>🧮 落地總價速算</strong><span>買車額外費用一次算</span></a>' +
+              '<a class="dd-portal-tile" data-ms="honest_lamp" href="' + siteRoot + '#honest"><strong>💡 開燈看實話</strong><span>6 車系缺點先說</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'commercial-fleet/"><strong>🚚 商用／企業採購</strong><span>冷凍・福祉・車隊</span></a>' +
+            '</div>' +
+            '<div class="dd-portal-sec-title">中華三菱 6 大主力車系</div>' +
+            '<div class="dd-portal-grid">' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'outlander/"><strong>Outlander</strong><span>日本原裝進口休旅</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'xforce/"><strong>XFORCE</strong><span>都會跨界休旅</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'zinger/"><strong>ZINGER 1.5T</strong><span>商旅大空間 8AT</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'jspace-cossi/"><strong>J SPACE Cossi</strong><span>露營・生活魔術箱</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'delica/"><strong>Delica 得利卡</strong><span>耐操生財經典</span></a>' +
+              '<a class="dd-portal-tile" href="' + siteRoot + 'jspace-pro/"><strong>J SPACE 商用</strong><span>8AT / 4WD 貨卡</span></a>' +
+            '</div>' +
+            '<div class="dd-portal-foot">' +
+              '<button type="button" class="dd-portal-yeye-btn" id="ddYeyeTipBtn">🐾 聽耶耶講一句買車防雷</button>' +
+              '<a class="dd-portal-line" href="' + window.LINE_OFFICIAL_URL + '" target="_blank" rel="noopener noreferrer" data-line-msg="宸翔您好！剛從官網展間地圖逛過來，想請您幫忙一起選車！">加 LINE 問 DonDon →</a>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(backdrop);
+
+        function openPortal() {
+          updatePortalProgressUI();
+          backdrop.classList.add('open');
+        }
+        function closePortal() {
+          backdrop.classList.remove('open');
+        }
+        fab.addEventListener('click', openPortal);
+        backdrop.querySelector('#ddPortalClose').addEventListener('click', closePortal);
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closePortal(); });
+        backdrop.querySelectorAll('a[href*="#honest"]').forEach(function (a) {
+          a.addEventListener('click', closePortal);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && backdrop.classList.contains('open')) closePortal();
+        });
+
+        // 耶耶防雷小彩蛋（傳送門按鈕＋首頁 6 格 IP 表情點擊）
+        let tipIdx = Math.floor(Math.random() * YEYE_TIPS.length);
+        function triggerYeyeTip() {
+          const msg = YEYE_TIPS[tipIdx % YEYE_TIPS.length];
+          tipIdx += 1;
+          showYeyeToast('🐾 耶耶買車防雷小實話', msg);
+        }
+        backdrop.querySelector('#ddYeyeTipBtn').addEventListener('click', triggerYeyeTip);
+        document.querySelectorAll('.ip-mini, .ip-badge').forEach(function (el) {
+          el.setAttribute('title', '點一下聽耶耶講買車防雷小實話 🐾');
+          el.addEventListener('click', triggerYeyeTip);
+        });
+
+        updatePortalProgressUI();
       })();
     });
   })();
