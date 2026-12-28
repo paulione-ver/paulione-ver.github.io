@@ -355,42 +355,235 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-bg img, .hero-scroll-cue, .hero-sunbeam, .hero-motes span, .hero-copy > * { animation: none !important; }
+      .hero-bg img, .hero-scroll-cue, .hero-sunbeam, .hero-motes span, .hero-copy > *, .hero-slide-layer, .hero-thumb-prog { animation: none !important; transition: none !important; }
     }
 
-    /* Mobile Full-Screen V2.1: Clean Top Safe-Zone Copy -> Unobstructed DonDon × Yeye -> Bottom One-Hand CTAs */
+    /* ===== CAROL-INSPIRED 4-SCENE FULL-SCREEN HERO DECK ===== */
+    .hero-slide-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.045);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .hero-slide-layer.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hero-slide-layer picture,
+    .hero-slide-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 20%;
+      display: block;
+    }
+    .hero-slide-layer.is-car img {
+      object-position: 70% 54%;
+    }
+    .editorial-hero[data-scene="1"] .hero-sunbeam {
+      background:
+        radial-gradient(48% 52% at 24% 18%, rgba(235, 228, 212, 0.45), transparent 72%),
+        radial-gradient(38% 44% at 78% 18%, rgba(198, 155, 105, 0.24), transparent 70%);
+    }
+    .editorial-hero[data-scene="2"] .hero-sunbeam {
+      background:
+        radial-gradient(48% 52% at 22% 16%, rgba(214, 224, 206, 0.42), transparent 72%),
+        radial-gradient(38% 44% at 78% 16%, rgba(166, 170, 145, 0.28), transparent 70%);
+    }
+    .editorial-hero[data-scene="3"] .hero-sunbeam {
+      background:
+        radial-gradient(48% 52% at 24% 16%, rgba(255, 232, 184, 0.46), transparent 72%),
+        radial-gradient(38% 44% at 80% 16%, rgba(232, 192, 108, 0.28), transparent 70%);
+    }
+
+    .hero-copy.is-switching > * {
+      animation: heroTextRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Desktop Bottom-Right CAROL Deck Controls + Vinyl-Sleeve Lift Thumbnails */
+    .hero-deck-bar {
+      position: absolute;
+      right: max(20px, calc((100% - 1160px) / 2));
+      bottom: 22px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .hero-deck-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(250, 248, 243, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(41, 45, 42, 0.14);
+      box-shadow: 0 8px 24px rgba(41, 45, 42, 0.10);
+    }
+    .hero-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(41, 45, 42, 0.08);
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .hero-step-btn:hover { background: var(--charcoal); color: var(--ivory); }
+    .hero-step-btn:active { transform: scale(0.92); }
+    .hero-deck-idx {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      min-width: 44px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .hero-thumbs {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      perspective: 700px;
+    }
+    .hero-thumb {
+      position: relative;
+      width: 92px;
+      height: 58px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(41, 45, 42, 0.18);
+      background: #292D2A;
+      box-shadow: 0 8px 20px rgba(41, 45, 42, 0.14);
+      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(0.95) rotateY(-6deg);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, border-color 0.24s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+    .hero-thumb:hover {
+      opacity: 0.96;
+      transform: translate3d(0, -4px, 0) scale(1.01) rotateY(0deg);
+    }
+    .hero-thumb.is-active {
+      opacity: 1;
+      border-color: var(--sand);
+      transform: translate3d(0, -8px, 0) scale(1.06) rotateY(0deg);
+      box-shadow: 0 14px 28px rgba(41, 45, 42, 0.24);
+    }
+    .hero-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-thumb-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 12px 6px 4px;
+      background: linear-gradient(180deg, transparent 0%, rgba(28, 32, 29, 0.86) 100%);
+      color: #FAF8F3;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-align: left;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-thumb-prog {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 100%;
+      background: var(--sand);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .hero-thumb.is-active .hero-thumb-prog {
+      transform: scaleX(1);
+      transition: transform 0.35s ease;
+    }
+    .hero-scroll-cue {
+      left: max(20px, calc((100% - 1160px) / 2));
+      transform: none;
+      animation: none;
+    }
+    .hero-scroll-cue:hover { transform: translateY(2px); }
+
+    /* Mobile Compact CAROL Tick Switcher */
+    .hero-mob-switcher { display: none; }
+
+    /* Mobile Full-Screen V2.2: Clean Top Safe-Zone Copy -> Unobstructed Center Visual -> Compact Switcher + CTAs */
     .hero-mobile-actions { display: none; }
     @media (max-width: 820px) {
       .editorial-hero {
         min-height: 600px;
         max-height: none;
       }
-      .hero-bg img {
+      .hero-slide-layer img {
         object-position: center bottom;
       }
+      .hero-slide-layer.is-car img {
+        object-position: center 56%;
+      }
+      .hero-deck-bar { display: none; }
       .hero-scrim {
         background:
           linear-gradient(180deg,
             rgba(244, 240, 232, 0.84) 0%,
             rgba(244, 240, 232, 0.56) 22%,
             rgba(244, 240, 232, 0) 38%,
-            rgba(244, 240, 232, 0) 74%,
-            rgba(244, 240, 232, 0.82) 91%,
+            rgba(244, 240, 232, 0) 70%,
+            rgba(244, 240, 232, 0.84) 88%,
             rgba(244, 240, 232, 0.96) 100%);
       }
       .hero-overlay {
         justify-content: space-between;
         padding-top: calc(74px + env(safe-area-inset-top));
-        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
       }
       .hero-copy {
         max-width: 100%;
         text-align: left;
       }
       .hero-eyebrow { margin-bottom: 6px; font-size: 0.72rem; }
-      .editorial-hero h1 { font-size: clamp(2.15rem, 9.2vw, 2.75rem); margin-bottom: 5px; }
-      .hero-sub { font-size: 0.96rem; margin-bottom: 0; }
+      .editorial-hero h1 { font-size: clamp(2.05rem, 8.8vw, 2.65rem); margin-bottom: 5px; }
+      .hero-sub { font-size: 0.94rem; margin-bottom: 0; }
       .hero-desc, .hero-actions, .hero-foot, .hero-scroll-cue { display: none; }
+      .hero-mob-switcher {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-bottom: 2px;
+      }
+      .hero-mob-tick {
+        padding: 6px 4px;
+        border-radius: 999px;
+        background: rgba(250, 248, 243, 0.82);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(41, 45, 42, 0.14);
+        color: #5C625E;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-align: center;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+      .hero-mob-tick.is-active {
+        background: var(--charcoal);
+        color: var(--ivory);
+        border-color: var(--charcoal);
+        box-shadow: 0 4px 12px rgba(41, 45, 42, 0.18);
+      }
       .hero-mobile-actions {
         display: flex;
         flex-direction: column;
@@ -856,39 +1049,92 @@
   </header>
 
   <main>
-    <!-- 01 / HERO: V2.1 FULL-SCREEN EDITORIAL ILLUSTRATION (DON-DON × YEYE × OUTLANDER) -->
-    <section class="editorial-hero" id="hero">
+    <!-- 01 / HERO: V2.2 CAROL-INSPIRED 4-SCENE FULL-SCREEN INTERACTIVE HERO -->
+    <section class="editorial-hero" id="hero" data-scene="0" aria-label="DonDon 雲端展間主視覺">
       <div class="hero-bg" id="heroBg">
-        <picture>
-          <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.webp?v=20261228v3" type="image/webp" />
-          <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.jpg?v=20261228v3" type="image/jpeg" />
-          <source srcset="./assets/hero/hero-desktop.webp?v=20261228v3" type="image/webp" />
-          <img src="./assets/hero/hero-desktop.jpg?v=20261228v3" alt="DonDon 董宸翔與白色薩摩耶耶耶在陽光灑落的溫馨車庫展間裡，站在 Mitsubishi 休旅車旁微笑迎接訪客" fetchpriority="high" decoding="sync" />
-        </picture>
+        <!-- Scene 01 (LCP eager): DonDon × Yeye -->
+        <div class="hero-slide-layer is-active" data-slide-layer="0">
+          <picture>
+            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.webp?v=20261228v3" type="image/webp" />
+            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.jpg?v=20261228v3" type="image/jpeg" />
+            <source srcset="./assets/hero/hero-desktop.webp?v=20261228v3" type="image/webp" />
+            <img src="./assets/hero/hero-desktop.jpg?v=20261228v3" alt="DonDon 董宸翔與白色薩摩耶耶耶在陽光灑落的溫馨車庫展間裡，站在 Mitsubishi 休旅車旁微笑迎接訪客" fetchpriority="high" decoding="sync" />
+          </picture>
+        </div>
+        <!-- Scene 02 (Lazy): 26 SUV Compare -->
+        <div class="hero-slide-layer is-car" data-slide-layer="1">
+          <img data-src="./assets/outlander/outlander-hero.jpg" alt="26 款跨品牌休旅五級距比較" decoding="async" />
+        </div>
+        <!-- Scene 03 (Lazy): Commercial Fleet -->
+        <div class="hero-slide-layer is-car" data-slide-layer="2">
+          <img data-src="./assets/jspace/pro-hero.jpg" alt="中華商用車與企業車隊採購專區" decoding="async" />
+        </div>
+        <!-- Scene 04 (Lazy): Interactive Game -->
+        <div class="hero-slide-layer is-car" data-slide-layer="3">
+          <img data-src="./assets/xforce/xforce-hero.jpg" alt="DonDon 開車挑戰小遊戲" decoding="async" />
+        </div>
       </div>
+
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-sunbeam" aria-hidden="true"></div>
       <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
       <div class="container hero-overlay">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">匯豐汽車 新莊營業所 · 中華三菱選車顧問</div>
-          <h1>買車，不必猜。</h1>
-          <div class="hero-sub">數字講清楚，缺點也先說。</div>
-          <p class="hero-desc">從預算、空間到真實缺點，陪你把選車想清楚——中華三菱全車系 × 跨品牌 26 款休旅透明比較。</p>
+        <div class="hero-copy" id="heroCopy">
+          <div class="hero-eyebrow" id="heroEyebrow">01 / 匯豐汽車 新莊營業所 · 中華三菱選車顧問</div>
+          <h1 id="heroTitle">買車，不必猜。</h1>
+          <div class="hero-sub" id="heroSub">數字講清楚，缺點也先說。</div>
+          <p class="hero-desc" id="heroDesc">從預算、空間到真實缺點，陪你把選車想清楚——中華三菱全車系 × 跨品牌 26 款休旅透明比較。</p>
           <div class="hero-actions">
-            <a class="btn btn-charcoal" href="./pick/" data-track-cta="hero_pick_cta">30 秒找適合我的車 →</a>
+            <a class="btn btn-charcoal" id="heroPrimaryCta" href="./pick/" data-track-cta="hero_pick_cta">30 秒找適合我的車 →</a>
             <a class="btn btn-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！剛逛了官網，想請您幫忙一起選車！" target="_blank" rel="noopener noreferrer" data-track-cta="hero_line_cta">加 LINE 聊聊</a>
           </div>
-          <div class="hero-foot">北台灣親辦服務 · 中華三菱全車系 · 跨品牌中立比較</div>
+          <div class="hero-foot" id="heroFoot">北台灣親辦服務 · 中華三菱全車系 · 跨品牌中立比較</div>
         </div>
 
         <div class="hero-mobile-actions">
+          <div class="hero-mob-switcher" id="heroMobSwitcher" role="tablist" aria-label="切換首屏主題">
+            <button type="button" class="hero-mob-tick is-active" data-hero-go="0" role="tab" aria-selected="true">01 歡迎</button>
+            <button type="button" class="hero-mob-tick" data-hero-go="1" role="tab" aria-selected="false">02 休旅</button>
+            <button type="button" class="hero-mob-tick" data-hero-go="2" role="tab" aria-selected="false">03 商用</button>
+            <button type="button" class="hero-mob-tick" data-hero-go="3" role="tab" aria-selected="false">04 遊戲</button>
+          </div>
           <div class="hero-mobile-row">
-            <a class="btn btn-charcoal" href="./pick/" data-track-cta="hero_mob_pick">30 秒找車 →</a>
+            <a class="btn btn-charcoal" id="heroMobPrimaryCta" href="./pick/" data-track-cta="hero_mob_pick">30 秒找車 →</a>
             <a class="btn btn-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！剛逛了官網，想請您幫忙一起選車！" target="_blank" rel="noopener noreferrer" data-track-cta="hero_mob_line">LINE 聊聊</a>
           </div>
-          <a class="hero-mobile-foot" href="#collection">往下滑，逛展間 ↓</a>
+          <a class="hero-mobile-foot" href="#collection">左右滑切換主題 · 往下滑逛展間 ↓</a>
+        </div>
+      </div>
+
+      <!-- Desktop Bottom-Right CAROL Deck Bar -->
+      <div class="hero-deck-bar" aria-label="首屏場景切換">
+        <div class="hero-deck-nav">
+          <button type="button" class="hero-step-btn" id="heroPrevBtn" aria-label="上一幕">‹</button>
+          <span class="hero-deck-idx" id="heroDeckIdx">01 / 04</span>
+          <button type="button" class="hero-step-btn" id="heroNextBtn" aria-label="下一幕">›</button>
+        </div>
+        <div class="hero-thumbs" role="tablist" aria-label="快速切換 4 大主題">
+          <button type="button" class="hero-thumb is-active" data-hero-go="0" role="tab" aria-selected="true">
+            <img src="./assets/hero/hero-desktop.webp?v=20261228v3" alt="01 歡迎進展間" loading="lazy" />
+            <span class="hero-thumb-cap">01 歡迎進展間</span>
+            <span class="hero-thumb-prog"></span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-go="1" role="tab" aria-selected="false">
+            <img src="./assets/outlander/outlander-hero.jpg" alt="02 26 款休旅 PK" loading="lazy" />
+            <span class="hero-thumb-cap">02 休旅比較</span>
+            <span class="hero-thumb-prog"></span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-go="2" role="tab" aria-selected="false">
+            <img src="./assets/jspace/pro-hero.jpg" alt="03 頭家商用車隊" loading="lazy" />
+            <span class="hero-thumb-cap">03 頭家商用</span>
+            <span class="hero-thumb-prog"></span>
+          </button>
+          <button type="button" class="hero-thumb" data-hero-go="3" role="tab" aria-selected="false">
+            <img src="./assets/xforce/xforce-hero.jpg" alt="04 開車小遊戲" loading="lazy" />
+            <span class="hero-thumb-cap">04 開車遊戲</span>
+            <span class="hero-thumb-prog"></span>
+          </button>
         </div>
       </div>
 
@@ -1610,6 +1856,175 @@
         });
         if (honestLampBtn) honestLampBtn.addEventListener('click', () => setHonestLit(!isHonestLit));
         if (honestLampBtn2) honestLampBtn2.addEventListener('click', () => setHonestLit(true));
+      }
+
+      // 01 / CAROL 風格 4 幕全屏互動首頁控制器（點擊・鍵盤左右鍵・手機滑動・延遲預載）
+      const HERO_SCENES = [
+        {
+          id: 'welcome',
+          eyebrow: '01 / 匯豐汽車 新莊營業所 · 中華三菱選車顧問',
+          title: '買車，不必猜。',
+          sub: '數字講清楚，缺點也先說。',
+          desc: '從預算、空間到真實缺點，陪你把選車想清楚——中華三菱全車系 × 跨品牌 26 款休旅透明比較。',
+          ctaLabel: '30 秒找適合我的車 →',
+          mobCtaLabel: '30 秒找車 →',
+          ctaHref: './pick/',
+          external: false,
+          foot: '北台灣親辦服務 · 中華三菱全車系 · 跨品牌中立比較'
+        },
+        {
+          id: 'suv_compare',
+          eyebrow: '02 / 跨品牌中立比較 · 70–249 萬',
+          title: '26 款休旅，擺在一起看。',
+          sub: '不只講三菱，競品優缺點一次比。',
+          desc: '把 Corolla Cross、RAV4、CR-V、CX-5、Outlander 與 XFORCE 擺在同一個畫面，支援 2 台即時 PK 與家庭群組圖卡下載。',
+          ctaLabel: '看 26 款休旅 PK →',
+          mobCtaLabel: '26 款休旅 PK →',
+          ctaHref: './suv-compare/',
+          external: false,
+          foot: '含 11 月監理站掛牌排行 · 5 級距對照 · 可存圖丟家庭群'
+        },
+        {
+          id: 'commercial',
+          eyebrow: '03 / 頭家商用・冷凍底盤・企業車隊',
+          title: '做生意挑車，算的是回本。',
+          sub: '8AT、4WD、冷凍車與福祉車一次規劃。',
+          desc: '涵蓋水電裝潢、市場冷凍、物流車隊與長照福祉車，連公司汰舊 5 萬補助、打造工期與商用車險一次講白。',
+          ctaLabel: '商用／企業採購專區 →',
+          mobCtaLabel: '商用車採購 →',
+          ctaHref: './commercial-fleet/',
+          external: false,
+          foot: 'Delica 得利卡 · J SPACE 貨卡／廂車 · 6 大行業互動選型'
+        },
+        {
+          id: 'game',
+          eyebrow: '04 / INTERACTIVE CHALLENGE · 互動展間',
+          title: '看規格前，先玩一把。',
+          sub: '開車闖關，解鎖 XFORCE 與 Outlander 隱藏資訊。',
+          desc: '不用一進來就看冷冰冰的型錄——先開上路挑戰關卡，破關後可直接帶著成績來 LINE 找 DonDon 聊車。',
+          ctaLabel: '🎮 立即開玩挑戰 →',
+          mobCtaLabel: '🎮 開玩挑戰 →',
+          ctaHref: 'https://game.dondoncars.com/?from=hero_slide4',
+          external: true,
+          foot: '手機電腦都能玩 · 破關可帶成績一鍵問車'
+        }
+      ];
+
+      const heroEl = document.getElementById('hero');
+      const heroCopyEl = document.getElementById('heroCopy');
+      const heroEyebrowEl = document.getElementById('heroEyebrow');
+      const heroTitleEl = document.getElementById('heroTitle');
+      const heroSubEl = document.getElementById('heroSub');
+      const heroDescEl = document.getElementById('heroDesc');
+      const heroFootEl = document.getElementById('heroFoot');
+      const heroPrimaryCta = document.getElementById('heroPrimaryCta');
+      const heroMobPrimaryCta = document.getElementById('heroMobPrimaryCta');
+      const heroDeckIdx = document.getElementById('heroDeckIdx');
+      const slideLayers = document.querySelectorAll('.hero-slide-layer');
+      let heroIdx = 0;
+
+      function hydrateSlideLayer(idx) {
+        const layer = document.querySelector(`.hero-slide-layer[data-slide-layer="${idx}"]`);
+        if (!layer) return;
+        const img = layer.querySelector('img[data-src]');
+        if (img) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      }
+
+      function goHeroScene(nextIdx, userInitiated) {
+        const total = HERO_SCENES.length;
+        const target = ((nextIdx % total) + total) % total;
+        if (target === heroIdx && userInitiated) return;
+        heroIdx = target;
+        const sc = HERO_SCENES[heroIdx];
+        hydrateSlideLayer(heroIdx);
+
+        if (heroEl) heroEl.dataset.scene = String(heroIdx);
+        slideLayers.forEach((layer, i) => layer.classList.toggle('is-active', i === heroIdx));
+        if (heroDeckIdx) heroDeckIdx.textContent = `0${heroIdx + 1} / 0${total}`;
+
+        document.querySelectorAll('[data-hero-go]').forEach(btn => {
+          const on = Number(btn.dataset.heroGo) === heroIdx;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+
+        if (heroCopyEl) {
+          heroCopyEl.classList.remove('is-switching');
+          void heroCopyEl.offsetWidth;
+          heroCopyEl.classList.add('is-switching');
+        }
+        if (heroEyebrowEl) heroEyebrowEl.textContent = sc.eyebrow;
+        if (heroTitleEl) heroTitleEl.textContent = sc.title;
+        if (heroSubEl) heroSubEl.textContent = sc.sub;
+        if (heroDescEl) heroDescEl.textContent = sc.desc;
+        if (heroFootEl) heroFootEl.textContent = sc.foot;
+
+        [
+          { el: heroPrimaryCta, txt: sc.ctaLabel },
+          { el: heroMobPrimaryCta, txt: sc.mobCtaLabel }
+        ].forEach(({ el, txt }) => {
+          if (!el) return;
+          el.textContent = txt;
+          el.href = sc.ctaHref;
+          if (sc.external) {
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+            el.dataset.gamePlacement = 'hero_scene_cta';
+          } else {
+            el.removeAttribute('target');
+            el.removeAttribute('rel');
+            delete el.dataset.gamePlacement;
+          }
+        });
+
+        if (userInitiated && typeof window.gtag === 'function') {
+          window.gtag('event', 'hero_scene_switch', { scene_id: sc.id, scene_index: heroIdx + 1 });
+        }
+      }
+
+      if (heroEl) {
+        document.querySelectorAll('[data-hero-go]').forEach(btn => {
+          btn.addEventListener('click', () => goHeroScene(Number(btn.dataset.heroGo), true));
+        });
+        const prevBtn = document.getElementById('heroPrevBtn');
+        const nextBtn = document.getElementById('heroNextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', () => goHeroScene(heroIdx - 1, true));
+        if (nextBtn) nextBtn.addEventListener('click', () => goHeroScene(heroIdx + 1, true));
+
+        // 鍵盤左右鍵切換（僅在首屏可見且未輸入表單時生效）
+        document.addEventListener('keydown', (e) => {
+          if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+          if ((window.scrollY || 0) > window.innerHeight * 0.6) return;
+          if (e.key === 'ArrowRight') goHeroScene(heroIdx + 1, true);
+          else if (e.key === 'ArrowLeft') goHeroScene(heroIdx - 1, true);
+        });
+
+        // 手機左右滑動手勢切換
+        let touchStartX = 0;
+        let touchStartY = 0;
+        heroEl.addEventListener('touchstart', (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        heroEl.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            goHeroScene(dx < 0 ? heroIdx + 1 : heroIdx - 1, true);
+          }
+        }, { passive: true });
+
+        // 首屏 LCP 完成後空閒預載第 2–4 幕圖片，確保切換零閃爍且零影響初始載入
+        window.addEventListener('load', () => {
+          const preloadRest = () => { [1, 2, 3].forEach(hydrateSlideLayer); };
+          if ('requestIdleCallback' in window) requestIdleCallback(preloadRest, { timeout: 2000 });
+          else setTimeout(preloadRest, 1200);
+        });
       }
 
       syncBookingLink();
