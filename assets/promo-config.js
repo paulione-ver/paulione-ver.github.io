@@ -503,6 +503,26 @@
       return;
     }
 
+    const gameEl = e.target.closest('a[href*="game.dondoncars.com"], a[data-game-placement]');
+    if (gameEl) {
+      window.gtag('event', 'game_outbound_click', {
+        page_path: pagePath,
+        placement: gameEl.dataset.gamePlacement || 'site_link',
+        from_source: fromSource
+      });
+      return;
+    }
+
+    const socialEl = e.target.closest('a[data-social-network]');
+    if (socialEl) {
+      window.gtag('event', 'social_outbound_click', {
+        page_path: pagePath,
+        network: socialEl.dataset.socialNetwork || 'social',
+        from_source: fromSource
+      });
+      return;
+    }
+
     const ladderTab = e.target.closest('.tab[data-id]');
     if (ladderTab && pagePath.indexOf('trim-ladder') !== -1) {
       window.gtag('event', 'trim_ladder_view_car', {
@@ -1107,14 +1127,14 @@
               '<div class="dd-portal-prog-row"><span>買車功課解鎖進度</span><span id="ddPortalProgTxt">已解鎖 0 / 5 個展間工具</span></div>' +
               '<div class="dd-portal-prog-track"><div class="dd-portal-prog-fill" id="ddPortalProgFill"></div></div>' +
             '</div>' +
-            '<div class="dd-portal-sec-title">選車工具與攻略</div>' +
+            '<div class="dd-portal-sec-title">選車工具・小遊戲與攻略</div>' +
             '<div class="dd-portal-grid">' +
               '<a class="dd-portal-tile" data-ms="pick" href="' + siteRoot + 'pick/"><strong>⚡ 30 秒找車</strong><span>3 題篩出候選車</span></a>' +
               '<a class="dd-portal-tile" data-ms="suv" href="' + siteRoot + 'suv-compare/"><strong>🏆 26 款休旅比較</strong><span>5 級距＋即時 PK</span></a>' +
               '<a class="dd-portal-tile" data-ms="ladder" href="' + siteRoot + 'trim-ladder/"><strong>📊 加價階梯</strong><span>實車配備圖解</span></a>' +
               '<a class="dd-portal-tile" data-ms="costs" href="' + siteRoot + 'guides/hidden-car-costs/"><strong>🧮 落地總價速算</strong><span>買車額外費用一次算</span></a>' +
               '<a class="dd-portal-tile" data-ms="honest_lamp" href="' + siteRoot + '#honest"><strong>💡 開燈看實話</strong><span>6 車系缺點先說</span></a>' +
-              '<a class="dd-portal-tile" href="' + siteRoot + 'commercial-fleet/"><strong>🚚 商用／企業採購</strong><span>冷凍・福祉・車隊</span></a>' +
+              '<a class="dd-portal-tile" href="https://game.dondoncars.com/?from=site_portal" target="_blank" rel="noopener noreferrer" data-game-placement="portal_map"><strong>🎮 開車小遊戲</strong><span>闖關解鎖新車資訊</span></a>' +
             '</div>' +
             '<div class="dd-portal-sec-title">中華三菱 6 大主力車系</div>' +
             '<div class="dd-portal-grid">' +
@@ -1124,6 +1144,12 @@
               '<a class="dd-portal-tile" href="' + siteRoot + 'jspace-cossi/"><strong>J SPACE Cossi</strong><span>露營・生活魔術箱</span></a>' +
               '<a class="dd-portal-tile" href="' + siteRoot + 'delica/"><strong>Delica 得利卡</strong><span>耐操生財經典</span></a>' +
               '<a class="dd-portal-tile" href="' + siteRoot + 'jspace-pro/"><strong>J SPACE 商用</strong><span>8AT / 4WD 貨卡</span></a>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">' +
+              '<a class="dd-portal-yeye-btn" href="https://www.threads.com/@dondon.cars" target="_blank" rel="noopener noreferrer" data-social-network="threads" style="text-decoration:none;">Threads 實話筆記</a>' +
+              '<a class="dd-portal-yeye-btn" href="https://www.instagram.com/dondon.cars/" target="_blank" rel="noopener noreferrer" data-social-network="ig" style="text-decoration:none;">Instagram</a>' +
+              '<a class="dd-portal-yeye-btn" href="https://www.facebook.com/dondon.cars" target="_blank" rel="noopener noreferrer" data-social-network="fb" style="text-decoration:none;">Facebook</a>' +
+              '<a class="dd-portal-yeye-btn" href="' + siteRoot + 'commercial-fleet/" style="text-decoration:none;">🚚 商用／企業採購</a>' +
             '</div>' +
             '<div class="dd-portal-foot">' +
               '<button type="button" class="dd-portal-yeye-btn" id="ddYeyeTipBtn">🐾 聽耶耶講一句買車防雷</button>' +
