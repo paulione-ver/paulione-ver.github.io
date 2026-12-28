@@ -619,8 +619,8 @@
   (function initUiPolish() {
     const selfScript = document.querySelector('script[src*="promo-config.js"]');
     const cssHref = selfScript
-      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css?v=20261228v3')
-      : '/assets/ui-polish.css?v=20261228v3';
+      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css?v=20261228v4')
+      : '/assets/ui-polish.css?v=20261228v4';
     if (!document.getElementById('ddUiPolishCss')) {
       const link = document.createElement('link');
       link.id = 'ddUiPolishCss';
@@ -999,17 +999,21 @@
             toast.className = 'dd-toast';
             toast.setAttribute('role', 'status');
             toast.innerHTML =
-              '<img src="' + siteRoot + 'assets/ip/dondon-yeye-hi.webp" alt="耶耶" />' +
-              '<div class="dd-toast-txt"><b></b><span></span></div>';
+              '<img src="' + siteRoot + 'assets/ip/dondon-yeye-welcome.webp" alt="耶耶" />' +
+              '<div class="dd-toast-txt"><b></b><span></span></div>' +
+              '<div class="dd-toast-bar"></div>';
             document.body.appendChild(toast);
           }
           toast.querySelector('b').textContent = title;
           toast.querySelector('span').textContent = text;
+          // 重新觸發倒數條動畫
+          toast.classList.remove('show');
+          void toast.offsetWidth;
           toast.classList.add('show');
           clearTimeout(toastTimer);
           toastTimer = setTimeout(function () {
             toast.classList.remove('show');
-          }, 3800);
+          }, 4000);
         }
 
         function updatePortalProgressUI() {
@@ -1019,12 +1023,21 @@
           const badge = document.getElementById('ddPortalBadge');
           if (badge) badge.textContent = count + '/' + total;
           const txt = document.getElementById('ddPortalProgTxt');
-          if (txt) txt.textContent = '已探索 ' + count + ' / ' + total + ' 個功課工具';
+          if (txt) {
+            txt.textContent = count >= total
+              ? '🎉 功課全部解鎖（' + count + '/' + total + '）！可以帶著心得問 DonDon'
+              : '已解鎖 ' + count + ' / ' + total + ' 個展間工具';
+          }
           const fill = document.getElementById('ddPortalProgFill');
           if (fill) fill.style.width = Math.round((count / total) * 100) + '%';
           document.querySelectorAll('.dd-portal-tile[data-ms]').forEach(function (tile) {
             tile.classList.toggle('is-done', done.indexOf(tile.dataset.ms) >= 0);
           });
+          const portalLine = document.getElementById('ddPortalLineCta');
+          if (portalLine && count > 0) {
+            const labels = MILESTONES.filter(function (m) { return done.indexOf(m.id) >= 0; }).map(function (m) { return m.label; });
+            portalLine.dataset.lineMsg = '宸翔您好！我在官網已經先做了功課（' + labels.join('、') + '），想請您幫我進一步核對車款與落地價！';
+          }
         }
 
         window.ddUnlockMilestone = function (id, customMsg) {
@@ -1034,11 +1047,11 @@
             saveExplored(done);
             updatePortalProgressUI();
             const count = MILESTONES.filter(function (m) { return done.indexOf(m.id) >= 0; }).length;
-            showYeyeToast('🐾 功課進度 ' + count + '/' + MILESTONES.length, customMsg || '又多逛完一個選車工具，買車更不怕踩雷！');
+            showYeyeToast('🎉 解鎖新區域・功課進度 ' + count + '/' + MILESTONES.length, customMsg || '又搞懂一個買車關鍵，離選對車更近一步！');
           }
         };
 
-        // 依目前網址自動紀錄已探索工具頁
+        // 依目前網址自動紀錄已探索工具頁（進新區域頂部滑出通知條）
         const curPath = (window.location.pathname || '').toLowerCase();
         MILESTONES.forEach(function (m) {
           if (m.match && curPath.indexOf(m.match) >= 0) {
@@ -1048,19 +1061,24 @@
               saveExplored(done);
               setTimeout(function () {
                 const count = MILESTONES.filter(function (x) { return done.indexOf(x.id) >= 0; }).length;
-                showYeyeToast('🐾 功課進度 ' + count + '/' + MILESTONES.length, '已解鎖「' + m.label + '」，越懂越不怕被話術！');
-              }, 900);
+                showYeyeToast('🎉 解鎖區域「' + m.label + '」(' + count + '/' + MILESTONES.length + ')', '太棒了！越搞懂規則與車款，越不怕被話術。');
+              }, 700);
             }
           }
         });
 
-        // 建立浮動「展間地圖」按鈕
+        // 建立「耶耶頭像」懸浮展間地圖按鈕
         const fab = document.createElement('button');
         fab.id = 'ddPortalFab';
         fab.type = 'button';
         fab.className = 'dd-portal-fab';
-        fab.setAttribute('aria-label', '開啟 DonDon 展間傳送門地圖');
-        fab.innerHTML = '<span>🧭 展間地圖</span><span class="dd-portal-badge" id="ddPortalBadge">0/5</span>';
+        fab.setAttribute('aria-label', '點耶耶開啟 DonDon 展間傳送門地圖');
+        fab.innerHTML =
+          '<span class="dd-yeye-orb">' +
+            '<img src="' + siteRoot + 'assets/ip/dondon-yeye-welcome.webp" alt="耶耶帶路" />' +
+            '<span class="dd-portal-badge" id="ddPortalBadge">0/5</span>' +
+          '</span>' +
+          '<span class="dd-yeye-cap">展間地圖</span>';
         document.body.appendChild(fab);
 
         // 在全屏首頁頂部先隱藏浮動鈕，滑動後平滑出現，不干擾全屏主視覺
@@ -1082,11 +1100,11 @@
         backdrop.innerHTML =
           '<div class="dd-portal-sheet" role="dialog" aria-modal="true" aria-label="DonDon 展間傳送門">' +
             '<div class="dd-portal-head">' +
-              '<div><h3>🧭 DonDon 雲端展間傳送門</h3><p>不用慢慢找，一鍵直達各選車工具與中華三菱全車系</p></div>' +
+              '<div><h3>🐾 耶耶帶路｜DonDon 雲端展間地圖</h3><p>點一下直接傳送到選車工具或 6 大車系，逛過會自動打勾記錄</p></div>' +
               '<button type="button" class="dd-portal-close" id="ddPortalClose" aria-label="關閉">✕</button>' +
             '</div>' +
             '<div class="dd-portal-prog">' +
-              '<div class="dd-portal-prog-row"><span>買車功課探索進度</span><span id="ddPortalProgTxt">已探索 0 / 5 個功課工具</span></div>' +
+              '<div class="dd-portal-prog-row"><span>買車功課解鎖進度</span><span id="ddPortalProgTxt">已解鎖 0 / 5 個展間工具</span></div>' +
               '<div class="dd-portal-prog-track"><div class="dd-portal-prog-fill" id="ddPortalProgFill"></div></div>' +
             '</div>' +
             '<div class="dd-portal-sec-title">選車工具與攻略</div>' +
@@ -1109,7 +1127,7 @@
             '</div>' +
             '<div class="dd-portal-foot">' +
               '<button type="button" class="dd-portal-yeye-btn" id="ddYeyeTipBtn">🐾 聽耶耶講一句買車防雷</button>' +
-              '<a class="dd-portal-line" href="' + window.LINE_OFFICIAL_URL + '" target="_blank" rel="noopener noreferrer" data-line-msg="宸翔您好！剛從官網展間地圖逛過來，想請您幫忙一起選車！">加 LINE 問 DonDon →</a>' +
+              '<a class="dd-portal-line" id="ddPortalLineCta" href="' + window.LINE_OFFICIAL_URL + '" target="_blank" rel="noopener noreferrer" data-line-msg="宸翔您好！剛從官網展間地圖逛過來，想請您幫忙一起選車！">帶功課問 DonDon →</a>' +
             '</div>' +
           '</div>';
         document.body.appendChild(backdrop);

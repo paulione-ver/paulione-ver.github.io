@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="./assets/promo-config.js?v=20261228v3"></script>
+  <script src="./assets/promo-config.js?v=20261228v4"></script>
   <style>
     :root {
       --ivory: #F4F0E8;
@@ -297,8 +297,58 @@
       50% { transform: translate(-50%, 4px); }
     }
 
+    /* Zero-bloat Landing Micro-Animations (0 KB network cost, pure GPU transform/opacity) */
+    .hero-sunbeam {
+      position: absolute;
+      inset: -12%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(46% 52% at 24% 16%, rgba(255, 241, 206, 0.42), transparent 72%),
+        radial-gradient(36% 42% at 78% 12%, rgba(246, 214, 152, 0.22), transparent 70%);
+      animation: heroSunBreath 11s ease-in-out infinite alternate;
+    }
+    @keyframes heroSunBreath {
+      0%   { opacity: 0.55; transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { opacity: 0.95; transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+    }
+    .hero-motes {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-motes span {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 226, 0.95) 0%, rgba(232, 199, 148, 0.35) 55%, transparent 75%);
+      animation: heroMoteFloat 9s ease-in-out infinite;
+    }
+    .hero-motes span:nth-child(1) { width: 10px; height: 10px; left: 16%; top: 34%; animation-duration: 9.5s; animation-delay: 0s; }
+    .hero-motes span:nth-child(2) { width: 14px; height: 14px; left: 38%; top: 22%; animation-duration: 12s; animation-delay: -3s; }
+    .hero-motes span:nth-child(3) { width: 8px; height: 8px; left: 66%; top: 28%; animation-duration: 8.5s; animation-delay: -5s; }
+    .hero-motes span:nth-child(4) { width: 12px; height: 12px; left: 82%; top: 44%; animation-duration: 11s; animation-delay: -2s; }
+    @keyframes heroMoteFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+      50%      { transform: translate3d(12px, -22px, 0) scale(1.15); opacity: 0.78; }
+    }
+    .hero-copy > * {
+      animation: heroTextRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-copy > *:nth-child(1) { animation-delay: 0.04s; }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.11s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.18s; }
+    .hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+    .hero-copy > *:nth-child(5) { animation-delay: 0.30s; }
+    .hero-copy > *:nth-child(6) { animation-delay: 0.36s; }
+    @keyframes heroTextRise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-bg img, .hero-scroll-cue { animation: none !important; }
+      .hero-bg img, .hero-scroll-cue, .hero-sunbeam, .hero-motes span, .hero-copy > * { animation: none !important; }
     }
 
     /* Mobile Full-Screen V2.1: Clean Top Safe-Zone Copy -> Unobstructed DonDon × Yeye -> Bottom One-Hand CTAs */
@@ -796,6 +846,8 @@
         </picture>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-sunbeam" aria-hidden="true"></div>
+      <div class="hero-motes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
       <div class="container hero-overlay">
         <div class="hero-copy">
@@ -1390,45 +1442,45 @@
       window.addEventListener('scroll', syncHeroScroll, { passive: true });
       syncHeroScroll();
 
-      // 02.5 / 開燈看實話互動模組
+      // 02.5 / 開燈看實話互動模組（所有數據皆核對各車系專頁）
       const HONEST_DATA = {
         outlander: {
           name: 'Outlander 第 4 代',
           href: './outlander/',
           points: [
-            { t: '車身尺碼偏大，老舊機械車位要先量', d: '定位屬於中型以上進口休旅，家裡若是窄幅機械車位或老公寓地下室，交車前一定要先對照車寬與限高。' },
-            { t: '2.5L 排氣量稅金比 1.5T / 1.8L 高一級', d: '每年牌照稅加燃料費會落在 2.4–3.0L 級距，買前把長期持有稅金算進年度預算，才不會交車後才覺得痛。' },
-            { t: '第三排偏應急與孩童使用', d: '七人座第三排適合偶爾多載家人或小朋友；如果每天都要 6–7 位大人長途滿載，建議改看正七人座 MPV。' }
+            { t: '車身尺碼屬於中大型進口休旅，老舊機械車位要先量', d: '車格大器穩重，家裡若是窄幅機械車位或老公寓地下室，交車前一定要先實量車寬與限高。' },
+            { t: '三編成配備落差明顯，別只看入門價', d: '全車系皆為 1.5T 48V 輕油電（年稅 11,920 元），但雅緻版（116.9 萬）無 360° 環景與全景天窗；臻選版（128.9 萬）才補齊；要 7 人座＋S-AWC 四驅＋通風按摩椅則是極上版（138.9 萬）。' },
+            { t: '極上版 7 人座屬於 5+2 彈性空間', d: '第三排適合偶爾多載家人或孩童；如果每天都要 6–7 位大人長途滿載，建議改看正七人座 MPV。' }
           ],
-          skip: '誰我會勸退：平常只有 1–2 人在雙北鑽巷子、對停車格寬度很焦慮，或最在意年度稅金最低的人，看小一號的都會休旅會更輕鬆。'
+          skip: '誰我會勸退：平常只有 1–2 人在雙北鑽窄巷、對車寬停車很有壓力，或預算鎖死在 90 萬內的買家，看小一號的都會休旅會更輕鬆。'
         },
         xforce: {
           name: 'XFORCE 跨界休旅',
           href: './xforce/',
           points: [
-            { t: '1.5L 自然進氣走順暢路線，不是貼背渦輪感', d: '市區代步與高架巡航好開省稅，但如果習慣大馬力渦輪瞬間加速、或常滿載爬長陡坡，試乘時一定要實際拉轉體驗。' },
-            { t: '緊湊車長換好停車，後廂極限不如中大型休旅', d: '日常採買、雙人出遊或一家三口很夠用；若常露營塞滿大型帳篷與冰桶，建議把裝備實際比過空間再決定。' },
-            { t: '預算落在 70–90 萬級距，競品選擇非常多', d: '這個級距有 Corolla Cross、HR-V、Yaris Cross 等強敵，建議直接到站內「26 款休旅比較」擺在一起比完再決定。' }
+            { t: '1.5L 自然進氣（105ps）走順暢省油路線，非貼背渦輪感', d: '搭配愛信 CVT，平均油耗 17.0 km/L、年稅 11,920 元好養耐操；但如果習慣渦輪瞬間加速或常滿載爬長陡坡，試乘時一定要親自感受。' },
+            { t: '四編成（76.9–84.2 萬）配備邊界要先對照', d: '樂享特仕、樂享、酷享、狂享四個價位各有配備差異，別盲目直上頂規或只買最便宜，先看加價階梯確認哪些配備你真的天天用。' },
+            { t: '70–90 萬級距強敵多，建議跨牌比完再決定', d: '同價位有 Corolla Cross、HR-V、Yaris Cross 等熱門車款，建議直接到站內「26 款休旅比較」擺在一起比過空間與隔音。' }
           ],
-          skip: '誰我會勸退：追求強烈渦輪貼背加速、或常需要超大行李廂載全套露營裝備的買家，建議先試駕感受動力再下訂。'
+          skip: '誰我會勸退：追求強烈渦輪貼背加速、或常需要超大行李廂塞滿全套露營裝備的買家，建議先試駕體驗動力與後廂再下訂。'
         },
         zinger: {
           name: 'ZINGER 1.5T 8AT',
           href: './zinger/',
           points: [
-            { t: '商用底盤基因，行路感偏硬朗紮實', d: '後驅加上耐載取向懸吊，載重很穩，但空車過坑洞的路感會比純乘用房車底盤休旅更直接一些。' },
-            { t: '外型與內裝走務實機能派，不走華麗路線', d: '它的強項是同價位超好用的大空間、1.5T 低稅金與 8 速自排，若最重視精品感座艙氛圍，看車前先有心理準備。' },
-            { t: '七人座與五人座空間配置取捨不同', d: '選七人座滿載時行李廂深度會縮減，買前建議先想清楚「載人多還是載貨多」，再決定車型。' }
+            { t: '5 人客貨 vs. 7 人純小客車，認證與補助差很大', d: '全車系 1.5T 年稅 11,920 元；但 5 人座為小客貨兩用（有後廂橫桿、僅適用汰舊 5 萬），7 人座為純小客車（無橫桿、可享新購＋汰舊最高 10 萬減徵），買前一定要算淨價差。' },
+            { t: '商旅後驅底盤基因，行路感偏硬朗紮實', d: '耐載又穩，但空車過坑洞的路感會比純房車底盤休旅更直接一些，重視柔軟乘坐感的人建議帶家人一起試乘。' },
+            { t: '外型與座艙走務實機能派，不走華麗路線', d: '強項是同價位超好用的方正大空間、172ps 渦輪與 ZF 8 速自排；若最在意精品感內裝氛圍，看車前先有心理準備。' }
           ],
-          skip: '誰我會勸退：完全沒有大空間載物或商旅需求、只在乎柔順都會房車底盤與時尚外型的人。'
+          skip: '誰我會勸退：完全沒有大空間載物、車宿或七人需求，只在乎柔順都會房車底盤與時尚外型的人。'
         },
         cossi: {
           name: 'J SPACE Cossi',
           href: './jspace-cossi/',
           points: [
-            { t: '方正廂型車體，高架強風側風感較明顯', d: '車身挑高換來超好用的車宿與載物空間，但開上高架或海邊遇到強側風時，車身晃動感會比一般低重心休旅明顯。' },
-            { t: '車高接近 2 公尺，部分老舊地下停車場限高要留意', d: '若每天固定進出限高 1.8m 或 1.9m 的社區地下室，簽約前務必先確認停車場實測高度。' },
-            { t: '坐姿偏高、駕駛視野像小巴士', d: '視野很開闊，但習慣低坐姿房車的人第一次開需要一點適應時間，建議一定要親自試坐試開。' }
+            { t: '車高 1,955 mm，部分社區地下室與機械車位進不去', d: '車長僅 4.16 米巷弄超好鑽，但車高接近 1.96 公尺，若每天固定停限高 1.9m 地下室或機械車位，簽約前務必實量確認。' },
+            { t: '盲點偵測與觸控大螢幕非原廠標配，需納入選配預算', d: '原廠已標配 8AT 與 Level 2 全速域 ACC，但盲點 RCTA 與 9 吋觸控主機（含倒車顯影）需透過選配補齊，估價時要一起算進落地總價。' },
+            { t: '1.5L（107ps）滿載 8 人爬坡與廂車側風感要先試過', d: '8 人坐滿時後廂剩 311L，且高頂廂型車在高架強側風與滿載爬坡體感不同於一般休旅，建議帶家人實際試乘最準。' }
           ],
           skip: '誰我會勸退：住家或公司停車場限高 1.9 公尺以下、或主要跑長途高速追求低風切靜謐感的人。'
         },
@@ -1436,9 +1488,9 @@
           name: 'Delica 得利卡',
           href: './delica/',
           points: [
-            { t: '純種耐操生財工具，隔音與舒適度以商用為主', d: '得利卡的價值在耐用、載重與保值好修，若用乘用休旅的靜謐度與內裝標準來看，會覺得比較硬派。' },
-            { t: '車體較寬且載重設定硬朗，空車彈跳感較明顯', d: '設計初衷就是為了載滿貨還能穩穩開，所以平常沒載貨時後軸彈跳感會比較直接。' },
-            { t: '特殊改裝（冷凍車／升降尾門）需預留交期與法規驗車', d: '若有打造貨廂、冷凍機組或客製化需求，從下訂到領牌需要額外工作天，建議提早規劃換車時間。' }
+            { t: '2.4L（2,378 c.c.）不適用新購 5 萬減徵，僅適用汰舊 5 萬', d: '這點一定要先講白：得利卡排氣量超過 2,000 c.c. 且非小客車，沒有新購 5 萬減徵；需符合出廠滿 10 年舊車汰舊條件才享 5 萬補助。' },
+            { t: '貨車僅特定編成標配雙 SRS 氣囊，下訂前要核對車型', d: '得利卡重載最高 1,190kg，貨車編成多（底盤／標準／寬貨床、6MT／5AT），其中僅雙氣囊編成標配雙前座 SRS，重視安全務必先看清楚。' },
+            { t: '冷凍廂／昇降尾門打造需預留交期與法規驗車時間', d: '若有客製化冷凍機組、保溫廂或尾門打造需求，從下訂到驗車領牌需要額外工作天，建議提早規劃換車時程。' }
           ],
           skip: '誰我會勸退：單純家用代步、偶爾才載一次東西的人——改看 ZINGER 或休旅車日常會舒服非常多。'
         },
@@ -1446,9 +1498,9 @@
           name: 'J SPACE 商用貨卡',
           href: './jspace-pro/',
           points: [
-            { t: '貨卡座艙空間以兩人實用為主', d: '重心全部留給貨台載重與巷弄靈活度，座位後方置物空間有限，若常需載 3 人以上或放大量怕淋雨工具要改選廂車。' },
-            { t: '8AT 自排與 4WD 版本用途不同，別只看價格選', d: '常跑市區送貨選自排最省力；常跑山區農路、工地泥濘才需要四輪驅動，選錯版本反而多花預算。' },
-            { t: '加裝帆布、工具箱或尾門需符合驗車規範', d: '商用改裝牽涉領牌驗車與保險保額，建議購車前就一起談妥，避免事後驗車麻煩。' }
+            { t: '4WD 四輪驅動為手排設定，8AT 與 Level 2 各自對應不同編成', d: '常跑市區送貨選 8AT 自排最省力；要全速域 ACC（Level 2）需選專屬編成；山區工地／農路才需要 4WD 手排，別只看入門價選錯版本。' },
+            { t: '貨卡座艙以兩人實用為主，怕淋雨貨物要另外規劃', d: '重心留給貨台載重（最高 985kg）與巷弄靈活度，座位後方置物空間有限，若常載 3 人以上或怕淋雨工具建議改選廂車。' },
+            { t: '加裝帆布、工具箱或尾門須符合驗車規範', d: '商用改裝牽涉領牌驗車與商用車險保額，建議購車前就一次談妥，避免事後驗車與理賠爭議。' }
           ],
           skip: '誰我會勸退：貨物怕雨淋日曬又不想另外加裝貨廂，或常需要載全家人出遊的頭家，建議改看廂車版。'
         }
