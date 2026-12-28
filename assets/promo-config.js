@@ -445,12 +445,12 @@
     bar.id = 'promoDynamicBar';
     bar.setAttribute('role', 'status');
     bar.style.cssText = [
-      'background:' + (PROMO.isExpired ? '#1f1618' : '#081426'),
-      'color:#cbd5e1',
-      'border-bottom:1px solid rgba(216,189,120,0.22)',
+      'background:' + (PROMO.isExpired ? '#3B2318' : '#292D2A'),
+      'color:#E8E4DC',
+      'border-bottom:1px solid rgba(198,155,105,0.28)',
       'font-size:0.74rem',
       'line-height:1.4',
-      'padding:6px 14px',
+      'padding:7px 14px',
       'text-align:center',
       'white-space:nowrap',
       'overflow:hidden',
@@ -472,12 +472,17 @@
       '</span> ' +
       '<a href="' +
       window.LINE_OFFICIAL_URL +
-      '" target="_blank" rel="noopener noreferrer" style="color:#d8bd78; text-decoration:underline; text-underline-offset:3px; font-weight:700; margin-left:6px; white-space:nowrap;">LINE 核對條件 →</a>';
+      '" target="_blank" rel="noopener noreferrer" style="color:#E3C08D; text-decoration:underline; text-underline-offset:3px; font-weight:700; margin-left:6px; white-space:nowrap;">LINE 核對條件 →</a>';
 
     const barLink = bar.querySelector('a');
     if (barLink) barLink.dataset.lineMsg = lineMsg;
 
-    nav.insertAdjacentElement('afterend', bar);
+    const fullHero = document.querySelector('section.editorial-hero');
+    if (fullHero) {
+      fullHero.insertAdjacentElement('afterend', bar);
+    } else {
+      nav.insertAdjacentElement('afterend', bar);
+    }
   });
 
   // 全站 GA4 / Google Tag 轉換事件自動追蹤（LINE 點擊、加價階梯切車、休旅比較互動）
