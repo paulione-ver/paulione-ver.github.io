@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero/hero-mobile.webp?v=20261229v2" media="(max-width: 820px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero/hero-desktop.webp?v=20261229v2" media="(min-width: 821px)" fetchpriority="high" />
   <!-- Google tag (GTM-MJGSKXC3) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJGSKXC3"></script>
   <script>
@@ -9,8 +13,6 @@
     gtag('js', new Date());
     gtag('config', 'G-NZTD5RK50K');
   </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DonDon 董宸翔｜買車，不必猜。北台灣透明選車 × 中華三菱雲端展間</title>
   <meta name="description" content="買車，不必猜。數字講清楚，缺點也先說。DonDon 董宸翔（匯豐汽車新莊營業所），提供 20 款跨品牌休旅比較、三菱全車系加價階梯、2026 貨物稅減徵 10 萬試算與 1 對 1 LINE 免費諮詢。" />
   <meta name="keywords" content="DonDon 董宸翔,dondoncars,北台灣中華三菱,匯豐汽車新莊營業所,XFORCE價格,Outlander日本進口,ZINGER 1.5T,Delica得利卡,J SPACE Cossi,2026休旅比較,貨物稅減徵10萬" />
@@ -81,8 +83,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="./assets/promo-config.js?v=20261229v1"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" /></noscript>
+  <script defer src="./assets/promo-config.js?v=20261229v2"></script>
   <style>
     :root {
       --ivory: #F4F0E8;
@@ -1006,7 +1009,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="./" class="brand">
-        <span class="brand-logo"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶" /></span>
+        <span class="brand-logo"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶" width="400" height="400" /></span>
         <span>
           <span class="brand-title">DonDon 董宸翔</span>
           <span class="brand-sub">× 耶耶陪你選車</span>
@@ -1055,23 +1058,23 @@
         <!-- Scene 01 (LCP eager): DonDon × Yeye -->
         <div class="hero-slide-layer is-active" data-slide-layer="0">
           <picture>
-            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.webp?v=20261228v3" type="image/webp" />
-            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.jpg?v=20261228v3" type="image/jpeg" />
-            <source srcset="./assets/hero/hero-desktop.webp?v=20261228v3" type="image/webp" />
-            <img src="./assets/hero/hero-desktop.jpg?v=20261228v3" alt="DonDon 董宸翔與白色薩摩耶耶耶在陽光灑落的溫馨車庫展間裡，站在 Mitsubishi 休旅車旁微笑迎接訪客" fetchpriority="high" decoding="sync" />
+            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.webp?v=20261229v2" type="image/webp" />
+            <source media="(max-width: 820px)" srcset="./assets/hero/hero-mobile.jpg?v=20261229v2" type="image/jpeg" />
+            <source srcset="./assets/hero/hero-desktop.webp?v=20261229v2" type="image/webp" />
+            <img src="./assets/hero/hero-desktop.jpg?v=20261229v2" alt="DonDon 董宸翔與白色薩摩耶耶耶在陽光灑落的溫馨車庫展間裡，站在 Mitsubishi 休旅車旁微笑迎接訪客" fetchpriority="high" decoding="sync" width="1344" height="756" />
           </picture>
         </div>
         <!-- Scene 02 (Lazy): 26 SUV Compare -->
         <div class="hero-slide-layer is-car" data-slide-layer="1">
-          <img data-src="./assets/outlander/outlander-hero.jpg" alt="26 款跨品牌休旅五級距比較" decoding="async" />
+          <img data-src="./assets/outlander/outlander-hero.jpg" alt="26 款跨品牌休旅五級距比較" decoding="async" width="1440" height="900" />
         </div>
         <!-- Scene 03 (Lazy): Commercial Fleet -->
         <div class="hero-slide-layer is-car" data-slide-layer="2">
-          <img data-src="./assets/jspace/pro-hero.jpg" alt="中華商用車與企業車隊採購專區" decoding="async" />
+          <img data-src="./assets/jspace/pro-hero.jpg" alt="中華商用車與企業車隊採購專區" decoding="async" width="1440" height="900" />
         </div>
         <!-- Scene 04 (Lazy): Interactive Game -->
         <div class="hero-slide-layer is-car" data-slide-layer="3">
-          <img data-src="./assets/xforce/xforce-hero.jpg" alt="DonDon 開車挑戰小遊戲" decoding="async" />
+          <img data-src="./assets/xforce/xforce-hero.jpg" alt="DonDon 開車挑戰小遊戲" decoding="async" width="1440" height="900" />
         </div>
       </div>
 
@@ -1116,22 +1119,22 @@
         </div>
         <div class="hero-thumbs" role="tablist" aria-label="快速切換 4 大主題">
           <button type="button" class="hero-thumb is-active" data-hero-go="0" role="tab" aria-selected="true">
-            <img src="./assets/hero/hero-desktop.webp?v=20261228v3" alt="01 歡迎進展間" loading="lazy" />
+            <img src="./assets/hero/hero-desktop.webp?v=20261228v3" alt="01 歡迎進展間" loading="lazy" width="1344" height="756" />
             <span class="hero-thumb-cap">01 歡迎進展間</span>
             <span class="hero-thumb-prog"></span>
           </button>
           <button type="button" class="hero-thumb" data-hero-go="1" role="tab" aria-selected="false">
-            <img src="./assets/outlander/outlander-hero.jpg" alt="02 26 款休旅 PK" loading="lazy" />
+            <img src="./assets/outlander/outlander-hero.jpg" alt="02 26 款休旅 PK" loading="lazy" width="1440" height="900" />
             <span class="hero-thumb-cap">02 休旅比較</span>
             <span class="hero-thumb-prog"></span>
           </button>
           <button type="button" class="hero-thumb" data-hero-go="2" role="tab" aria-selected="false">
-            <img src="./assets/jspace/pro-hero.jpg" alt="03 頭家商用車隊" loading="lazy" />
+            <img src="./assets/jspace/pro-hero.jpg" alt="03 頭家商用車隊" loading="lazy" width="1440" height="900" />
             <span class="hero-thumb-cap">03 頭家商用</span>
             <span class="hero-thumb-prog"></span>
           </button>
           <button type="button" class="hero-thumb" data-hero-go="3" role="tab" aria-selected="false">
-            <img src="./assets/xforce/xforce-hero.jpg" alt="04 開車小遊戲" loading="lazy" />
+            <img src="./assets/xforce/xforce-hero.jpg" alt="04 開車小遊戲" loading="lazy" width="1440" height="900" />
             <span class="hero-thumb-cap">04 開車遊戲</span>
             <span class="hero-thumb-prog"></span>
           </button>
@@ -1145,33 +1148,33 @@
     <section class="sec sec-ivory" id="collection">
       <div class="container">
         <span class="sec-num">02 / START BY YOUR NEED</span>
-        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-think.webp" alt="DonDon 與耶耶思考表情" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">你現在想解決哪一種購車需求？</h2></div>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-think.webp" alt="DonDon 與耶耶思考表情" loading="lazy" width="400" height="400" /></span><h2 class="sec-title" style="margin:0;">你現在想解決哪一種購車需求？</h2></div>
         <p class="sec-desc">先從你的日常情境點進去，不用自己研究產品目錄——下方會立刻篩出最適合的車款與跨品牌入口。</p>
 
         <div class="need-grid" id="needGrid">
           <button type="button" class="need-card" data-need="family">
-            <img src="./assets/outlander/outlander-hero.jpg" alt="家庭與日常用車" loading="lazy" />
+            <img src="./assets/outlander/outlander-hero.jpg" alt="家庭與日常用車" loading="lazy" width="1440" height="900" />
             <div class="nc-txt">
               <strong>家庭與日常用車</strong>
               <span>空間、安全、油耗、舒適</span>
             </div>
           </button>
           <button type="button" class="need-card" data-need="urban">
-            <img src="./assets/xforce/xforce-hero.jpg" alt="個人與都會用車" loading="lazy" />
+            <img src="./assets/xforce/xforce-hero.jpg" alt="個人與都會用車" loading="lazy" width="1440" height="900" />
             <div class="nc-txt">
               <strong>個人與都會用車</strong>
               <span>預算、配備、停車、操控</span>
             </div>
           </button>
           <button type="button" class="need-card" data-need="business">
-            <img src="./assets/delica/delica-truck-blue.jpg" alt="商家與企業用車" loading="lazy" />
+            <img src="./assets/delica/delica-truck-blue.jpg" alt="商家與企業用車" loading="lazy" width="1500" height="800" />
             <div class="nc-txt">
               <strong>商家與企業用車</strong>
               <span>載貨、營運成本、車隊需求</span>
             </div>
           </button>
           <button type="button" class="need-card" data-need="special">
-            <img src="./assets/jspace/cossi-front.jpg" alt="特殊載運與生活需求" loading="lazy" />
+            <img src="./assets/jspace/cossi-front.jpg" alt="特殊載運與生活需求" loading="lazy" width="1440" height="900" />
             <div class="nc-txt">
               <strong>特殊載運與生活需求</strong>
               <span>單車、輪椅、露營、特殊空間</span>
@@ -1191,7 +1194,7 @@
         <div class="car-collection" id="carCollection">
           <a class="veh-card" href="./xforce/" data-track-cta="col_xforce" data-needs="urban family">
             <div class="veh-photo">
-              <img src="./assets/xforce/xforce-hero.jpg" alt="Mitsubishi XFORCE 都會跨界休旅" loading="lazy" />
+              <img src="./assets/xforce/xforce-hero.jpg" alt="Mitsubishi XFORCE 都會跨界休旅" loading="lazy" width="1440" height="900" />
               <span class="veh-tag">都會跨界・5.2m 好停</span>
             </div>
             <div class="veh-body">
@@ -1203,7 +1206,7 @@
 
           <a class="veh-card" href="./outlander/" data-track-cta="col_outlander" data-needs="family urban">
             <div class="veh-photo">
-              <img src="./assets/outlander/outlander-hero.jpg" alt="Mitsubishi Outlander 日本原裝進口休旅" loading="lazy" />
+              <img src="./assets/outlander/outlander-hero.jpg" alt="Mitsubishi Outlander 日本原裝進口休旅" loading="lazy" width="1440" height="900" />
               <span class="veh-tag">日本原裝・1.5T 輕油電</span>
             </div>
             <div class="veh-body">
@@ -1215,7 +1218,7 @@
 
           <a class="veh-card" href="./zinger/" data-track-cta="col_zinger" data-needs="family business special">
             <div class="veh-photo">
-              <img src="./assets/zinger/zinger-camping.jpg" alt="中華 ZINGER 1.5T 露營多功能車" loading="lazy" />
+              <img src="./assets/zinger/zinger-camping.jpg" alt="中華 ZINGER 1.5T 露營多功能車" loading="lazy" width="960" height="600" />
               <span class="veh-tag">露營車宿・5人/7人</span>
             </div>
             <div class="veh-body">
@@ -1227,7 +1230,7 @@
 
           <a class="veh-card" href="./jspace-cossi/" data-track-cta="col_cossi" data-needs="special family business">
             <div class="veh-photo">
-              <img src="./assets/jspace/cossi-front.jpg" alt="中華 J SPACE COSSI 斜槓露營廂車" loading="lazy" />
+              <img src="./assets/jspace/cossi-front.jpg" alt="中華 J SPACE COSSI 斜槓露營廂車" loading="lazy" width="1440" height="900" />
               <span class="veh-tag">斜槓生活・5人/8人</span>
             </div>
             <div class="veh-body">
@@ -1239,7 +1242,7 @@
 
           <a class="veh-card" href="./delica/" data-track-cta="col_delica" data-needs="business special">
             <div class="veh-photo">
-              <img src="./assets/delica/delica-truck-blue.jpg" alt="中華 Delica 得利卡商用重載" loading="lazy" />
+              <img src="./assets/delica/delica-truck-blue.jpg" alt="中華 Delica 得利卡商用重載" loading="lazy" width="1500" height="800" />
               <span class="veh-tag">頭家重載・1,190kg</span>
             </div>
             <div class="veh-body">
@@ -1251,7 +1254,7 @@
 
           <a class="veh-card" href="./jspace-pro/" data-track-cta="col_pro" data-needs="business">
             <div class="veh-photo">
-              <img src="./assets/jspace/pro-hero.jpg" alt="中華 J SPACE 貨卡商用車" loading="lazy" />
+              <img src="./assets/jspace/pro-hero.jpg" alt="中華 J SPACE 貨卡商用車" loading="lazy" width="1440" height="900" />
               <span class="veh-tag">生財夥伴・8AT / 4WD</span>
             </div>
             <div class="veh-body">
@@ -1269,7 +1272,7 @@
       <div class="container">
         <span class="sec-num">02.5 / OPEN THE LIGHT</span>
         <div class="sec-head-ip">
-          <span class="ip-badge"><img src="./assets/ip/dondon-yeye-doubt.webp" alt="DonDon 與耶耶皺眉檢查表情" loading="lazy" /></span>
+          <span class="ip-badge"><img src="./assets/ip/dondon-yeye-doubt.webp" alt="DonDon 與耶耶皺眉檢查表情" loading="lazy" width="400" height="400" /></span>
           <h2 class="sec-title" style="margin:0;">買車前，先開燈看實話。</h2>
         </div>
         <p class="sec-desc">官網型錄都會寫優點；這裡只放交車前最值得先想清楚的 3 個真實提醒，以及「哪種人其實不適合這台車」。</p>
@@ -1311,7 +1314,7 @@
     <section class="sec sec-graphite" id="tools">
       <div class="container">
         <span class="sec-num">03 / TRANSPARENT PRICING</span>
-        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="DonDon 與耶耶驚訝表情" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">買車之前，先把數字看清楚。</h2></div>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="DonDon 與耶耶驚訝表情" loading="lazy" width="400" height="400" /></span><h2 class="sec-title" style="margin:0;">買車之前，先把數字看清楚。</h2></div>
         <p class="sec-desc">先了解價格、稅金與等級差異，再決定要不要買。網頁只講有共鳴的共通重點，專業細節留給私訊一對一幫你算。</p>
 
         <div class="tools-grid">
@@ -1350,7 +1353,7 @@
     <section class="sec sec-ivory" id="trust">
       <div class="container">
         <span class="sec-num">04 / PERSONAL CONSULTANT</span>
-        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶歡迎介紹" loading="lazy" /></span><h2 class="sec-title" style="margin:0;">買車是一個決定，不該是一場猜謎。</h2></div>
+        <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="DonDon 與耶耶歡迎介紹" loading="lazy" width="400" height="400" /></span><h2 class="sec-title" style="margin:0;">買車是一個決定，不該是一場猜謎。</h2></div>
 
         <div class="consult-grid">
           <div>
@@ -1396,12 +1399,12 @@
         </div>
 
         <div class="ip-strip" aria-label="DonDon 與耶耶品牌表情系統">
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-hi.webp" alt="Hi 打招呼" loading="lazy" /><span>Hi! 輕鬆聊聊</span></div>
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-think.webp" alt="一起思考選車" loading="lazy" /><span>幫你想清楚</span></div>
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="發現價差亮點" loading="lazy" /><span>數字會說話</span></div>
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-doubt.webp" alt="先點出缺點" loading="lazy" /><span>缺點先講白</span></div>
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="帶看實車" loading="lazy" /><span>陪看每台車</span></div>
-          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="開心交車" loading="lazy" /><span>放心開回家</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-hi.webp" alt="Hi 打招呼" loading="lazy" width="400" height="400" /><span>Hi! 輕鬆聊聊</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-think.webp" alt="一起思考選車" loading="lazy" width="400" height="400" /><span>幫你想清楚</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-surprise.webp" alt="發現價差亮點" loading="lazy" width="400" height="400" /><span>數字會說話</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-doubt.webp" alt="先點出缺點" loading="lazy" width="400" height="400" /><span>缺點先講白</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-welcome.webp" alt="帶看實車" loading="lazy" width="400" height="400" /><span>陪看每台車</span></div>
+          <div class="ip-mini"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="開心交車" loading="lazy" width="400" height="400" /><span>放心開回家</span></div>
         </div>
 
         <div class="dd-shorts-card" style="margin-top:26px;" aria-label="耶耶實測日常短影音">
@@ -1448,32 +1451,32 @@
 
           <div class="delivery-grid" id="deliveryGrid">
             <button type="button" class="issue-card" data-issue="ISSUE 01" data-img="./assets/deliveries/delivery-01.jpg" data-cap="ISSUE 01｜下工冒雨，也要今晚牽車 — Delica → 二手 ZINGER，順序排對比一步到位更重要。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-01.jpg" alt="ISSUE 01 下工冒雨也要今晚牽車 ZINGER 交車封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-01.jpg" alt="ISSUE 01 下工冒雨也要今晚牽車 ZINGER 交車封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 01 · THE DELIVERY</small><strong>下工冒雨，也要今晚牽車</strong><span>Delica → 二手 ZINGER・缺點先說</span></div>
             </button>
 
             <button type="button" class="issue-card" data-issue="ISSUE 02" data-img="./assets/deliveries/delivery-02.jpg" data-cap="ISSUE 02｜白色，是新的開始 — 陽光正好的交車日，兩個人一起來牽車。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-02.jpg" alt="ISSUE 02 白色是新的開始 ZINGER 交車封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-02.jpg" alt="ISSUE 02 白色是新的開始 ZINGER 交車封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 02 · THE BRIGHT ISSUE</small><strong>白色，是新的開始</strong><span>陽光正好的交車日・感謝信任</span></div>
             </button>
 
             <button type="button" class="issue-card" data-issue="ISSUE 03" data-img="./assets/deliveries/delivery-03.jpg" data-cap="ISSUE 03｜燈還亮著，車就交到你手上 — 下班後的保養廠夜間交車，每個細節一樣做到位。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-03.jpg" alt="ISSUE 03 夜間交車特輯封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-03.jpg" alt="ISSUE 03 夜間交車特輯封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 03 · AFTER HOURS</small><strong>燈還亮著，車就交到你手上</strong><span>夜間交車特輯・細節做到位</span></div>
             </button>
 
             <button type="button" class="issue-card" data-issue="ISSUE 04" data-img="./assets/deliveries/delivery-04.jpg" data-cap="ISSUE 04｜黑色，是一種態度 — 方正大空間廂型繫上紅彩球，正式出發。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-04.jpg" alt="ISSUE 04 黑色是一種態度 J SPACE 交車封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-04.jpg" alt="ISSUE 04 黑色是一種態度 J SPACE 交車封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 04 · MILESTONE</small><strong>黑色，是一種態度</strong><span>大空間廂型的新主人・兩個讚</span></div>
             </button>
 
             <button type="button" class="issue-card" data-issue="ISSUE 05" data-img="./assets/deliveries/delivery-05.jpg" data-cap="ISSUE 05｜下一段路，換新車陪 — 銀色休旅實地交車，鑰匙、文件、一瓶水，就這麼踏實。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-05.jpg" alt="ISSUE 05 下一段路換新車陪 銀色休旅交車封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-05.jpg" alt="ISSUE 05 下一段路換新車陪 銀色休旅交車封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 05 · JOURNEY</small><strong>下一段路，換新車陪</strong><span>銀色休旅實地交車・踏實交託</span></div>
             </button>
 
             <button type="button" class="issue-card" data-issue="ISSUE 06" data-img="./assets/deliveries/delivery-06.jpg" data-cap="ISSUE 06｜四張笑臉，一台新車 — 雙色方正廂型配上大紅彩球，今天的主角是它。">
-              <div class="issue-cover"><img src="./assets/deliveries/delivery-06.jpg" alt="ISSUE 06 四張笑臉一台新車 J SPACE 交車封面" loading="lazy" /></div>
+              <div class="issue-cover"><img src="./assets/deliveries/delivery-06.jpg" alt="ISSUE 06 四張笑臉一台新車 J SPACE 交車封面" loading="lazy" width="819" height="1024" /></div>
               <div class="issue-cap"><small>ISSUE 06 · DRIVE</small><strong>四張笑臉，一台新車</strong><span>交車日合照特輯・感謝信任</span></div>
             </button>
           </div>
@@ -1522,7 +1525,7 @@
         <div class="conv-box">
           <div>
             <span class="sec-num">06 / START A CONVERSATION</span>
-            <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="DonDon 與耶耶開心微笑" loading="lazy" /></span><h2 style="margin:0;">你的下一台車，從一次對話開始。</h2></div>
+            <div class="sec-head-ip"><span class="ip-badge"><img src="./assets/ip/dondon-yeye-laugh.webp" alt="DonDon 與耶耶開心微笑" loading="lazy" width="400" height="400" /></span><h2 style="margin:0;">你的下一台車，從一次對話開始。</h2></div>
             <p>不用急著決定，也不會有壓力推銷。把你在看哪 1–2 台、預算與有沒有 10 年舊車告訴我，我先把條件與落地總價算給你看。</p>
             <div class="conv-actions">
               <a class="btn btn-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我想諮詢選車與 2026 補助試算！" target="_blank" rel="noopener noreferrer" data-track-cta="footer_line_cta">LINE 免費試算 →</a>
@@ -1542,7 +1545,7 @@
           </div>
 
           <div class="qr-box">
-            <img src="https://qr-official.line.me/gs/M_777mkmoa_GW.png?oat_content=qr" onerror="this.onerror=null;this.src='./assets/line-qr.png';" alt="董宸翔官方 LINE QR Code" />
+            <img src="https://qr-official.line.me/gs/M_777mkmoa_GW.png?oat_content=qr" onerror="this.onerror=null;this.src='./assets/line-qr.png';" alt="董宸翔官方 LINE QR Code"  loading="lazy" decoding="async" width="180" height="180" />
             <strong>@777mkmoa</strong>
             <small>掃碼加入・免費書面試算</small>
           </div>
@@ -2048,11 +2051,15 @@
           }
         }, { passive: true });
 
-        // 首屏 LCP 完成後空閒預載第 2–4 幕圖片，確保切換零閃爍且零影響初始載入
-        window.addEventListener('load', () => {
-          const preloadRest = () => { [1, 2, 3].forEach(hydrateSlideLayer); };
-          if ('requestIdleCallback' in window) requestIdleCallback(preloadRest, { timeout: 2000 });
-          else setTimeout(preloadRest, 1200);
+        // 使用者首次互動（滑動／點擊／按鍵）時再預載第 2–4 幕圖片，不佔用首屏網路流量
+        let restPreloaded = false;
+        const preloadRestOnce = () => {
+          if (restPreloaded) return;
+          restPreloaded = true;
+          [1, 2, 3].forEach(hydrateSlideLayer);
+        };
+        ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+          window.addEventListener(evt, preloadRestOnce, { once: true, passive: true });
         });
       }
 

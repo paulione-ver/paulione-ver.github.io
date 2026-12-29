@@ -93,6 +93,7 @@
     if (p.indexOf('/trim-ladder') !== -1) return '三菱加價階梯';
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
+    if (p.indexOf('/guides/trade-van-buying-guide') !== -1) return '攻略：水電裝潢工班選車懶人包';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
     if (p.indexOf('/guides/hidden-car-costs') !== -1) return '攻略：買車額外費用';
     if (p.indexOf('/how-big-car-do-you-need') !== -1) return '攻略：車要買多大';
@@ -670,6 +671,8 @@
       const link = document.createElement('link');
       link.id = 'ddUiPolishCss';
       link.rel = 'stylesheet';
+      link.media = 'print';
+      link.onload = function () { this.media = 'all'; };
       link.href = cssHref;
       document.head.appendChild(link);
     }
@@ -872,6 +875,14 @@
             condition: '各產險公司自負額、限定駕駛人與颱風洪水附加條款細節依實際要保書為準',
             cycle: '每季覆核一次',
             expires: '2027-06-30'
+          },
+          {
+            match: '/guides/trade-van-buying-guide',
+            updated: '2026-12-29',
+            source: '中華三菱店內車價速見表（J SPACE 2026/6/4、ZINGER 2026/7、Delica 2026/9）',
+            condition: 'Delica 為末端參考價（含防鏽／售服／經銷配件）；改裝帆布架、尾門與企業稅務扣抵依實際核定為準',
+            cycle: '原廠規格或速見表異動時更新',
+            expires: PROMO.validUntil
           }
         ];
 
