@@ -251,27 +251,28 @@
 
       if (isFanCore) {
         if (stageW < 520) {
-          // 手機版：核心柱在左側約 24%，主角扇葉展開寬度佔約 64%
-          cardW = Math.max(205, Math.min(238, Math.round(stageW * 0.64)));
-          cardH = Math.round(cardW * 0.62);
-          hubOffsetX = 16;
-          hubZ = -60;
-          shell.style.setProperty('--fan-axis-x', '25%');
-          shell.style.setProperty('--fan-pillar-h', Math.round(cardH + 46) + 'px');
+          // 手機版：核心柱靠左 13%，主角去背車扇葉佔舞台寬度約 78%（視覺佔屏 75–80%）
+          cardW = Math.max(248, Math.min(340, Math.round(stageW * 0.78)));
+          cardH = Math.round(cardW * 0.66);
+          hubOffsetX = 11;
+          hubZ = -18;
+          shell.style.setProperty('--fan-axis-x', '13%');
+          shell.style.setProperty('--fan-pillar-h', Math.round(cardH + 44) + 'px');
         } else if (stageW < 860) {
-          cardW = Math.round(Math.min(340, stageW * 0.46));
-          cardH = Math.round(cardW * 0.61);
-          hubOffsetX = 20;
-          hubZ = -80;
-          shell.style.setProperty('--fan-axis-x', '36%');
-          shell.style.setProperty('--fan-pillar-h', Math.round(cardH + 54) + 'px');
+          cardW = Math.round(Math.min(540, stageW * 0.68));
+          cardH = Math.round(cardW * 0.6);
+          hubOffsetX = 16;
+          hubZ = -28;
+          shell.style.setProperty('--fan-axis-x', '20%');
+          shell.style.setProperty('--fan-pillar-h', Math.round(cardH + 50) + 'px');
         } else {
-          cardW = 400;
-          cardH = 244;
-          hubOffsetX = 24;
-          hubZ = -95;
-          shell.style.setProperty('--fan-axis-x', '38%');
-          shell.style.setProperty('--fan-pillar-h', '298px');
+          // 桌機版：核心柱在 22%，主角去背車扇葉寬度達 68%（視覺佔屏 70–75%）
+          cardW = Math.min(760, Math.round(stageW * 0.68));
+          cardH = Math.min(340, Math.round(cardW * 0.5));
+          hubOffsetX = 20;
+          hubZ = -32;
+          shell.style.setProperty('--fan-axis-x', '22%');
+          shell.style.setProperty('--fan-pillar-h', Math.round(cardH + 52) + 'px');
         }
 
         shell.style.setProperty('--fan-hub-z', hubZ + 'px');
@@ -401,6 +402,7 @@
         const worldDeg = i * stepDeg + currentAngle;
         const rad = (worldDeg * Math.PI) / 180;
         const cosVal = Math.cos(rad); // 1 = 正面平展面對觀眾, -1 = 180° 反向
+        const sinVal = Math.sin(rad); // < 0 表示往鏡頭前方伸出
 
         if (cosVal > bestScore) {
           bestScore = cosVal;
@@ -409,20 +411,28 @@
 
         const el = slideEls[i];
         if (isFanCore) {
-          // 核心風扇：正前方扇葉最清晰明亮，其餘放射扇葉保留立體層次而不搶戲
+          const isFront = cosVal > 0.86;
+          // 位於鏡頭前側的非焦點扇葉淡化為輕量殘影且不阻擋主角點擊，避免遮住主角車頭
+          const isFrontOccluding = !isFront && sinVal < -0.18 && cosVal > -0.2;
           const focusWeight = (cosVal + 1) / 2; // 0 ~ 1
-          const opacity = 0.34 + focusWeight * 0.66;
+          const opacity = isFront
+            ? 1
+            : isFrontOccluding
+              ? 0.14
+              : 0.28 + focusWeight * 0.42;
           const brightness = 0.66 + focusWeight * 0.34;
           el.style.opacity = opacity.toFixed(3);
-          el.style.filter = cosVal > 0.92 ? 'none' : `brightness(${brightness.toFixed(2)})`;
-          el.style.zIndex = String(Math.round(focusWeight * 100));
-          el.classList.toggle('is-front', cosVal > 0.86);
+          el.style.filter = isFront ? 'none' : `brightness(${brightness.toFixed(2)})`;
+          el.style.zIndex = String(isFront ? 120 : Math.round(focusWeight * 80));
+          el.style.pointerEvents = isFrontOccluding ? 'none' : 'auto';
+          el.classList.toggle('is-front', isFront);
         } else {
           const opacity = 0.24 + ((cosVal + 1) / 2) * 0.76;
           const brightness = 0.62 + ((cosVal + 1) / 2) * 0.38;
           el.style.opacity = opacity.toFixed(3);
           el.style.filter = cosVal > 0.94 ? 'none' : `brightness(${brightness.toFixed(2)})`;
           el.style.zIndex = String(Math.round((cosVal + 1) * 100));
+          el.style.pointerEvents = 'auto';
           el.classList.toggle('is-front', cosVal > 0.86);
         }
       }

@@ -218,9 +218,9 @@ body.elder-mode .dd-cyl-counter {
 /* ================= 3D 舞台共用容器 ================= */
 .dd-cyl-stage {
   position: relative;
-  height: 380px;
-  perspective: 1380px;
-  perspective-origin: 50% 46%;
+  height: 450px;
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,7 +230,7 @@ body.elder-mode .dd-cyl-counter {
   touch-action: pan-y;
   cursor: grab;
   outline: none;
-  margin: 4px -6px 0;
+  margin: 2px -10px 0;
 }
 
 .dd-cyl-stage:active,
@@ -305,6 +305,10 @@ body.elder-mode .dd-cyl-turntable-badge {
 .dd-cyl-shell[data-layout="fan-core"] .dd-cyl-turntable-wrap {
   left: var(--fan-axis-x, 38%);
   width: min(560px, 88%);
+}
+
+.dd-cyl-shell[data-layout="fan-core"] .dd-cyl-turntable-badge {
+  left: calc(50% + (50% - var(--fan-axis-x, 38%)));
 }
 
 .dd-core-scene {
@@ -473,17 +477,17 @@ body.elder-mode .dd-cyl-shell[data-layout="fan-core"] .dd-cyl-slide.is-cutout .d
 }
 
 .dd-cyl-shell[data-layout="fan-core"] .dd-cyl-slide.is-cutout .dd-cyl-card img {
-  width: 104%;
+  width: 108%;
   height: 100%;
-  margin-left: -2%;
+  margin-left: -4%;
   object-fit: contain;
-  padding: 20px 10px 26px;
+  padding: 10px 2px 16px;
   filter: drop-shadow(0 18px 18px rgba(2, 6, 16, 0.62));
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .dd-cyl-shell[data-layout="fan-core"] .dd-cyl-slide.is-cutout.is-front .dd-cyl-card img {
-  transform: translateY(-4px) scale(1.04);
+  transform: translateY(-2px) scale(1.06);
   filter: drop-shadow(0 24px 24px rgba(2, 6, 16, 0.78));
 }
 
@@ -962,30 +966,31 @@ body.elder-mode .dd-cyl-hint-line {
     padding: 20px 0 28px;
   }
   .dd-cyl-shell {
-    padding: 16px 14px 16px;
+    padding: 14px 10px 14px;
     border-radius: 18px;
   }
   .dd-cyl-stage {
-    height: 295px;
-    perspective: 1050px;
+    height: 320px;
+    perspective: 1120px;
+    margin: 2px -10px 0;
   }
   .dd-core-pillar {
-    width: 22px;
+    width: 18px;
   }
   .dd-core-pillar::before {
-    width: 34px;
-    height: 14px;
+    width: 28px;
+    height: 12px;
   }
   .dd-core-pillar::after {
-    width: 56px;
-    height: 20px;
+    width: 48px;
+    height: 18px;
   }
   .dd-cyl-turntable-wrap {
-    height: 60px;
+    height: 58px;
     bottom: 6px;
   }
   .dd-cyl-card-name {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
   .dd-cyl-pill {
     padding: 6px 11px;
