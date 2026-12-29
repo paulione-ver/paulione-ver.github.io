@@ -678,3 +678,196 @@ details.dd-freshness-bar.is-expired .dd-fr-recheck {
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 10px 22px rgba(41, 45, 42, 0.14);
 }
+
+/* 13. 零負擔 Lite YouTube Shorts 嵌入卡（點擊才載入 iframe，不拖慢首屏） */
+.dd-shorts-card {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: #FAF8F3;
+  border: 1px solid rgba(41, 45, 42, 0.12);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(41, 45, 42, 0.06);
+  color: #292D2A;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+@media (max-width: 720px) {
+  .dd-shorts-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+}
+.dd-lite-short {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1E2220;
+  border: 1.5px solid rgba(198, 155, 105, 0.48);
+  box-shadow: 0 14px 28px rgba(41, 45, 42, 0.16);
+  cursor: pointer;
+  margin: 0 auto;
+  padding: 0;
+  display: block;
+}
+.dd-lite-short img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+.dd-lite-short:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.95);
+}
+.dd-lite-short-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 28, 25, 0.22) 0%, rgba(24, 28, 25, 0.04) 42%, rgba(24, 28, 25, 0.78) 100%);
+  pointer-events: none;
+}
+.dd-lite-short-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(30, 34, 32, 0.80);
+  backdrop-filter: blur(8px);
+  color: #FAF8F3;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+.dd-lite-short-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.94);
+  border: 2px solid #C69B69;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+  pointer-events: none;
+}
+.dd-lite-short-play::after {
+  content: '';
+  display: block;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #292D2A;
+}
+.dd-lite-short:hover .dd-lite-short-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #FFFFFF;
+}
+.dd-lite-short-cap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  color: #FAF8F3;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+}
+.dd-lite-short iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.dd-shorts-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #846134;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.dd-shorts-info h3 {
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.28;
+  color: #292D2A;
+  margin: 0 0 10px;
+}
+.dd-shorts-info p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #545A56;
+  margin: 0 0 14px;
+}
+.dd-shorts-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.dd-shorts-chip {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #292D2A;
+  background: #FFFFFF;
+  border: 1px solid rgba(41, 45, 42, 0.12);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+.dd-shorts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+.dd-shorts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.dd-shorts-btn:active { transform: scale(0.97); }
+.dd-shorts-btn-dark {
+  background: #292D2A;
+  color: #F4F0E8;
+}
+.dd-shorts-btn-dark:hover { background: #1A1D1B; }
+.dd-shorts-btn-line {
+  background: #06C755;
+  color: #FFFFFF;
+}
+.dd-shorts-btn-line:hover { background: #05B14B; }
+.dd-shorts-btn-ghost {
+  background: #FFFFFF;
+  color: #292D2A;
+  border: 1px solid rgba(41, 45, 42, 0.2);
+}
+.dd-shorts-btn-ghost:hover { border-color: #C69B69; background: #F4F0E8; }

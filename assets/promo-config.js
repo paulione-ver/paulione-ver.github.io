@@ -523,6 +523,30 @@
       return;
     }
 
+    const shortEl = e.target.closest('.dd-lite-short[data-yt-id]');
+    if (shortEl && !shortEl.dataset.loaded) {
+      e.preventDefault();
+      const vid = shortEl.dataset.ytId;
+      const title = shortEl.dataset.ytTitle || 'DonDonCars Shorts';
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('allowfullscreen', '');
+      shortEl.dataset.loaded = '1';
+      shortEl.innerHTML = '';
+      shortEl.appendChild(iframe);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'video_embed_play', {
+          page_path: pagePath,
+          video_id: vid,
+          video_title: title.slice(0, 80)
+        });
+      }
+      return;
+    }
+
     const ladderTab = e.target.closest('.tab[data-id]');
     if (ladderTab && pagePath.indexOf('trim-ladder') !== -1) {
       window.gtag('event', 'trim_ladder_view_car', {
@@ -639,8 +663,8 @@
   (function initUiPolish() {
     const selfScript = document.querySelector('script[src*="promo-config.js"]');
     const cssHref = selfScript
-      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css?v=20261228v4')
-      : '/assets/ui-polish.css?v=20261228v4';
+      ? selfScript.getAttribute('src').replace(/promo-config\.js(\?.*)?$/, 'ui-polish.css?v=20261229v1')
+      : '/assets/ui-polish.css?v=20261229v1';
     if (!document.getElementById('ddUiPolishCss')) {
       const link = document.createElement('link');
       link.id = 'ddUiPolishCss';
