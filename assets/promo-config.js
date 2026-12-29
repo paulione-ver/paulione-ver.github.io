@@ -92,6 +92,7 @@
     if (p.indexOf('/suv-compare') !== -1) return '跨品牌休旅比較';
     if (p.indexOf('/trim-ladder') !== -1) return '三菱加價階梯';
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
+    if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
     if (p.indexOf('/guides/hidden-car-costs') !== -1) return '攻略：買車額外費用';
     if (p.indexOf('/how-big-car-do-you-need') !== -1) return '攻略：車要買多大';
@@ -863,6 +864,14 @@
             condition: '表列為末端參考售價（含防鏽／售服／經銷配件），訂作與特殊車型交期另確認',
             cycle: '每月隨領牌專案更新',
             expires: PROMO.validUntil
+          },
+          {
+            match: '/guides/car-body-insurance',
+            updated: '2026-12-29',
+            source: '台灣汽車車體損失險（甲／乙／丙式）保單條款與新車投保實務整理',
+            condition: '各產險公司自負額、限定駕駛人與颱風洪水附加條款細節依實際要保書為準',
+            cycle: '每季覆核一次',
+            expires: '2027-06-30'
           }
         ];
 
