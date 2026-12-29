@@ -422,6 +422,8 @@
           title: '🔧 水電工程・室內設計・裝潢工班推薦配置',
           desc: '載機具、長梯、管材又要載師傅跑工地，最關鍵是「不怕淋雨、好請會開自排的師傅、市區工地地下室進得去」。',
           lineMsg: '宸翔您好！我們是水電／裝潢／室內設計團隊，想評估工班載料＋載人的商用車報價！',
+          guideHref: '../guides/trade-van-buying-guide/',
+          guideLabel: '看完整《水電裝潢・室內設計採購 5 大避坑懶人包》→',
           cars: [
             { tag: '工班載人首選・自排＋盲點', name: 'Delica 得利卡 8 人自排（TS368）', price: '83.3 萬（末端參考價）', desc: '一台直接載完工班師傅與工具，補齊自排、定速與 BSW/RCTA 側後方盲點，倒車出工地巷子更安心。', watch: '2.4L 僅適用汰舊 5 萬；若需小客車登記看 TS363（88.3 萬訂作）。' },
             { tag: '防雨載料甜蜜點・8AT＋Level 2', name: 'J SPACE 5 人廂車（CQ335）', price: '64.3 萬', desc: '工具鎖在車廂不怕淋雨失竊，載重 815kg，8AT 自排＋完整 Level 2 跑國道跨縣市案場超省力。', watch: '車高約 1.96m，進低矮老大樓地下室前要先確認限高。' },
@@ -504,7 +506,8 @@
                 <div class="ic-watch">💡 先講清楚：${c.watch}</div>
               </div>
             `).join('')}
-          </div>`;
+          </div>
+          ${d.guideHref ? `<div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;"><span style="font-size:0.84rem; color:var(--ink-muted); font-weight:700;">📘 延伸深度專文（含地下室限高、5 大實戰坑與 20 秒選車速配器）</span><a class="btn btn-dark" style="padding:9px 16px; font-size:0.82rem;" href="${d.guideHref}">${d.guideLabel}</a></div>` : ''}`;
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'b2b_industry_select', { industry: key });
         }
