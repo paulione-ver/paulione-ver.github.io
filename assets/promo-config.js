@@ -671,6 +671,8 @@
       const link = document.createElement('link');
       link.id = 'ddUiPolishCss';
       link.rel = 'stylesheet';
+      link.media = 'print';
+      link.onload = function () { this.media = 'all'; };
       link.href = cssHref;
       document.head.appendChild(link);
     }
