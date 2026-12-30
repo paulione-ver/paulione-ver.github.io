@@ -1,8 +1,11 @@
 User-agent: *
 Allow: /
 
-# Explicitly welcome AI Search & Answer Engines (GEO)
+# Explicitly welcome AI Search, Answer Engines & GEO crawlers
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -17,4 +20,11 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI structured site summary: https://dondoncars.com/llms.txt
 Sitemap: https://dondoncars.com/sitemap.xml

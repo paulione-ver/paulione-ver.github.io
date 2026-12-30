@@ -94,6 +94,7 @@
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/car-liability-insurance') !== -1) return '攻略：強制險第三責任險超額險';
+    if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓試算';
     if (p.indexOf('/guides/trade-van-buying-guide') !== -1) return '攻略：水電裝潢工班選車懶人包';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
     if (p.indexOf('/guides/hidden-car-costs') !== -1) return '攻略：買車額外費用';
@@ -882,6 +883,14 @@
             updated: '2026-12-30',
             source: '台灣《強制汽車責任保險給付標準》・各產險第三人責任險與超額責任險實務條款整理',
             condition: '強制險法定給付上限為醫療 20 萬／死殘 200 萬；第三人與超額責任險額度、是否含乘客及保費以各產險要保書為準',
+            cycle: '每季覆核一次',
+            expires: '2027-06-30'
+          },
+          {
+            match: '/guides/car-loan-vs-cash',
+            updated: '2026-12-31',
+            source: '台灣新車分期本息均攤（PMT）標準公式與購車財務規劃實務整理',
+            condition: '試算器預設數值僅供公式示範；實際空車折讓、原廠補貼息、核貸年利率、動保設定費與綁約違約金依銀行／原廠當月核定為準',
             cycle: '每季覆核一次',
             expires: '2027-06-30'
           },
