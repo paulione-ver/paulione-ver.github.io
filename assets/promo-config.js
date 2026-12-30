@@ -92,6 +92,7 @@
     if (p.indexOf('/suv-compare') !== -1) return '跨品牌休旅比較';
     if (p.indexOf('/trim-ladder') !== -1) return '三菱加價階梯';
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
+    if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/trade-van-buying-guide') !== -1) return '攻略：水電裝潢工班選車懶人包';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
@@ -883,6 +884,14 @@
             condition: 'Delica 為末端參考價（含防鏽／售服／經銷配件）；改裝帆布架、尾門與企業稅務扣抵依實際核定為準',
             cycle: '原廠規格或速見表異動時更新',
             expires: PROMO.validUntil
+          },
+          {
+            match: '/guides/car-loan-vs-cash',
+            updated: '2026-12-30',
+            source: '台灣銀行車貸本息平均攤還標準公式與新車分期／動保設定實務整理',
+            condition: '試算器數值僅依使用者輸入假設計算；實際核貸利率、設定費、綁約期與當月折讓專案以各銀行及車廠公告為準',
+            cycle: '每季覆核一次',
+            expires: '2027-06-30'
           }
         ];
 
