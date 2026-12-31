@@ -94,6 +94,7 @@
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/car-liability-insurance') !== -1) return '攻略：強制險第三責任險超額險';
+    if (p.indexOf('/guides/new-car-delivery-checklist') !== -1) return '攻略：新車交車18項驗車清單';
     if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓試算';
     if (p.indexOf('/guides/trade-van-buying-guide') !== -1) return '攻略：水電裝潢工班選車懶人包';
     if (p.indexOf('/guides/dec-vs-jan-plate') !== -1) return '攻略：12月vs1月領牌';
@@ -901,6 +902,14 @@
             condition: 'Delica 為末端參考價（含防鏽／售服／經銷配件）；改裝帆布架、尾門與企業稅務扣抵依實際核定為準',
             cycle: '原廠規格或速見表異動時更新',
             expires: PROMO.validUntil
+          },
+          {
+            match: '/guides/new-car-delivery-checklist',
+            updated: '2026-12-31',
+            source: '台灣新車領牌交車流程與跨品牌實務點交檢核清單整理',
+            condition: '適用於各品牌新車交車現場；配備、隔熱紙乾燥天數與點交細項依各車廠及經銷商實際規範為準',
+            cycle: '每季覆核一次',
+            expires: '2027-06-30'
           }
         ];
 
