@@ -33,7 +33,7 @@
       hasYearEndGift: true,       // 是否有當月領牌交車禮
       giftLabel: '當月限時交車禮（掃拖機或等值專案折抵，依領牌月份公告為準）',
       giftCashBase: 8000,         // 改折現之估算基準
-      specialTrimAvailable: true  // 限量特仕車是否當月供應中
+      specialTrimAvailable: false  // 限量特仕車已無供應
     }
   };
 
