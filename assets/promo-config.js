@@ -877,7 +877,9 @@
             source: '台灣汽車車體損失險（甲／乙／丙式）保單條款與新車投保實務整理',
             condition: '各產險公司自負額、限定駕駛人與颱風洪水附加條款細節依實際要保書為準',
             cycle: '每季覆核一次',
-            expires: '2027-06-30'
+            expires: '2027-06-30',
+            latestUrl: '/guides/',
+            latestLabel: '看全部購車知識專欄'
           },
           {
             match: '/guides/car-liability-insurance',
@@ -885,7 +887,9 @@
             source: '台灣《強制汽車責任保險給付標準》・各產險第三人責任險與超額責任險實務條款整理',
             condition: '強制險法定給付上限為醫療 20 萬／死殘 200 萬；第三人與超額責任險額度、是否含乘客及保費以各產險要保書為準',
             cycle: '每季覆核一次',
-            expires: '2027-06-30'
+            expires: '2027-06-30',
+            latestUrl: '/guides/',
+            latestLabel: '看全部購車知識專欄'
           },
           {
             match: '/guides/car-loan-vs-cash',
@@ -893,7 +897,9 @@
             source: '台灣新車分期本息均攤（PMT）標準公式與購車財務規劃實務整理',
             condition: '試算器預設數值僅供公式示範；實際空車折讓、原廠補貼息、核貸年利率、動保設定費與綁約違約金依銀行／原廠當月核定為準',
             cycle: '每季覆核一次',
-            expires: '2027-06-30'
+            expires: '2027-06-30',
+            latestUrl: '/pick/',
+            latestLabel: '30 秒試算你的預算車款 →'
           },
           {
             match: '/guides/trade-van-buying-guide',
@@ -901,7 +907,9 @@
             source: '中華三菱店內車價速見表（J SPACE 2026/6/4、ZINGER 2026/7、Delica 2026/9）',
             condition: 'Delica 為末端參考價（含防鏽／售服／經銷配件）；改裝帆布架、尾門與企業稅務扣抵依實際核定為準',
             cycle: '原廠規格或速見表異動時更新',
-            expires: PROMO.validUntil
+            expires: PROMO.validUntil,
+            latestUrl: '/commercial-fleet/',
+            latestLabel: '前往商用車・企業採購專區 →'
           },
           {
             match: '/guides/new-car-delivery-checklist',
@@ -909,7 +917,52 @@
             source: '台灣新車領牌交車流程與跨品牌實務點交檢核清單整理',
             condition: '適用於各品牌新車交車現場；配備、隔熱紙乾燥天數與點交細項依各車廠及經銷商實際規範為準',
             cycle: '每季覆核一次',
-            expires: '2027-06-30'
+            expires: '2027-06-30',
+            latestUrl: '/guides/',
+            latestLabel: '看全部購車知識專欄'
+          },
+          {
+            match: '/guides/dec-vs-jan-plate',
+            updated: '2026-12-20',
+            source: '2026 年底／2027 年初台灣新車領牌實務、牌照稅燃料費與年式折舊整理',
+            condition: '跨年領牌邏輯與稅費計算方式屬常青觀念；實際年底／年初促銷條件依當月公告為準',
+            cycle: '每年 Q4 覆核更新',
+            expires: '2026-12-31',
+            archived: true,
+            archiveLabel: '2026 年底歷史時節存檔（觀念常青・促銷已跨月）',
+            evergreenNote: '本篇為 2026 年底跨年領牌專題存檔，保留原網址供長尾查詢與觀念參考；最新月份優惠與選車請直接前往下方常青專區。',
+            latestUrl: '/pick/',
+            latestLabel: '30 秒找最新適合車款 →'
+          },
+          {
+            match: '/guides/hidden-car-costs',
+            updated: '2026-12-25',
+            source: '台灣新車落地費用（領牌規費、牌照燃料稅、保險、選配）實務整理',
+            condition: '規費與稅金依監理所與財政部現行標準；實際保險與配件金額依車主條件調整',
+            cycle: '每季覆核一次',
+            expires: '2027-06-30',
+            latestUrl: '/pick/',
+            latestLabel: '30 秒試算你的預算車款 →'
+          },
+          {
+            match: '/how-big-car-do-you-need',
+            updated: '2026-12-25',
+            source: '台灣常見停車格尺碼與市售休旅／家庭用車實測空間整理',
+            condition: '機械車位與老舊社區限高／限寬請以現場實測為準',
+            cycle: '每半年覆核一次',
+            expires: '2027-06-30',
+            latestUrl: '/suv-compare/',
+            latestLabel: '看 26 款休旅尺碼排行 →'
+          },
+          {
+            match: '/commercial-fleet',
+            updated: '2026-12-25',
+            source: '中華三菱商用車（J SPACE / 得利卡 / ZINGER）與冷凍／福祉車改裝實務',
+            condition: '企業採購折讓、冷機／福祉改裝交期與補助依登記身分與當月配額核定',
+            cycle: '每月隨專案與交期更新',
+            expires: PROMO.validUntil,
+            latestUrl: '/commercial-fleet/',
+            latestLabel: 'LINE 索取本月商用報價 →'
           }
         ];
 
@@ -917,17 +970,38 @@
         if (!meta) return;
 
         const expTs = Date.parse(meta.expires + 'T23:59:59+08:00');
-        const expired = Number.isFinite(expTs) ? Date.now() > expTs : PROMO.isExpired;
+        const expired = Boolean(meta.archived) || (Number.isFinite(expTs) ? Date.now() > expTs : PROMO.isExpired);
+
+        const latestUrl = meta.latestUrl || '/pick/';
+        const latestLabel = meta.latestLabel || '前往最新常青選車工具 →';
+        const archiveLabel = meta.archiveLabel || '歷史資料存檔（已跨月／供長尾參考）';
+        const evergreenNote =
+          meta.evergreenNote ||
+          '本頁包含過去月份的車價、掛牌或檔期紀錄，保留原網址供長尾查詢與觀念對照；最新月份條件與現車配額請前往最新常青專區或加 LINE 核對。';
+
+        const archiveBannerHtml = expired
+          ? '<div class="dd-archive-banner" role="note" aria-label="歷史資料存檔提示">' +
+              '<div class="dd-ab-main">' +
+                '<span class="dd-ab-badge">🗂️ ' + archiveLabel + '</span>' +
+                '<p class="dd-ab-text">' + evergreenNote + '</p>' +
+              '</div>' +
+              '<div class="dd-ab-actions">' +
+                '<a class="dd-ab-btn dd-ab-btn-primary" href="' + latestUrl + '">' + latestLabel + '</a>' +
+                '<a class="dd-ab-btn dd-ab-btn-line" href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我剛看了網站上的歷史存檔頁面，想確認最新月份的條件與現車！" target="_blank" rel="noopener noreferrer">LINE 核對最新條件</a>' +
+              '</div>' +
+            '</div>'
+          : '';
 
         const wrap = document.createElement('section');
         wrap.className = 'dd-freshness-wrap';
         wrap.setAttribute('aria-label', '資料可信度與更新聲明');
         wrap.innerHTML =
-          '<details class="dd-freshness-bar' + (expired ? ' is-expired' : '') + '" id="ddFreshnessBar"' + (expired ? ' open' : '') + '>' +
+          archiveBannerHtml +
+          '<details class="dd-freshness-bar' + (expired ? ' is-expired' : '') + '" id="ddFreshnessBar">' +
             '<summary class="dd-fr-summary">' +
               '<span class="dd-fr-left">' +
                 '<span>📋 資料更新：' + meta.updated + '</span>' +
-                '<span class="dd-fr-status">' + (expired ? '⚠ 已跨月・請重新確認' : '✓ 本月已核對') + '</span>' +
+                '<span class="dd-fr-status">' + (expired ? '🗂️ 歷史存檔・請核對最新' : '✓ 本月已核對') + '</span>' +
               '</span>' +
               '<span class="dd-fr-toggle">來源與適用條件</span>' +
             '</summary>' +
@@ -938,7 +1012,7 @@
                 '<div class="dd-fr-item"><b>適用條件</b>' + meta.condition + '</div>' +
                 '<div class="dd-fr-item dd-fr-recheck"><b>是否需要重新確認</b>' +
                   (expired
-                    ? '本頁專案可能已過期，請先 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我看到網站上的資料已跨月，想請你幫我確認最新月份的車價與領牌條件！" target="_blank" rel="noopener noreferrer">LINE 核對本月最新條件</a>。'
+                    ? '本頁專案為歷史紀錄，請先 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我看到網站上的資料已跨月，想請你幫我確認最新月份的車價與領牌條件！" target="_blank" rel="noopener noreferrer">LINE 核對本月最新條件</a>。'
                     : '牌價與規格已核對；實車現車配額與個人減徵資格可隨時 <a href="' + window.LINE_OFFICIAL_URL + '" data-line-msg="宸翔您好！我想核對本頁車款的最新領牌條件與貨物稅減徵資格！" target="_blank" rel="noopener noreferrer">LINE 確認</a>。') +
                 '</div>' +
               '</div>' +

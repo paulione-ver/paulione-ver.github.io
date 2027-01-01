@@ -284,6 +284,81 @@ details.dd-freshness-bar.is-expired .dd-fr-recheck {
   .dd-fr-grid { grid-template-columns: 1fr; }
 }
 
+/* 10b. 過期／歷史長尾內容存檔橫幅與最新導流卡 */
+.dd-archive-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fdf8ee 0%, #f6efe2 100%);
+  border: 1px solid rgba(198, 155, 105, 0.45);
+  border-left: 4px solid #c69b69;
+  box-shadow: 0 6px 18px rgba(41, 45, 42, 0.06);
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.dd-ab-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.dd-ab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #7d5b2e;
+  background: rgba(198, 155, 105, 0.18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+.dd-ab-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #3f4440;
+}
+.dd-ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dd-ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.dd-ab-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+.dd-ab-btn-primary {
+  background: #292d2a;
+  color: #faf8f3;
+}
+.dd-ab-btn-line {
+  background: #06c755;
+  color: #ffffff;
+}
+@media (max-width: 640px) {
+  .dd-archive-banner { padding: 11px 13px; }
+  .dd-ab-actions { width: 100%; }
+  .dd-ab-btn { flex: 1 1 auto; text-align: center; }
+}
+
 /* 11. 桌機滑鼠拖曳滑動與橫向選單友善體驗 */
 .dd-hscroll-ready {
   cursor: grab;
