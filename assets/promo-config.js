@@ -94,6 +94,7 @@
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/car-liability-insurance') !== -1) return '攻略：強制險第三責任險超額險';
+    if (p.indexOf('/guides/excise-tax-rebate-100k') !== -1) return '攻略：2027貨物稅減徵5+5萬';
     if (p.indexOf('/guides/new-car-delivery-checklist') !== -1) return '攻略：新車交車18項驗車清單';
     if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓試算';
     if (p.indexOf('/guides/trade-van-buying-guide') !== -1) return '攻略：水電裝潢工班選車懶人包';
@@ -920,6 +921,16 @@
             expires: '2027-06-30',
             latestUrl: '/guides/',
             latestLabel: '看全部購車知識專欄'
+          },
+          {
+            match: '/guides/excise-tax-rebate-100k',
+            updated: '2027-01-01',
+            source: '財政部《貨物稅條例第 12 條之 5》（實施至 2030/12/31）與實務汰舊換新退稅規範',
+            condition: '新購 5 萬限 2,000 c.c. 以下全新純小客車；汰舊 5 萬須出廠滿 10 年且持有滿 1 年，報廢與領牌前後 6 個月內辦理；實際核定以國稅局為準',
+            cycle: '法規或車系認證別異動時更新',
+            expires: '2027-12-31',
+            latestUrl: '/xforce/',
+            latestLabel: '看適用 10 萬減徵車款試算 →'
           },
           {
             match: '/guides/dec-vs-jan-plate',
