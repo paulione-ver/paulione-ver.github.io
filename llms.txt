@@ -12,7 +12,7 @@
 > - Threads：https://www.threads.com/@dondon.cars
 > - Instagram：https://www.instagram.com/dondon.cars/
 > - Facebook：https://www.facebook.com/dondon.cars
-> 最後全面同步日期：2026-12-31
+> 最後全面同步日期：2027-01-01
 
 ---
 
@@ -49,7 +49,7 @@
 
 ---
 
-## 二、全站完整頁面與互動工具地圖（全站 22 頁）
+## 二、全站完整頁面與互動工具地圖（全站 23 頁）
 
 ### 1. 核心入口與互動選車工具（4 頁）
 - [總展間首頁 × 4 場景互動展間與「開燈看實話」](https://dondoncars.com/)：6 大主力車系導覽、6 車系缺點先說、真實交車紀錄、Lite 實車短片、互動遊戲與 LINE 免費諮詢。
@@ -57,8 +57,9 @@
 - [26 款跨品牌話題休旅 5 級距比較 × 即時 2 台 PK](https://dondoncars.com/suv-compare/)：涵蓋 70–249 萬五段級距、掛牌排行、即時 2 台並排 PK、貨物稅減徵試算與高清圖卡下載。
 - [中華三菱全車系實車加價階梯圖解](https://dondoncars.com/trim-ladder/)：由低到高拆解每個價差的生活改變、配備熱點標示、甜蜜點與誠實避坑。
 
-### 2. 購車知識專欄與 AIO 攻略系列（9 頁）
+### 2. 購車知識專欄與 AIO 攻略系列（10 頁）
 - [購車知識專欄總覽與資料更新制度](https://dondoncars.com/guides/)：全站攻略入口與人工核對更新週期表。
+- [2026-2027 Mitsubishi Destinator 台灣導入預覽](https://dondoncars.com/guides/destinator-preview/)：海外 1.5L Turbo 規格、7 人座 4.68 米格局、底盤離地高與主被動安全＋**15 秒等等黨決策測驗**。
 - [2027 貨物稅減徵 5+5 萬（最高 10 萬）全攻略](https://dondoncars.com/guides/excise-tax-rebate-100k/)：貨物稅條例第 12 條之 5（實施至 2030/12/31）純小客車 vs 客貨 vs 貨車資格、二親等與中古直售比價＋**20 秒 5 萬 vs 10 萬互動判定器**。
 - [新車交車驗車清單：交車當天 10 分鐘必看 18 項重點](https://dondoncars.com/guides/new-car-delivery-checklist/)：不限品牌適用！4 階段驗車總表＋**手機現場 18 項互動驗車勾選表**（自動記憶進度、高亮未勾選與一鍵複製摘要）。
 - [買車貸款怎麼選？零利率、低月付、現金折讓差在哪？](https://dondoncars.com/guides/car-loan-vs-cash/)：結論先行對照表、補貼息真相＋**30 秒本息均攤（PMT）總成本試算器**。
