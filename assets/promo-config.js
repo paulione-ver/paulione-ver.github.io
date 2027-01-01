@@ -94,6 +94,7 @@
     if (p.indexOf('/pick') !== -1) return '30 秒單手找車';
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/car-liability-insurance') !== -1) return '攻略：強制險第三責任險超額險';
+    if (p.indexOf('/guides/destinator-preview') !== -1) return '前瞻：Mitsubishi Destinator 7人座解析';
     if (p.indexOf('/guides/excise-tax-rebate-100k') !== -1) return '攻略：2027貨物稅減徵5+5萬';
     if (p.indexOf('/guides/new-car-delivery-checklist') !== -1) return '攻略：新車交車18項驗車清單';
     if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓試算';
@@ -944,6 +945,16 @@
             evergreenNote: '本篇為 2026 年底跨年領牌專題存檔，保留原網址供長尾查詢與觀念參考；最新月份優惠與選車請直接前往下方常青專區。',
             latestUrl: '/pick/',
             latestLabel: '30 秒找最新適合車款 →'
+          },
+          {
+            match: '/guides/destinator-preview',
+            updated: '2027-01-01',
+            source: 'Mitsubishi Motors 海外（印尼／菲律賓／東協）公開型錄規格・ASEAN NCAP 評等・中華汽車 2026/11/19 法說會公開資訊',
+            condition: '本頁數據皆為海外公開規格，台灣實際導入時程、編成配備與建議售價一律以中華三菱總代理正式公告為準',
+            cycle: '總代理有新公告時即時更新',
+            expires: '2027-06-30',
+            latestUrl: '/suv-compare/',
+            latestLabel: '先看 26 款休旅現車比較 →'
           },
           {
             match: '/guides/hidden-car-costs',
