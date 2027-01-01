@@ -740,6 +740,11 @@
 
     /* ===== 03 / TRANSPARENT PRICING & TOOLS ===== */
     .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .tool-card.featured {
+      grid-column: 1 / -1;
+      border-color: rgba(198, 155, 105, 0.55);
+      background: linear-gradient(135deg, #FAF8F3 0%, #F4ECDF 100%);
+    }
     @media (max-width: 820px) { .tools-grid { grid-template-columns: 1fr; } }
     .social-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .social-pill {
@@ -1067,6 +1072,7 @@
         <a class="nav-link" href="./trim-ladder/">加價階梯</a>
         <a class="nav-link" href="./pick/">30 秒找車</a>
         <a class="nav-link" href="https://game.dondoncars.com/?from=site_nav" target="_blank" rel="noopener noreferrer" data-game-placement="nav_desktop">🎮 開車小遊戲</a>
+        <a class="nav-link" href="https://game.dondoncars.com/quest/?from=site_nav" target="_blank" rel="noopener noreferrer" data-game-placement="quest_nav_desktop">🐾 交車任務</a>
         <a class="nav-link" href="./guides/">購車知識</a>
       </nav>
 
@@ -1081,6 +1087,7 @@
       <div class="drawer-grid">
         <a class="drawer-link gold" href="./pick/">⚡ 30 秒找車</a>
         <a class="drawer-link gold" href="./suv-compare/">🏆 26 款休旅比較</a>
+        <a class="drawer-link gold" href="https://game.dondoncars.com/quest/?from=site_nav" target="_blank" rel="noopener noreferrer" data-game-placement="quest_nav_mobile">🐾 交車任務（新）</a>
         <a class="drawer-link gold" href="https://game.dondoncars.com/?from=site_nav" target="_blank" rel="noopener noreferrer" data-game-placement="nav_mobile">🎮 開車小遊戲</a>
         <a class="drawer-link gold" href="./commercial-fleet/">🚚 商用／企業採購</a>
         <a class="drawer-link gold" href="./trim-ladder/">📊 加價階梯圖解</a>
@@ -1390,6 +1397,13 @@
             <p>看規格前先輕鬆玩一把！開車闖關解鎖 XFORCE 與 Outlander 隱藏資訊，破關可直接帶著成績找 DonDon 聊車。</p>
             <span class="tool-cta">立即開玩挑戰 →</span>
           </a>
+
+          <a class="tool-card featured" href="https://game.dondoncars.com/quest/?from=site_tools" target="_blank" rel="noopener noreferrer" data-game-placement="quest_home_tools">
+            <span class="tool-idx">TOOL 05 · NEW 互動體驗</span>
+            <h3>🐾 DonDon 交車任務｜買車真的沒那麼簡單</h3>
+            <p>拖拖看、畫條路開回家！用 2 分鐘體驗配備、車位、養車費、家人會議、舊換新與保險抉擇，還有耶耶全程陪你測出專屬買車人格。</p>
+            <span class="tool-cta">免費開玩交車任務（無需登入）→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1416,6 +1430,7 @@
               <a class="social-pill" href="https://www.instagram.com/dondon.cars/" target="_blank" rel="noopener noreferrer" data-social-network="ig">Instagram · 台灣用車文化</a>
               <a class="social-pill" href="https://www.facebook.com/dondon.cars" target="_blank" rel="noopener noreferrer" data-social-network="fb">Facebook · 交車實錄</a>
               <a class="social-pill" href="https://game.dondoncars.com/?from=site_trust" target="_blank" rel="noopener noreferrer" data-game-placement="home_trust">🎮 開車小遊戲</a>
+              <a class="social-pill" href="https://game.dondoncars.com/quest/?from=site_trust" target="_blank" rel="noopener noreferrer" data-game-placement="quest_home_trust">🐾 交車任務</a>
             </div>
           </div>
 
@@ -1586,6 +1601,7 @@
               <a class="social-pill" href="https://www.instagram.com/dondon.cars/" target="_blank" rel="noopener noreferrer" data-social-network="ig">Instagram</a>
               <a class="social-pill" href="https://www.facebook.com/dondon.cars" target="_blank" rel="noopener noreferrer" data-social-network="fb">Facebook</a>
               <a class="social-pill" href="https://game.dondoncars.com/?from=site_footer" target="_blank" rel="noopener noreferrer" data-game-placement="home_footer">🎮 開車小遊戲</a>
+              <a class="social-pill" href="https://game.dondoncars.com/quest/?from=site_footer" target="_blank" rel="noopener noreferrer" data-game-placement="quest_home_footer">🐾 交車任務</a>
             </div>
           </div>
 
