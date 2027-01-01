@@ -19,7 +19,7 @@
   <meta property="og:title" content="Mitsubishi Destinator 台灣上市前瞻：海外公開規格 × 7 人座怎麼選" />
   <meta property="og:description" content="1.5T 渦輪、2,815mm 軸距三排 7 人座！DonDon 用公開官方規格＋缺點先說，幫你 15 秒測出該現在買現車還是等 Destinator。" />
   <meta property="og:url" content="https://dondoncars.com/guides/destinator-preview/" />
-  <meta property="og:image" content="https://dondoncars.com/assets/brand/og-home.png" />
+  <meta property="og:image" content="https://dondoncars.com/guides/destinator-preview/img/destinator-front-exterior.webp" />
   <link rel="icon" type="image/svg+xml" href="../../assets/brand/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/brand/apple-touch-icon.png" />
   <meta name="theme-color" content="#F4F0E8" />
@@ -287,13 +287,90 @@
     details.faq-item[open] summary::after { content: "−"; }
     details.faq-item p { margin-top: 10px; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; }
 
-    /* Bottom CTA */
-    .bottom-cta {
-      background: var(--charcoal); color: var(--ivory); border-radius: 20px; padding: 26px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    /* Editorial Photo Gallery */
+    .ed-gallery {
+      margin: 22px 0 28px;
+      background: var(--ivory-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(41,45,42,0.06);
     }
-    .bottom-cta h3 { font-family: "Noto Serif TC", serif; font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
-    .bottom-cta p { font-size: 0.88rem; color: rgba(244,240,232,0.82); max-width: 520px; }
+    .ed-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1b1e1c;
+      aspect-ratio: 16 / 9.6;
+    }
+    .ed-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .ed-stage-cap {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(24, 27, 25, 0.78); backdrop-filter: blur(8px);
+      color: #faf8f3; padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;
+    }
+    .ed-stage-cap strong { color: #e8c99d; }
+    .ed-thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+    }
+    .ed-thumb {
+      border: 2px solid transparent; border-radius: 12px; overflow: hidden; padding: 0;
+      background: #fff; cursor: pointer; text-align: left; font-family: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ed-thumb:hover { transform: translateY(-2px); }
+    .ed-thumb.active { border-color: var(--sand); }
+    .ed-thumb img { width: 100%; aspect-ratio: 16 / 9.6; object-fit: cover; display: block; }
+    .ed-thumb span {
+      display: block; padding: 6px 9px; font-size: 0.74rem; font-weight: 800; color: var(--charcoal);
+      background: #fff;
+    }
+    .ed-credit {
+      margin-top: 10px; font-size: 0.72rem; color: var(--ink-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .share-card-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--charcoal); color: #faf8f3; border: 1px solid rgba(198,155,105,0.55);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .share-card-btn:hover { background: #3b403c; transform: translateY(-1px); }
+
+    /* DonDon × Yeye Character Callout */
+    .ip-note {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; border: 1px solid rgba(198,155,105,0.4);
+      border-radius: 16px; padding: 14px 16px; margin: 16px 0 22px;
+      box-shadow: 0 4px 14px rgba(41,45,42,0.04);
+    }
+    .ip-note img {
+      width: 60px; height: 60px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
+      border: 1.5px solid rgba(198,155,105,0.45);
+    }
+    .ip-note b { display: block; font-size: 0.86rem; color: #7d5b2e; margin-bottom: 2px; }
+    .ip-note p { margin: 0; font-size: 0.85rem; color: #3f4440; line-height: 1.6; }
+
+    /* Editorial Bottom Card with Lifestyle Visual */
+    .bottom-cta {
+      background: var(--charcoal); color: var(--ivory); border-radius: 20px; overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch;
+    }
+    @media (max-width: 720px) { .bottom-cta { grid-template-columns: 1fr; } }
+    .bc-photo { position: relative; min-height: 220px; }
+    .bc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bc-photo span {
+      position: absolute; left: 10px; bottom: 10px; font-size: 0.68rem; font-weight: 700;
+      background: rgba(24,27,25,0.72); color: #f4f0e8; padding: 3px 9px; border-radius: 999px;
+    }
+    .bc-content { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .bottom-cta h3 { font-family: "Noto Serif TC", serif; font-size: 1.22rem; color: #fff; line-height: 1.35; }
+    .bottom-cta p { font-size: 0.86rem; color: rgba(244,240,232,0.84); line-height: 1.65; }
+    .bc-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
     footer {
       border-top: 1px solid var(--border); padding: 24px 20px 44px; text-align: center;
@@ -341,6 +418,43 @@
 
     <article class="art-body">
       <div class="container">
+        <!-- Editorial Real-Car Gallery -->
+        <section class="ed-gallery" aria-label="Mitsubishi Destinator 海外實車畫廊">
+          <div class="ed-stage">
+            <img id="edStageImg" src="./img/destinator-front-exterior.webp" alt="2025 Mitsubishi Destinator Ultimate 海外實車車頭 45 度外觀，展示 Dynamic Shield 水箱護罩與 T 字型 LED 頭燈" />
+            <div class="ed-stage-cap">
+              <span id="edStageText"><strong>車頭外觀：</strong>Dynamic Shield 蜂巢水箱護罩＋T 字型 LED 頭燈＋18 吋雙色鋁圈</span>
+              <span style="opacity:0.85;">海外實車規格示意</span>
+            </div>
+          </div>
+          <div class="ed-thumbs" role="tablist" aria-label="切換實車視角">
+            <button type="button" class="ed-thumb active" data-src="./img/destinator-front-exterior.webp" data-alt="Mitsubishi Destinator 海外實車車頭外觀" data-cap="<strong>車頭外觀：</strong>Dynamic Shield 蜂巢水箱護罩＋T 字型 LED 頭燈＋18 吋雙色鋁圈">
+              <img src="./img/destinator-front-exterior.webp" alt="車頭縮圖" loading="lazy" />
+              <span>01｜車頭 45°</span>
+            </button>
+            <button type="button" class="ed-thumb" data-src="./img/destinator-rear-exterior.webp" data-alt="Mitsubishi Destinator 海外實車車尾與 C 柱細節" data-cap="<strong>車尾比例：</strong>C 柱百葉飾板＋T 字型 LED 尾燈＋立體 DESTINATOR 字標（車長 4,680 mm）">
+              <img src="./img/destinator-rear-exterior.webp" alt="車尾縮圖" loading="lazy" />
+              <span>02｜車尾與 C 柱</span>
+            </button>
+            <button type="button" class="ed-thumb" data-src="./img/destinator-interior-cockpit.webp" data-alt="Mitsubishi Destinator 海外實車雙聯屏座艙內裝" data-cap="<strong>新世代座艙：</strong>12.3 吋中控＋8 吋數位儀表＋雙色皮質內裝（圖為印尼右駕版，台灣為左駕）">
+              <img src="./img/destinator-interior-cockpit.webp" alt="座艙縮圖" loading="lazy" />
+              <span>03｜雙聯屏座艙</span>
+            </button>
+          </div>
+          <div class="ed-credit">
+            <span>實車攝影：Andra Febrian / Wikimedia Commons（CC BY-SA 4.0）｜海外印尼實車，台灣導入規格以總代理公告為準</span>
+            <button type="button" class="share-card-btn" id="downloadDesCardBtn">📥 下載 IG / 家庭群分享圖卡</button>
+          </div>
+        </section>
+
+        <div class="ip-note">
+          <img src="../../assets/ip/dondon-yeye-surprise.webp" alt="DonDon 與耶耶驚喜表情" loading="lazy" />
+          <div>
+            <b>DonDon × 耶耶先說重點</b>
+            <p>這台不是拉皮小改款，而是軸距直接拉到 2,815 mm 的正統三排 7 人座！往下看之前，我已經幫你把「最該期待的 4 個亮點」跟「最容易踩雷的 3 個缺點」都攤在陽光下。</p>
+          </div>
+        </div>
+
         <div class="tldr-box">
           <span class="tldr-tag">TL;DR · 30 秒重點先講</span>
           <h2>關於 Mitsubishi Destinator，現在最確定的 4 件事</h2>
@@ -452,6 +566,13 @@
         </div>
 
         <h2 class="sec-title">三、缺點也先說：決定等 Destinator 前，先看清這 3 件事</h2>
+        <div class="ip-note">
+          <img src="../../assets/ip/dondon-yeye-doubt.webp" alt="DonDon 與耶耶認真提醒缺點" loading="lazy" />
+          <div>
+            <b>買車，不必猜｜DonDon 先幫你潑 3 桶冷水</b>
+            <p>新車剛亮相大家都只講優點，但我是陪你挑每天要開 5 到 10 年的車。以下 3 個物理條件先過關，再決定要不要等。</p>
+          </div>
+        </div>
         <div class="honest-grid">
           <div class="honest-card dd-spot">
             <span class="hc-num">實話 01</span>
@@ -535,11 +656,18 @@
         </div>
 
         <div class="bottom-cta">
-          <div>
+          <div class="bc-photo">
+            <img src="./img/destinator-editorial-lifestyle.webp" alt="DonDon 與白色薩摩耶耶耶在暖沙建築展間旁的選車生活氛圍" loading="lazy" />
+            <span>DonDonCars 生活美學示意</span>
+          </div>
+          <div class="bc-content">
             <h3>想搶先收到 Destinator 官方發表／實車到店通知？</h3>
             <p>總代理一公告台灣編成、售價與試乘車到店時間，宸翔第一時間整理「透明重點＋缺點先說」傳給你，不推銷、不話術。</p>
+            <div class="bc-btns">
+              <a class="cta-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我看完 Destinator 前瞻解析，想登記「台灣官方發表／實車到店」第一手通知！" target="_blank" rel="noopener noreferrer">LINE 登記第一手通知 →</a>
+              <button type="button" class="share-card-btn" id="downloadDesCardBtn2">📥 存成 IG / 群組圖卡</button>
+            </div>
           </div>
-          <a class="cta-line" href="https://lin.ee/zplIFDT" data-line-msg="宸翔您好！我看完 Destinator 前瞻解析，想登記「台灣官方發表／實車到店」第一手通知！" target="_blank" rel="noopener noreferrer">LINE 登記第一手通知 →</a>
         </div>
       </div>
     </article>
@@ -557,6 +685,163 @@
 
   <script>
     (function () {
+      // 1. Editorial Real-Car Gallery Switcher
+      const stageImg = document.getElementById('edStageImg');
+      const stageText = document.getElementById('edStageText');
+      document.querySelectorAll('.ed-thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.ed-thumb').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (stageImg) {
+            stageImg.src = btn.dataset.src;
+            stageImg.alt = btn.dataset.alt || '';
+          }
+          if (stageText) {
+            stageText.innerHTML = btn.dataset.cap || '';
+          }
+        });
+      });
+
+      // 2. One-click Warm Ivory Editorial Share Card Generator (1080x1350 for IG / Threads / LINE)
+      function loadImg(src) {
+        return new Promise(function (resolve, reject) {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = function () { resolve(im); };
+          im.onerror = reject;
+          im.src = src;
+        });
+      }
+
+      async function downloadEditorialCard(triggerBtn) {
+        const origText = triggerBtn ? triggerBtn.textContent : '';
+        if (triggerBtn) triggerBtn.textContent = '⏳ 正在合成雜誌圖卡...';
+        try {
+          const W = 1080, H = 1350;
+          const cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d');
+
+          // Warm Ivory background
+          ctx.fillStyle = '#F4F0E8';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top Warm Sand accent bar
+          ctx.fillStyle = '#C69B69';
+          ctx.fillRect(0, 0, W, 14);
+
+          // Brand header
+          ctx.fillStyle = '#7D5B2E';
+          ctx.font = '800 26px "Noto Sans TC", sans-serif';
+          ctx.fillText('DONDONCARS · 2027 新車前瞻雷達', 60, 76);
+
+          ctx.fillStyle = '#292D2A';
+          ctx.font = '900 54px "Noto Serif TC", "Noto Sans TC", serif';
+          ctx.fillText('Mitsubishi Destinator', 60, 146);
+          ctx.font = '700 32px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#565C57';
+          ctx.fillText('海外公開規格 × 缺點先說 一張看懂', 60, 198);
+
+          // Real car photo frame
+          const carImg = await loadImg('./img/destinator-front-exterior.webp');
+          const px = 60, py = 232, pw = 960, ph = 520;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 24);
+          ctx.clip();
+          const scale = Math.max(pw / carImg.width, ph / carImg.height);
+          const dw = carImg.width * scale, dh = carImg.height * scale;
+          ctx.drawImage(carImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+          ctx.restore();
+
+          // Subtle tag on photo
+          ctx.fillStyle = 'rgba(41, 45, 42, 0.82)';
+          ctx.beginPath();
+          ctx.roundRect(px + 20, py + ph - 58, 360, 40, 20);
+          ctx.fill();
+          ctx.fillStyle = '#FAF8F3';
+          ctx.font = '700 20px "Noto Sans TC", sans-serif';
+          ctx.fillText('海外印尼實車示意 · 台灣規格以官方為準', px + 38, py + ph - 31);
+
+          // 4 Key Specs cards (2x2)
+          const specs = [
+            ['車格尺碼', '4,680 × 1,840 × 1,780 mm'],
+            ['三排七座', '2,815 mm 長軸距・全排 USB'],
+            ['渦輪動力', '1.5T 163 PS / 250 Nm · CVT'],
+            ['安全評等', 'ASEAN NCAP 5 顆星']
+          ];
+          specs.forEach(function (item, idx) {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const bx = 60 + col * 492;
+            const by = 782 + row * 124;
+            ctx.fillStyle = '#FAF8F3';
+            ctx.strokeStyle = 'rgba(41, 45, 42, 0.14)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, 468, 106, 18);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#7D5B2E';
+            ctx.font = '800 22px "Noto Sans TC", sans-serif';
+            ctx.fillText(item[0], bx + 24, by + 40);
+            ctx.fillStyle = '#292D2A';
+            ctx.font = '900 27px "Noto Sans TC", sans-serif';
+            ctx.fillText(item[1], bx + 24, by + 80);
+          });
+
+          // Honest Cons Charcoal Box
+          ctx.fillStyle = '#292D2A';
+          ctx.beginPath();
+          ctx.roundRect(60, 1046, 960, 178, 22);
+          ctx.fill();
+          ctx.fillStyle = '#E8C99D';
+          ctx.font = '800 24px "Noto Sans TC", sans-serif';
+          ctx.fillText('買車，不必猜｜DonDon 缺點也先說', 92, 1092);
+          ctx.fillStyle = '#F4F0E8';
+          ctx.font = '500 24px "Noto Sans TC", sans-serif';
+          ctx.fillText('• 車高 1,780 mm，老社區機械車位多半進不去，務必先實測', 92, 1138);
+          ctx.fillText('• 台灣上市日與售價尚未公布，近 1–3 個月急用車別空等', 92, 1178);
+
+          // Footer brand bar with Yeye avatar
+          try {
+            const ipImg = await loadImg('../../assets/ip/dondon-yeye-hi.webp');
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(96, 1284, 34, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(ipImg, 62, 1250, 68, 68);
+            ctx.restore();
+          } catch (e) {}
+
+          ctx.fillStyle = '#292D2A';
+          ctx.font = '900 26px "Noto Sans TC", sans-serif';
+          ctx.fillText('DonDon 董宸翔 × 耶耶｜透明選車顧問', 146, 1278);
+          ctx.fillStyle = '#565C57';
+          ctx.font = '700 21px "Noto Sans TC", sans-serif';
+          ctx.fillText('完整 15 秒決策測驗：dondoncars.com/guides/destinator-preview/', 146, 1312);
+
+          const link = document.createElement('a');
+          link.download = 'DonDonCars-Destinator-Preview-Card.png';
+          link.href = cv.toDataURL('image/png');
+          link.click();
+          if (window.ddUnlockMilestone) {
+            window.ddUnlockMilestone('destinator_card', '下載 Destinator 雜誌分享圖卡');
+          }
+        } catch (err) {
+          alert('圖卡產生失敗，請直接截圖分享或重新整理後再試一次。');
+        } finally {
+          if (triggerBtn) triggerBtn.textContent = origText;
+        }
+      }
+
+      ['downloadDesCardBtn', 'downloadDesCardBtn2'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { downloadEditorialCard(el); });
+      });
+
+      // 3. 15s Decision Quiz
       const state = { urgency: null, seats: null, parking: null };
       const resEl = document.getElementById('desQuizRes');
       const titleEl = document.getElementById('qrTitle');

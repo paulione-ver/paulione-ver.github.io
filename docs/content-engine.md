@@ -69,3 +69,20 @@
    - 不編造未經證實之車價、折讓、銷量、車主評論或未查證統計。
    - 不外流內部業代代號（`DG`、`EG042`、`EA264` 等）與紅利結構。
    - 全站 LINE 連結一律使用 `https://lin.ee/zplIFDT`。
+
+---
+
+## 5. 視覺美學與社群炒熱標配（DonDonCars Editorial Standard）
+
+每篇新車前瞻或重大時節攻略頁，**禁止只放純文字與表格**，必須同步建立「一眼認出 DonDonCars 美學」的 4 層視覺鉤子（標竿範例：`/guides/destinator-preview/`）：
+
+1. **合法授權實車／官方釋出畫廊（WebP 語意檔名＋完整 `alt`）**：
+   - 優先收錄 Wikimedia Commons（CC BY-SA 4.0）或官方新聞稿公開實車圖（車頭、車尾、座艙三視圖），清楚標註攝影／授權來源與「海外規格示意」。
+   - 將 `og:image` 直接指定為高辨識度實車 WebP，讓連結貼到 Threads / LINE / FB 時立刻有高點擊縮圖。
+2. **DonDon × 耶耶 IP 角色情緒穿插**：
+   - 善用 `assets/ip/dondon-yeye-{hi,think,surprise,doubt,welcome,laugh}.webp` 搭配關鍵段落（例：`surprise` 講核心亮點、`doubt` 講缺點先說），強化「懂車又有人味」的角色記憶點。
+3. **Warm Ivory × Charcoal × Warm Sand 雜誌封底氛圍**：
+   - 搭配品牌專屬暖沙編輯風生活氛圍圖（須標註「生活美學示意」，絕不與實車照片混淆）。
+4. **一鍵下載 IG / Threads / 家庭群分享圖卡（1080×1350 PNG）**：
+   - 透過純前端 Canvas 即時合成「實車照＋4 大核心重點＋缺點先說＋DonDon × 耶耶浮水印與網址」，讓讀者與顧問本人都能一鍵存圖直接轉發社群，把網站美學延伸到每一個社群觸點。
+
