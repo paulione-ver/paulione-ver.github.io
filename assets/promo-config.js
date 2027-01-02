@@ -1302,6 +1302,8 @@
               '<a class="dd-portal-tile" data-ms="costs" href="' + siteRoot + 'guides/hidden-car-costs/"><strong>🧮 落地總價速算</strong><span>買車額外費用一次算</span></a>' +
               '<a class="dd-portal-tile" data-ms="honest_lamp" href="' + siteRoot + '#honest"><strong>💡 開燈看實話</strong><span>6 車系缺點先說</span></a>' +
               '<a class="dd-portal-tile" href="https://game.dondoncars.com/?from=site_portal" target="_blank" rel="noopener noreferrer" data-game-placement="portal_map"><strong>🎮 開車小遊戲</strong><span>闖關解鎖新車資訊</span></a>' +
+              '<a class="dd-portal-tile" href="https://game.dondoncars.com/quest/?from=site_portal" target="_blank" rel="noopener noreferrer" data-game-placement="quest_portal_map"><strong>🐾 交車任務</strong><span>2 分鐘測買車人格</span></a>' +
+              '<a class="dd-portal-tile" href="https://game.dondoncars.com/insurance/?from=site_portal" target="_blank" rel="noopener noreferrer" data-game-placement="insurance_portal_map"><strong>💥 保險實驗室</strong><span>砸車秒懂甲乙丙＋超額</span></a>' +
             '</div>' +
             '<div class="dd-portal-sec-title">中華三菱 6 大主力車系</div>' +
             '<div class="dd-portal-grid">' +
