@@ -95,6 +95,7 @@
     if (p.indexOf('/guides/car-body-insurance') !== -1) return '攻略：甲乙丙式車體險漫畫';
     if (p.indexOf('/guides/car-liability-insurance') !== -1) return '攻略：強制險第三責任險超額險';
     if (p.indexOf('/guides/destinator-preview') !== -1) return '前瞻：Mitsubishi Destinator 7人座解析';
+    if (p.indexOf('/guides/xinzhuang-car-buying') !== -1) return '攻略：2027農曆年前後買車與新莊賞車';
     if (p.indexOf('/guides/excise-tax-rebate-100k') !== -1) return '攻略：2027貨物稅減徵5+5萬';
     if (p.indexOf('/guides/new-car-delivery-checklist') !== -1) return '攻略：新車交車18項驗車清單';
     if (p.indexOf('/guides/car-loan-vs-cash') !== -1) return '攻略：零利率vs現金折讓試算';
@@ -955,6 +956,16 @@
             expires: '2027-06-30',
             latestUrl: '/suv-compare/',
             latestLabel: '先看 26 款休旅現車比較 →'
+          },
+          {
+            match: '/guides/xinzhuang-car-buying',
+            updated: '2027-01-02',
+            source: '民國 116 年（2027）政府行政機關辦公日曆表・匯豐汽車新莊營業所交車排程與返鄉用車實務整理',
+            condition: '2027 春節連假為 2/4–2/10；實際現車色庫存、監理站領牌天數與當月原廠專案依領牌當月公告為準',
+            cycle: '農曆年前後與季度覆核',
+            expires: '2027-03-31',
+            latestUrl: '/pick/',
+            latestLabel: '30 秒篩出適合車款 →'
           },
           {
             match: '/guides/hidden-car-costs',
